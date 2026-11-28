@@ -154,3 +154,7 @@ Copy `kit/` into the project and import from `kit/index.ts`. React, react-dom an
 
 `references/framing.md`: the framing rules and the layout table. `references/craft.md`: the still frame (restraint, type, spacing, icons, color, chrome). `references/motion.md`: story, loops, pace, the cursor and drags. `references/verify.md`: the checklist with a you-see / you-do table. `references/rehearse.md`: how to film, and the film lines that are never intentional.
 
+
+## Vertical TikTok explainers («تقني»)
+
+For a 1080×1920 channel video (an AI/tech-tool explainer with voice-over, 3D camera, captions and sound), read `references/teqani-vertical.md` first and start from `examples/teqani-vertical/`. It holds the channel's rules: result on frame 0, the TikTok safe zone, the 3D camera world, voice-synced captions, the Gemini Libyan voice pipeline, the Wyzowl + brag sound mix, the stickman guide character, and publishing with Zernio.
