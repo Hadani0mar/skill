@@ -18,8 +18,14 @@ Any video that asks viewers to comment for a file/link/details must be added to 
 - Schema `teqani` (TikTok): `teqani.videos` (post_id, title, topic, keywords, link, link_label, context, limits, dm_note, active) and `teqani.kv` with keys `automation`, `tasks/*`, `fan/*`, `ledger/*`. Functions: `teqani_video_all/upsert`, `teqani_kv_get/set/list` (list prunes by `p_max_age_sec`; pass 2592000 for a month).
 - When editing `automation`, bump `rev` and keep the other fields.
 
-## Instagram bot: Edge Function `igbot-webhook` (Deno)
-Zernio `comment.received` → store comment → wait 60 s (`EdgeRuntime.waitUntil`) → agent reads video context, DMs every commenter (Private Reply), then replies publicly. Fallback: `pg_cron` job `igbot-sweep` every 2 minutes calls `?action=sweep`. Model via OpenRouter (key is set in the site's settings).
+## Instagram bot: Edge Function `igbot-webhook` (version 2)
+Zernio `comment.received` → store comment → wait 60 s (`EdgeRuntime.waitUntil`) → plan → DM every real commenter (Private Reply) → public reply. Fallback: `pg_cron` job `igbot-sweep` every 2 minutes calls `?action=sweep`.
+
+**Same design as TikTok: fixed Libyan-dialect templates, no model writes anything, so OpenRouter credits no longer matter.** The server owns the link.
+- **Jev (TypeSafe)** gets the video (title, keyword, whether it has a link), the comment and the commenter's earlier comments, and makes one typed choice: `send` or `skip` (spam, ads, promo links, abuse). The bot skips only at confidence >= 0.75. If Jev is down, only a comment containing a link is skipped.
+- **The code** decides the rest: video without link → thank-you public reply only (`no_link`); the same person already received the link on this video → public reply that it was sent before (`already`); otherwise the DM is `greeting + dm_note + tool_link` (link on its own line) and the public reply says it was sent (no link). If the Private Reply fails, the public reply asks them to message us first.
+- `igbot.videos.dm_note` is the user-facing text added to the DM before the link (steps, extra links). It is sent verbatim; never write model instructions in it. Videos with two links: put the first in `dm_note`, the main one in `tool_link`. The site UI has no field for it yet: set it with SQL. `instructions` and `context` are no longer used by the bot.
+- Each comment row records `model = 'template+jev'` and `tool_log` (Jev's choice and the plan). Dry run: `?action=decide-test&post_id=…&text=…` shows Jev's decision and the DM that would be sent, without sending anything (needs the webhook token; never write it here).
 
 ## TikTok bot: Edge Function `tiktok-webhook`
 Current webhook target in Zernio (`teqani-tiktok-bot`). The old Vercel engine `teqani-tiktok` is kept but disconnected; its webhook URL was saved so it can be restored.
