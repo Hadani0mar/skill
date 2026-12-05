@@ -24,21 +24,38 @@ Zernio `comment.received` → store comment → wait 60 s (`EdgeRuntime.waitUnti
 ## TikTok bot: Edge Function `tiktok-webhook`
 Current webhook target in Zernio (`teqani-tiktok-bot`). The old Vercel engine `teqani-tiktok` is kept but disconnected; its webhook URL was saved so it can be restored.
 
-**The model never chooses the link; the server does.** Video choice for DMs, in order:
-1. A video shared in the DM (TikTok sends `attachments[].payload.videoId`).
-2. A skill/tool named in the text, even misspelled («سيتكمان»): unique keyword match, then a small model classification. Generic words never count.
-3. The video the person commented on (`fan/<id>.posts`).
-4. Otherwise ask the person to share the video or name the skill. Never guess.
+**Replies are fixed templates; no model writes them.** The code picks a Libyan-dialect template at random and fills in the video's link label. OpenRouter credits therefore cannot break replies (it is only a fallback for choosing a video when Jev is down). **The server, never a model, chooses and appends the link.**
 
-The server appends the chosen video's link on its own line and strips any link the model wrote. TikTok cannot DM first, so the public reply asks the person to message us, then the DM sends the file. A video without a link gets a "no file" reply. If a newer message arrives in the same conversation, the older task is skipped (`skip:newer_message_exists`).
+### Who decides what
+- **Jev (TypeSafe model `jev-latest`)** only makes typed choices, it never writes text. For each DM it receives the context: the last 10 messages of the conversation, the new messages, the videos the person commented on, the videos whose link we already sent, and a keyword hint. It answers two questions: `video` (which catalog video, or `none`; accepted only at confidence >= 0.6) and `action` (`send` / `ask` / `silent`; `silent` only stops the bot at confidence >= 0.75). Its API key lives in `teqani.kv` key `secrets/typesafe` (never in the repo, docs or memory). If Jev fails, a unique keyword match is used, then OpenRouter as the last resort, then the bot asks.
+- **The code** applies the guards, builds the message from a template, appends `\n\n<link>` on its own line, and strips any other link.
 
-Zernio quirks: in the message list the text is in `message` (not `text`), and webhook message IDs differ from list IDs, so compare by time.
+### Video choice for DMs, in order
+1. A video shared in the DM (`attachments[].payload.videoId`), or shared in the last 6 hours.
+2. Jev with the full context (or a unique keyword if Jev has no answer). Generic words never count.
+3. The video the person commented on (`fan/<id>.posts`), else a scan of recent comments.
+4. Otherwise ask the person to share the video or name the skill. Never guess; ask at most once per 6 hours (`skip:already_asked`).
+
+### Modes
+`send` (first link), `chat` (link already sent: stay silent unless they say it failed or ask again, `skip:chat_no_intervene`), `ask`, `no_file` (video has no link).
+
+### Owner takeover (the bot never talks over the owner)
+Every bot DM time is stored in `fan.botOut`. If an outgoing message in the last 6 hours does not match a bot timestamp (+-120 s), the owner replied by hand and the bot stays silent for that conversation (`skip:owner_replied`). The bot only sends a link or asks which video; it never joins a conversation.
+
+### Comments
+Skipped if under 2 letters, praise-only without a request or keyword, or the video is not in the catalog. Otherwise a template: with a link, it asks the person to DM us first (TikTok forbids first DM) and never contains a link; without a link, it says the video has no file.
+
+### Other
+- `dm_note` (field of `teqani.videos`) is appended **verbatim** to the DM after the greeting. Write it as text the viewer reads (steps, commands on their own line, prerequisites), never as instructions to a model. Leave it empty if there is nothing to add.
+- If a newer message arrives in the same conversation, the older task is skipped (`skip:newer_message_exists`).
+- Debug: task log is `teqani.kv` keys `tasks/*` (`result` shows `dm:200 send|ask`, `skip:*`; `tools` shows `jev:<video>:<conf>`, `act:<action>:<conf>`). A dry run `?action=resolve-test&text=...` calls Jev without sending anything (needs the webhook token; never write it in the repo).
+- Zernio quirks: in the message list the text is in `message` (not `text`), and webhook message IDs differ from list IDs, so compare by time.
 
 ## Zernio API (`https://zernio.com/api/v1`)
 `/inbox/comments`, `/inbox/comments/{postId}` (read and reply), `/inbox/comments/{postId}/{commentId}/private-reply`, `/inbox/conversations/{id}/messages` (read and send), `PUT /webhooks/settings` (update with `webhookId`).
 
 ## Dialect and safety
-Libyan only: «مكيف», «الضي», never «خلص»; future with «بـ»/«توا»; «يدير». No Egyptian, Tunisian, Syrian, Moroccan or Gulf wording. Don't message real people as a test; use a dry run (real reads, captured sends).
+Libyan only: «مكيف», «الضي», never «خلص»; future with «بـ»/«توا»; «يدير». No Egyptian, Tunisian, Syrian, Moroccan or Gulf wording. Don't message real people as a test; use a dry run (real reads, captured sends) or `resolve-test`. Don't re-send or re-queue replies to real people without the owner's approval.
 
 ## Open items
 A `pg_cron` job `tiktok-sweep` (every 2 minutes, `?action=sweep`) to catch stuck TikTok tasks is not yet added; it needs the owner's approval.

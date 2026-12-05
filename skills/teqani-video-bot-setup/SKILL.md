@@ -17,9 +17,9 @@ Bot site: https://teqani-instagram.vercel.app (login page: /login; ask the owner
    - **Title and topic:** one line on what the video teaches.
    - **Context:** the real content of the video (steps, commands, what it does and doesn't do). The bot answers questions ONLY from this, so write what a viewer might ask. Don't promise features the video doesn't show.
    - **Link and its label:** the exact link or file and a short name for it. One link per video.
-   - **Keywords** (TikTok): the specific word(s) people write in the comment. Use words unique to THIS video. Never use generic words like «رابط», «ابعت», «ملف», «مهارة», «كيف», «تقني»: they match every video and cause wrong links.
+   - **Keywords** (TikTok): the specific word(s) people write in the comment (a TypeSafe model, Jev, also reads the title/topic/keywords to pick the video, so keep the title and topic specific). Use words unique to THIS video. Never use generic words like «رابط», «ابعت», «ملف», «مهارة», «كيف», «تقني»: they match every video and cause wrong links.
    - **Limits:** what the bot must not say (other videos, unsupported features).
-   - **DM note:** how the message should read, including exact commands on their own line and prerequisites.
+   - **DM note:** text the viewer will read, appended word for word to the DM after the greeting (TikTok replies are templates, no model rewrites it). Write steps, exact commands on their own line and prerequisites in Libyan dialect. Never write instructions to a model («رد باسلوب…»); leave it empty if there is nothing to add.
    - Instagram: put the link in the tool link field and the context/instructions in the video's bot tab.
 4. **Turn the bot on for the video.** TikTok: enable on the video page or in the automation page (or "all videos"). Instagram: bot enabled on the video.
 5. **Test before relying on it.** Use the test page (Instagram), or check the first real comments and DMs in the log. Confirm the DM carries THIS video's link and the public comment has no link. Never test by messaging real people; use a dry run.
@@ -29,4 +29,5 @@ Bot site: https://teqani-instagram.vercel.app (login page: /login; ask the owner
 - Link goes only in the DM, on its own line at the end. The public comment says it was sent in the DMs and never contains a link.
 - On TikTok the account can't DM first: the comment reply asks the person to message us first, then the DM sends the file.
 - Libyan dialect only. Say «مكيف» (never «كونديشن»), «الضي» (never «الضو»), never «خلص». Future with «بـ» or «توا», not «حـ».
+- On TikTok the replies are fixed templates and the link is added by the server; the bot never joins a conversation and stays silent once the owner has replied by hand.
 - If a video has no file or link, leave the link empty: the bot then tells people the video has no file instead of inventing one.
