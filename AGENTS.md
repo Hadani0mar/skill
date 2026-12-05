@@ -20,6 +20,7 @@ Tuhfa channel profile, chosen lead workflow, and imported technique. Do not repe
 | `skills/motion-reel/SKILL.md` | In-product app ads and brand films. |
 | `skills/mascot-explainer-video/SKILL.md` | Character presenter and animated UI B-roll. |
 | `skills/stageshow/SKILL.md` | Source-based phones, windows, UI and cursor choreography. |
+| `skills/teqani-video-bot-setup/SKILL.md` | After publishing a «تقني» video that asks for comments: add its context and link to the reply bot (see `docs/teqani-bot/README.md`). |
 
 The 28 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
 `toolkit-lock.json`: Shotcraft, Anatomy, html-explainer-video, Lottie motion-design, design-motion-principles,
