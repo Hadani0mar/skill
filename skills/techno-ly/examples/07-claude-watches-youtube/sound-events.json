@@ -1,0 +1,272 @@
+[
+ {
+  "time": 7.1,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 10.85,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 14.85,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 20.56,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 24.35,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 27.5,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 29.8,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 34.4,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 38.0,
+  "asset": "slide.ogg",
+  "gain": 0.055
+ },
+ {
+  "time": 34.95,
+  "asset": "key1.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 35.11,
+  "asset": "key2.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 35.27,
+  "asset": "key1.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 35.52,
+  "asset": "click.ogg",
+  "gain": 0.14
+ },
+ {
+  "time": 35.6,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 36.3,
+  "asset": "impact.ogg",
+  "gain": 0.07
+ },
+ {
+  "time": 0.0,
+  "asset": "impact.ogg",
+  "gain": 0.08
+ },
+ {
+  "time": 19.75,
+  "asset": "impact.ogg",
+  "gain": 0.08
+ },
+ {
+  "time": 33.55,
+  "asset": "impact.ogg",
+  "gain": 0.08
+ },
+ {
+  "time": 2.85,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 4.68,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 4.84,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 5.39,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 8.45,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 17.65,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 21.85,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 22.6,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 23.3,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 24.58,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 25.37,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 25.95,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 26.51,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 30.98,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 31.35,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 31.75,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 32.55,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 40.13,
+  "asset": "switch.ogg",
+  "gain": 0.045
+ },
+ {
+  "time": 11.6,
+  "asset": "switch.ogg",
+  "gain": 0.03
+ },
+ {
+  "time": 12.15,
+  "asset": "switch.ogg",
+  "gain": 0.03
+ },
+ {
+  "time": 12.7,
+  "asset": "switch.ogg",
+  "gain": 0.03
+ },
+ {
+  "time": 13.25,
+  "asset": "switch.ogg",
+  "gain": 0.03
+ },
+ {
+  "time": 15.1,
+  "asset": "switch.ogg",
+  "gain": 0.03
+ },
+ {
+  "time": 15.4,
+  "asset": "switch.ogg",
+  "gain": 0.03
+ },
+ {
+  "time": 15.7,
+  "asset": "switch.ogg",
+  "gain": 0.03
+ },
+ {
+  "time": 10.6,
+  "asset": "click.ogg",
+  "gain": 0.15
+ },
+ {
+  "time": 17.55,
+  "asset": "click.ogg",
+  "gain": 0.15
+ },
+ {
+  "time": 39.95,
+  "asset": "click.ogg",
+  "gain": 0.15
+ },
+ {
+  "time": 9.85,
+  "asset": "key1.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 9.945,
+  "asset": "key2.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 10.04,
+  "asset": "key1.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 10.135,
+  "asset": "key2.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 10.23,
+  "asset": "key1.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 10.325,
+  "asset": "key2.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 10.42,
+  "asset": "key1.wav",
+  "gain": 0.055
+ },
+ {
+  "time": 10.515,
+  "asset": "key2.wav",
+  "gain": 0.055
+ }
+]
