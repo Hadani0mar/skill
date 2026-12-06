@@ -10,6 +10,7 @@ instructions and notices; Tuhfa's current channel profile resolves aesthetic/pro
 | Channel identity, current film reference | `techno-ly/SKILL.md` + approved Edge Functions reference | Existing source-based UI, voice and ending take precedence. |
 | TikTok hooks, short scripts and re-hooks | `studio-script/SKILL.md`, `INTEGRATION.md` and `references/hooks.md`, `references/script-rules.md` | Original MIT skill from Melvynx/video-agent-skills. Three scored alternatives; Taqni identity, honest payoff and approved voice override the external defaults. |
 | Study a reference video (tutorial, competitor short, hook breakdown) | `watch/SKILL.md` and `INTEGRATION.md` | MIT skill from bradautomates/claude-video. Local engine by default; lessons go to `docs/learning/` as external techniques, never as owner feedback. |
+| Explainer clarity, attention, on-screen text speed, cursor demos, narration delivery | `../../docs/learning/README.md`, then the matching lesson file | Researched external rules with evidence strength and a suggested film checklist. Suggestions only; the channel profile and feedback ledger win. |
 | Product / brand film | `motion-reel/SKILL.md` | Keep templates and review workflow; select shot techniques below. |
 | Presenter / mascot | `mascot-explainer-video/SKILL.md` | Existing character poses, B-roll and voice workflow. |
 | Phone, Window, UI, cursor | `stageshow/SKILL.md` + kit | Reuse actual kit geometry and readable native-size text. |
