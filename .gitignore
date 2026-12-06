@@ -2,3 +2,5 @@ node_modules/
 out/
 render/dist/
 *.mp4
+__pycache__/
+*.pyc
