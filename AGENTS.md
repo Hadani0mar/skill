@@ -16,15 +16,16 @@ Tuhfa channel profile, chosen lead workflow, and imported technique. Do not repe
 | `skills/tuhfa/SKILL.md` | Conductor, routing, current channel profile, engines, word timing and quality checks. |
 | `skills/techno-ly/SKILL.md` | تقني @teqani.ly; approved white/Kufam/MSA Gemini Voice/60 fps, real UI, follow ending. |
 | `skills/studio-script/SKILL.md` | Short-form hooks, script quality and re-hooks; read the local `INTEGRATION.md` before applying. |
+| `skills/watch/SKILL.md` | Watch a YouTube/local video (transcript + frames) to study techniques or hooks; read `INTEGRATION.md`; lessons go to `docs/learning/`. |
 | `skills/motion-storytelling/SKILL.md` | Nine Arabic video styles, React Bits, researched stories, product worlds. |
 | `skills/motion-reel/SKILL.md` | In-product app ads and brand films. |
 | `skills/mascot-explainer-video/SKILL.md` | Character presenter and animated UI B-roll. |
 | `skills/stageshow/SKILL.md` | Source-based phones, windows, UI and cursor choreography. |
 | `skills/teqani-video-bot-setup/SKILL.md` | After publishing a «تقني» video that asks for comments: add its context and link to the reply bot (see `docs/teqani-bot/README.md`). |
 
-The 28 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
+The 29 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
 `toolkit-lock.json`: Shotcraft, Anatomy, html-explainer-video, Lottie motion-design, design-motion-principles,
-eight official GSAP guides, nine HyperFrames public skills and five optional upstream-internal seam/
+eight official GSAP guides, watch (YouTube/video study), nine HyperFrames public skills and five optional upstream-internal seam/
 cursor/caption techniques. Read each selected module's INTEGRATION.md and SKILL.md in full. Imported
 default palettes/providers/music/approval gates never supersede the actual request or channel profile.
 
