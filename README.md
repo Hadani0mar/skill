@@ -22,10 +22,11 @@
 | [Shotcraft](skills/video-shotcraft/SKILL.md) | وصفات اللقطات وحركة الكاميرا ومصادر تنفيذها. |
 | [HyperFrames](skills/hyperframes/SKILL.md) | تسع مهارات للمحرك وCLI والمكونات والوسائط، وخمس تقنيات للانتقالات والمؤشر والكابشن. |
 | [GSAP](skills/gsap-core/SKILL.md) | ثماني مهارات رسمية: أساسيات، timeline، SVG/plugins، React، أداء، أدوات وأطر وScrollTrigger. |
+| [Hairline](skills/hairline-create/SKILL.md) و[Adopt](skills/hairline-adopt/SKILL.md) | رسومات خطوط إيزومترية تتحرك مع المؤشر في ملف HTML واحد؛ تحول شعار SVG لمجسّم؛ [قواعد الدمج](skills/hairline-create/INTEGRATION.md) و[الأمثلة](examples/17-hairline-figures/README.md). |
 | [Motion Design](skills/motion-design/SKILL.md) و[مبادئ الحركة](skills/design-motion-principles/SKILL.md) | إخراج الحركة والتسارع والتتابع ومراجعة الواجهات. |
 | [HTML Explainer](skills/html-explainer-video/SKILL.md) و[Anatomy](skills/anatomy/SKILL.md) | شرح متزامن مع الصوت ورسومات تقنية SVG/WebGL. |
 
-**المجموع: 6 مهاراتنا الأساسية + 29 وحدة مستوردة، وأداة فحص صوت مستقلة.**
+**المجموع: 6 مهاراتنا الأساسية + 31 وحدة مستوردة، وأداة فحص صوت مستقلة.**
 توجد كذلك مسارات إلى مهارات Remotion الرسمية المثبتة أو مصدرها عند الحاجة.
 اقرأ [دليل الاختيار](skills/tuhfa/references/toolkit-routing.md) و[متطلبات التشغيل](skills/tuhfa/references/runtime-adapters.md).
 

@@ -23,9 +23,9 @@ Tuhfa channel profile, chosen lead workflow, and imported technique. Do not repe
 | `skills/stageshow/SKILL.md` | Source-based phones, windows, UI and cursor choreography. |
 | `skills/teqani-video-bot-setup/SKILL.md` | After publishing a «تقني» video that asks for comments: add its context and link to the reply bot (see `docs/teqani-bot/README.md`). |
 
-The 29 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
+The 31 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
 `toolkit-lock.json`: Shotcraft, Anatomy, html-explainer-video, Lottie motion-design, design-motion-principles,
-eight official GSAP guides, watch (YouTube/video study), nine HyperFrames public skills and five optional upstream-internal seam/
+eight official GSAP guides, watch (YouTube/video study), hairline-create and hairline-adopt (isometric line figures), nine HyperFrames public skills and five optional upstream-internal seam/
 cursor/caption techniques. Read each selected module's INTEGRATION.md and SKILL.md in full. Imported
 default palettes/providers/music/approval gates never supersede the actual request or channel profile.
 

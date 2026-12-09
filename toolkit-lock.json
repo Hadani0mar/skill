@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-06",
+  "date": "2026-12-09",
   "sources": {
     "gsap": {
       "repository": "greensock/gsap-skills",
@@ -7584,6 +7584,105 @@
           "upstream": "LICENSE",
           "local": "skills/watch/LICENSE.upstream",
           "sha256": "add78957ea8124a8ae6eccd7a55c948543a9f32ea26917bf562b8cafacb01d3e"
+        }
+      ]
+    },
+    "hairline": {
+      "repository": "lucasmarkes/hairline",
+      "revision": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "license": "MIT",
+      "modules": [
+        {
+          "name": "hairline-create",
+          "upstream": "skills/hairline-create",
+          "local": "skills/hairline-create"
+        },
+        {
+          "name": "hairline-adopt",
+          "upstream": "skills/hairline-adopt",
+          "local": "skills/hairline-adopt"
+        }
+      ],
+      "files": [
+        {
+          "upstream": "skills/hairline-create/SKILL.md",
+          "local": "skills/hairline-create/SKILL.md",
+          "sha256": "8675ceec106ec227aec00cd6a4ec883333e1acc16da5cc96e8e10a3c758ea841"
+        },
+        {
+          "upstream": "skills/hairline-create/bench.html",
+          "local": "skills/hairline-create/bench.html",
+          "sha256": "0870fd54e137be0f7635cd309b48a4703a791cfca5915bf22d46b941ebc33278"
+        },
+        {
+          "upstream": "skills/hairline-create/build.mjs",
+          "local": "skills/hairline-create/build.mjs",
+          "sha256": "7907c722890a9758ed4b479e819f9f8c12b9df3c4a59fa050577b235eee233e7"
+        },
+        {
+          "upstream": "skills/hairline-create/concepts.md",
+          "local": "skills/hairline-create/concepts.md",
+          "sha256": "af001b0859cb98cfaeb6411dd6a7d815bfde5a9a107954b9aec31b2daeae0d63"
+        },
+        {
+          "upstream": "skills/hairline-create/examples/riffle.js",
+          "local": "skills/hairline-create/examples/riffle.js",
+          "sha256": "f54ee2de62ac4161291dfd0f4c2cb6646e1289adb286cecad23a7356d97cc4d1"
+        },
+        {
+          "upstream": "skills/hairline-create/examples/terrain.js",
+          "local": "skills/hairline-create/examples/terrain.js",
+          "sha256": "7755307a1ddb023ed7e119c5c89e549116f1068f0c0a15b96e692fed5e93014b"
+        },
+        {
+          "upstream": "skills/hairline-create/kernel.js",
+          "local": "skills/hairline-create/kernel.js",
+          "sha256": "47ebec7647174e04e4f59c0305277c2a1dab83a763676946b17fa1694e7952fe"
+        },
+        {
+          "upstream": "skills/hairline-create/look.md",
+          "local": "skills/hairline-create/look.md",
+          "sha256": "72e44b7c373284fa6aca2f83dd405230c8680af018a4801d2f1869cd13375eaf"
+        },
+        {
+          "upstream": "skills/hairline-create/look.mjs",
+          "local": "skills/hairline-create/look.mjs",
+          "sha256": "4a41ef266614928095655cb914ceb5cc74d1dc0fff05c8a72741558cfce4afaa"
+        },
+        {
+          "upstream": "skills/hairline-create/read.mjs",
+          "local": "skills/hairline-create/read.mjs",
+          "sha256": "68c59af73d978279b2ec8c8ae59ea7654aee472337c6000b674dfd7e77be1d4f"
+        },
+        {
+          "upstream": "skills/hairline-create/rules.md",
+          "local": "skills/hairline-create/rules.md",
+          "sha256": "01c7880d75beac8bb222519c10bda4d44151bdfc17d07563b9b8e2d19fc7de09"
+        },
+        {
+          "upstream": "skills/hairline-create/source.md",
+          "local": "skills/hairline-create/source.md",
+          "sha256": "edbc8ec2ce1a04a70cdcb46de9cbc19d6db52541c8dc9b90e5d721924974b8f7"
+        },
+        {
+          "upstream": "skills/hairline-create/validate.mjs",
+          "local": "skills/hairline-create/validate.mjs",
+          "sha256": "a60ad12271cdf3faf0ee4b84131d2474481ab9196360956ba8383c17928378ff"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/hairline-create/LICENSE.upstream",
+          "sha256": "948d56f0bc8c383c04c453136dcfb78407f97de65ff8bb4fabff2b79ddd17f59"
+        },
+        {
+          "upstream": "skills/hairline-adopt/SKILL.md",
+          "local": "skills/hairline-adopt/SKILL.md",
+          "sha256": "0b53d688ce047d5bcca29fe4d2ae3d834ed4b9ff5100c02de72e7e4913404f42"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/hairline-adopt/LICENSE.upstream",
+          "sha256": "948d56f0bc8c383c04c453136dcfb78407f97de65ff8bb4fabff2b79ddd17f59"
         }
       ]
     }
