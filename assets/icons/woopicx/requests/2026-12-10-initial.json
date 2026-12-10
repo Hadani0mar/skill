@@ -1,0 +1,880 @@
+{
+ "queries": [
+  {
+   "q": "wifi router",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "laptop",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "smartphone",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "computer monitor",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "keyboard",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "mouse",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "headphones",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "microphone",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "camera",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "smartwatch",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "tablet",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "server",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "hard drive",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "usb cable",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "charger",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "battery",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "printer",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "satellite",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "antenna",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "cloud",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "database",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "chip processor",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "robot",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "drone",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "vr headset",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "game controller",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "television",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "speaker",
+   "category": "tech",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "artificial intelligence brain",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "chatbot",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "code",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "terminal",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "bug",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "api",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "gear settings",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "algorithm",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "neural network",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "magic wand",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "lightning",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "rocket",
+   "category": "ai_code",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "folder",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "document",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "spreadsheet",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "presentation",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "chart",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "calculator",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "calendar",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "clipboard",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "pen",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "notebook",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "briefcase",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "email envelope",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "paper plane",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "inbox",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "printer paper",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "stamp",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "paperclip",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "search magnifier",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "bookmark",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "trophy",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "target",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "lightbulb idea",
+   "category": "office",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "money",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "coins",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "wallet",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "credit card",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "bank",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "piggy bank",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "receipt",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "shopping cart",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "shopping bag",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "gift box",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "price tag",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "dollar",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "growth chart",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "invoice",
+   "category": "money",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "lock",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "key",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "shield",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "fingerprint",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "password",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "warning",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "eye",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "id card",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "face scan",
+   "category": "security",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "chat bubble",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "heart like",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "thumbs up",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "bell notification",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "share",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "user profile",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "group people",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "comment",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "star",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "fire",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "megaphone",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "video play",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "music note",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "photo image",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "link",
+   "category": "social",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "house",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "car",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "car engine",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "air conditioner",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "light bulb",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "fan",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "washing machine",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "refrigerator",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "toolbox",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "wrench",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "hammer",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "clock",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "hourglass",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "alarm",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "coffee cup",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "pizza",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "map pin",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "globe",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "airplane",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "truck delivery",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "package box",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "school",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "graduation cap",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "book",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "medal",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "flag",
+   "category": "home_life",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "film clapper",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "movie camera",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "video editing",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "paint palette",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "brush",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "pencil",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "color picker",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "layers",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "crop",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "scissors",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "speaker volume",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "headset",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "radio",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "podcast",
+   "category": "media",
+   "limit": 12,
+   "collection": "basic3d"
+  },
+  {
+   "q": "router",
+   "category": "tech",
+   "limit": 8,
+   "collection": "basic3d"
+  },
+  {
+   "q": "shop storefront",
+   "category": "home_life",
+   "limit": 10,
+   "collection": "basic3d"
+  },
+  {
+   "q": "spiral notebook",
+   "category": "office",
+   "limit": 8,
+   "collection": "basic3d"
+  },
+  {
+   "q": "warning sign",
+   "category": "security",
+   "limit": 8,
+   "collection": "basic3d"
+  },
+  {
+   "q": "bookmark ribbon",
+   "category": "social",
+   "limit": 8,
+   "collection": "basic3d"
+  },
+  {
+   "q": "lightning electricity",
+   "category": "home_life",
+   "limit": 8,
+   "collection": "basic3d"
+  }
+ ]
+}
