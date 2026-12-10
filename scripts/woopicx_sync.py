@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Sync 3D icons from Woopicx (woopicx.com) into assets/icons/woopicx/.
 
-  WOOPICX_API_KEY=... python3 scripts/woopicx_sync.py <request.json> [--size 512]
+  python3 scripts/woopicx_sync.py <request.json> [--size 512]
+
+Searches go through the public search pages of woopicx.com (no key needed). If WOOPICX_API_KEY is set in the
+environment, the official API is used instead.
 
 request.json:
   {"queries": [{"q": "wifi router", "category": "tech", "limit": 12, "collection": "basic3d"}, ...]}
@@ -13,9 +16,10 @@ request.json:
 Each new icon is saved as a transparent WebP (cropped to the object, longest side --size px) under
 assets/icons/woopicx/<category>/<slug>.webp and recorded in assets/icons/woopicx/catalog.json.
 Icons already in the catalog (same uid) are skipped, so running a request twice adds nothing.
-The key is read from the environment only; it is never written anywhere.
+For the basic3d collection only icons with a transparent background are kept (photos in the same search are skipped).
+A key, if used, is read from the environment only and never written anywhere.
 """
-import io, json, os, re, sys, time, urllib.error, urllib.request
+import io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
@@ -38,16 +42,42 @@ def search(key, q, collection, limit):
             print(f'  search "{q}" failed: HTTP {e.code}'); return []
     print(f'  search "{q}" gave up after rate limits'); return []
 
+def search_site(q, limit):
+    """The public search page lists up to 50 results as JSON-LD (name + asset URL)."""
+    url = 'https://woopicx.com/search/' + urllib.parse.quote(q)
+    for attempt in range(4):
+        try:
+            html = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read().decode('utf-8', 'replace')
+            break
+        except Exception as e:
+            print(f'  search "{q}": {e}'); time.sleep(5)
+    else:
+        return []
+    out = []
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try: data = json.loads(block)
+        except Exception: continue
+        if data.get('@type') != 'ItemList': continue
+        for it in data.get('itemListElement', []):
+            m = re.search(r'/asset/([0-9a-f-]{36})', it.get('url', ''))
+            if m: out.append({'uid': m.group(1), 'title': it.get('name') or q})
+    return out
+
+def transparent(im):
+    a = im.getchannel('A')
+    return sum(a.histogram()[:16]) / (im.width * im.height) > 0.05
+
 def slug(title, uid):
     s = re.sub(r'[^a-z0-9]+', '-', (title or 'icon').lower()).strip('-')
     s = re.sub(r'^(stylized|stylish|colorful|modern)-|(-in-isometric-view|-with-volumetric-design|-icon-design)$', '', s)
     return f"{s[:48].strip('-') or 'icon'}-{uid[:8]}"
 
-def fetch(uid, size):
+def fetch(uid, size, need_alpha=False):
     for name in ('main.png', 'thumb.png', 'thumb.jpg'):
         try:
             data = urllib.request.urlopen(urllib.request.Request(CDN.format(uid=uid, name=name), headers=UA), timeout=90).read()
             im = Image.open(io.BytesIO(data)).convert('RGBA')
+            if need_alpha and not transparent(im): return None, 'opaque'
             box = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
             if box: im = im.crop(box)
             im.thumbnail((size, size), Image.LANCZOS)
@@ -62,7 +92,6 @@ def main():
     paths = [a for a in args if a.endswith('.json')]
     if not paths: sys.exit(__doc__)
     key = os.environ.get('WOOPICX_API_KEY', '').strip()
-    if not key: sys.exit('WOOPICX_API_KEY is not set.')
     catalog_path = ROOT / 'catalog.json'
     catalog = json.loads(catalog_path.read_text()) if catalog_path.exists() else []
     seen = {c['uid'] for c in catalog}
@@ -75,24 +104,31 @@ def main():
             lim = max(1, min(50, int(item.get('limit') or 12)))
             if not q or not re.fullmatch(r'[a-z0-9_-]{1,40}', cat) or col not in COLLECTIONS:
                 print(f'  skipped bad entry: {item}'); continue
-            found = search(key, q, col, lim); time.sleep(1.2)
-            for r in found:
-                if r['uid'] in seen: continue
+            found = search(key, q, col, lim) if key else search_site(q, lim); time.sleep(1.2)
+            fresh = [r for r in found if r['uid'] not in seen]
+            for r in fresh[: lim if key else lim * 3]:
                 seen.add(r['uid'])
-                todo.append({'uid': r['uid'], 'title': r.get('title') or q, 'category': cat, 'query': q, 'collection': col})
-            print(f'  "{q}" → {len(found)} found')
+                todo.append({'uid': r['uid'], 'title': r.get('title') or q, 'category': cat, 'query': q, 'collection': col, 'limit': lim, 'alpha': not key and col == 'basic3d'})
+            print(f'  "{q}" → {len(found)} found, {len(fresh)} new')
     def work(c):
-        im, src = fetch(c['uid'], size)
+        im, src = fetch(c['uid'], size, c.pop('alpha'))
         if im is None: return None
         rel = Path(c['category']) / (slug(c['title'], c['uid']) + '.webp')
         (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
         im.save(ROOT / rel, 'WEBP', quality=86, method=5)
         return {**c, 'file': rel.as_posix(), 'width': im.width, 'height': im.height,
                 'source': f"https://woopicx.com/asset/{c['uid']}", 'added': time.strftime('%Y-%m-%d')}
-    with ThreadPoolExecutor(8) as ex: added = [r for r in ex.map(work, todo) if r]
+    added, taken = [], {}
+    with ThreadPoolExecutor(8) as ex:
+        for r in ex.map(work, todo):
+            if not r or r['uid'] in {a['uid'] for a in added}: continue
+            k = (r['query'], r['category'])
+            if taken.get(k, 0) >= r.pop('limit'): (ROOT / r['file']).unlink(missing_ok=True); continue
+            taken[k] = taken.get(k, 0) + 1; added.append(r)
     catalog += added
     catalog.sort(key=lambda c: (c['category'], c['title']))
     catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + '\n')
-    print(f'Added {len(added)} new icons ({len(todo) - len(added)} failed to download). Catalog: {len(catalog)} icons.')
+    for (q, cat), n in taken.items(): print(f'  {q} → {n} into {cat}/')
+    print(f'Added {len(added)} new icons. Catalog: {len(catalog)} icons.')
 
 if __name__ == '__main__': main()
