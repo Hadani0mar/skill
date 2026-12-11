@@ -28,6 +28,7 @@ instructions and notices; Tuhfa's current channel profile resolves aesthetic/pro
 | Technical isometric SVG/WebGL | `anatomy/SKILL.md`, `kit/`, `references/` | Technical inserts only when the mechanism is correct. Adapt live animation to the film clock; no automatic gallery publishing. |
 | Audio onset check | `tuhfa/scripts/sync-check.mjs` | Assistive cue checker, not a speech aligner. Use numeric seconds, `--tol 100`. |
 | Figma / media acquisition / reverse reference | `figma`, `media-use`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes`, `slideshow` SKILL.md | Optional supporting workflows, require their own tools/assets. Do not migrate a working project by default. |
+| Wave transition from a pressed button to the next real screen | [distortion-waves.md](distortion-waves.md) | External MIT npm package, installed per film only. Drive `scrub` from the frame clock; untested in a cloud render — verify stills first. |
 | Remotion official knowledge | installed `remotion-best-practices`, then create/markup/captions/render/studio as needed | Official external route; see runtime-adapters.md and lock. No unlicensed source redistribution. |
 
 ## Boundaries
