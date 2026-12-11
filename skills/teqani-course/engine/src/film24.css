@@ -1,0 +1,90 @@
+/* Lesson 03 (skills): ContentSkills "minimal" sky mode — flat periwinkle field, white cards, ink #10132a, clay accent; stageshow phone; Woopicx icons. */
+@font-face { font-family: Kf; font-weight: 400; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2); }
+@font-face { font-family: Kf; font-weight: 500; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2); }
+@font-face { font-family: Kf; font-weight: 600; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2); }
+@font-face { font-family: Kf; font-weight: 700 900; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2); }
+@font-face { font-family: In; src: url(../assets/Inter.ttf); font-weight: 100 900; }
+@font-face { font-family: Am; font-weight: 700; src: url(../node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2); }
+@font-face { font-family: 'JetBrains Mono'; src: url(../assets/JetBrainsMono.ttf); font-weight: 100 900; }
+html, body { margin: 0; background: #a9bcfb; }
+html, body { margin: 0; background: #cdeedd; }
+#root { width: 1080px; height: 1920px; }
+/* Lesson 04 (Google Sheets): ContentSkills "minimal" mint mode — flat mint field, white cards, ink #0d2b1e, Sheets green, amber for urgent, clay for Claude. */
+.f24 { position: absolute; inset: 0; overflow: hidden; font-family: Kf, In, sans-serif; color: #0d2b1e; background: #cdeedd; }
+.f24 .ph19 { position: absolute; left: 50%; top: 0; transform-origin: 50% 0; }
+.dots24 { position: absolute; inset: -60px; background-image: radial-gradient(rgba(13, 43, 30, .10) 1.7px, transparent 1.9px); background-size: 48px 48px; }
+.cap24 { position: absolute; left: 110px; right: 110px; top: 300px; direction: rtl; text-align: center; font: 600 62px/1.32 Kf; text-wrap: balance; z-index: 20; }
+.cap24 .w { display: inline-block; position: relative; margin: 0 .1em; }
+.cap24 .bd { font-weight: 700; }
+.cap24 .sf { font: 700 1.16em/1 Am; }
+.cap24 .hl { padding: 0 .16em; }
+.cap24 .hl em { position: absolute; inset: .06em 0 .02em; border-radius: .14em; background: #fff; box-shadow: 0 6px 18px rgba(10, 60, 35, .18); transform-origin: 100% 50%; }
+.cap24 .hl b { position: relative; font-weight: 700; color: #188038; }
+.cap24 .hl u { position: absolute; left: -.06em; top: .04em; bottom: 0; width: 5px; border-radius: 3px; background: #188038; }
+.cap24 [dir=ltr] { font-family: In; font-weight: 700; }
+.topfade24 { position: absolute; left: 0; right: 0; top: 0; height: 600px; background: linear-gradient(#cdeedd 72%, rgba(205, 238, 221, 0)); z-index: 15; pointer-events: none; }
+.bug24 { position: absolute; right: 175px; top: 215px; width: 64px; height: 64px; filter: invert(1); z-index: 21; }
+
+.card24 { position: absolute; background: #fff; border-radius: 34px; box-shadow: 0 34px 80px rgba(10, 60, 35, .26), 0 8px 20px rgba(10, 60, 35, .14); direction: rtl; }
+.ico24 { position: absolute; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(10, 60, 35, .28)); }
+.chip24 { display: inline-flex; align-items: center; gap: 12px; padding: 12px 28px; border-radius: 40px; font: 700 44px Kf; direction: rtl; white-space: nowrap; background: #fff; color: #0d2b1e; box-shadow: 0 10px 26px rgba(10, 60, 35, .2); }
+.chip24.clay { background: #e0652f; color: #fff; }
+.chip24.ink { background: #0d2b1e; color: #fff; }
+.chip24.green { background: #188038; color: #fff; }
+.chip24.amber { background: #e8a317; color: #2b1d00; }
+.lbl24 { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; }
+.tile24 { width: 240px; height: 240px; border-radius: 60px; background: #fff; display: grid; place-items: center; box-shadow: 0 30px 70px rgba(10, 60, 35, .26); }
+
+/* the shared sheet */
+.sh24 { width: 640px; padding: 22px 24px 26px; }
+.sh24 .bar { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font: 700 34px Kf; }
+.sh24 .grow { flex: 1; }
+.sh24 .av { width: 48px; height: 48px; border-radius: 24px; display: grid; place-items: center; color: #fff; font: 700 24px Kf; margin-inline-start: -12px; border: 3px solid #fff; }
+.sh24 .av.k { background: #e0652f; } .sh24 .av.b { background: #2f6fd6; }
+.sh24 .row { display: grid; grid-template-columns: 44px 1.4fr 1.1fr .9fr; align-items: center; border-bottom: 2px solid #e3eee8; font: 600 28px Kf; color: #213a2e; height: 64px; }
+.sh24 .row > span { padding: 0 10px; white-space: nowrap; overflow: hidden; }
+.sh24 .row .n { font: 600 20px In; color: #8aa597; text-align: center; background: #f3f8f5; height: 100%; display: grid; place-items: center; }
+.sh24 .row.hd { height: 52px; font: 700 24px Kf; color: #5b7568; background: #f3f8f5; border-radius: 12px 12px 0 0; }
+.sh24 .row.nw { background: #f0faf4; }
+.sh24 .row.hi { box-shadow: inset 0 0 0 3px #188038; border-radius: 8px; }
+.sh24 .pr { font-style: normal; padding: 4px 14px; border-radius: 16px; background: #e8efeb; color: #4a6457; font: 700 22px Kf; }
+.sh24 .pr.u { background: #fdecc8; color: #9a5b00; }
+
+/* the answer */
+.anh { display: flex; align-items: center; gap: 10px; font: 700 30px Kf; margin-bottom: 12px; }
+.an24 { display: flex; flex-direction: column; gap: 12px; width: 500px; direction: rtl; }
+.an24 .g { border-radius: 18px; padding: 12px 18px; background: #f3f8f5; }
+.an24 .g.u { background: #fff6e2; }
+.an24 .g > b { display: block; font: 800 26px Kf; color: #188038; margin-bottom: 4px; }
+.an24 .g.u > b { color: #b4570f; }
+.an24 .l { display: flex; align-items: center; gap: 12px; font: 600 28px Kf; color: #213a2e; margin: 6px 0; white-space: nowrap; }
+.an24 .l i { width: 10px; height: 10px; border-radius: 5px; background: #188038; flex: none; }
+.an24 .g.u .l i { background: #e8a317; }
+.an24 .l span { margin-inline-start: auto; font-weight: 500; color: #5b7568; }
+.an24.sm { width: auto; gap: 6px; }
+.an24.sm .g { border-radius: 10px; padding: 6px 9px; }
+.an24.sm .g > b { font-size: 12px; margin-bottom: 2px; }
+.an24.sm .l { font-size: 11.5px; gap: 6px; margin: 3px 0; }
+.an24.sm .l i { width: 5px; height: 5px; }
+.bub24 { position: absolute; padding: 18px 30px; border-radius: 36px 36px 10px 36px; background: #0d2b1e; color: #fff; font: 700 38px Kf; direction: rtl; white-space: nowrap; box-shadow: 0 14px 34px rgba(10, 60, 35, .25); }
+
+/* claude.ai › Customize › Connectors (as described in Anthropic's connector docs) */
+.cn24 { padding: 34px 40px; font-family: In; direction: ltr; }
+.cn24 .h { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+.cn24 .h b { font: 700 40px In; color: #1f1e1d; }
+.cn24 .h span { font: 500 24px In; color: #8b8676; }
+.cn24 .r { display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 2px #ebe6da; margin-bottom: 16px; }
+.cn24 .r.hi { box-shadow: 0 0 0 4px #188038; }
+.cn24 .i { width: 52px; height: 52px; border-radius: 12px; background: #f6f3ec; display: grid; place-items: center; flex: none; }
+.cn24 .tx { flex: 1; display: flex; flex-direction: column; }
+.cn24 .tx b { font: 650 28px In; color: #1f1e1d; }
+.cn24 .tx span { font: 500 20px In; color: #8b8676; }
+.cn24 .btn { padding: 12px 26px; border-radius: 14px; background: #1f1e1d; color: #fff; font: 650 24px In; }
+.cn24 .btn.ghost { background: #f1ede4; color: #6f6a5d; }
+.cn24 .btn.off { background: #fff; color: #1f1e1d; box-shadow: 0 0 0 2px #dcd6c9; }
+
+/* phone extras */
+.src24 { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 9px; background: #f1ede4; font: 600 11px Kf; color: #6f6a5d; align-self: flex-start; }
+.ph24 { border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e7e2d6; padding: 8px; }
+.save24 { position: absolute; left: 540px; top: 1300px; display: flex; align-items: center; gap: 16px; padding: 22px 46px; border-radius: 60px; background: #0d2b1e; color: #fff; font: 700 60px Kf; direction: rtl; box-shadow: 0 24px 50px rgba(10, 60, 35, .35); white-space: nowrap; transform-origin: 50% 50%; z-index: 12; }
+.save24.on { background: #188038; }
