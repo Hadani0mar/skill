@@ -1,0 +1,7 @@
+{
+ "voice": "voice_1nn9zk6feyri",
+ "style": "Speak in natural Libyan Arabic dialect (Tripoli). You are the narrator of the Libyan tech channel Teqani, teaching one short lesson of a free Claude course; warm, confident, energetic but natural pace, clear articulation, short pauses only.",
+ "text": "علّم كلود حاجة مرة وحدة… ويديرها كل مرة بروحه. الدرس الثالث من كورس كلود: المهارات. المهارة كتيّب تعليمات، تعطيه لكلود مرة، وهو يرجعله وحده كل ما يحتاجه، وتخدم حتى في المجاني. والقاعدة بسيطة: أي حاجة تعاود تشرحها لكلود كل مرة… ديرها مهارة. كيف؟ شغّل skill creator من الإعدادات، وقوله: كل ما نبعتلك محاضرة، طلّعلي ملخص في صفحة وحدة، وخمس أسئلة زي الامتحان. يبنيلك المهارة، وتحفظها. ومن توا؟ تبعت أي محاضرة وتكتب: لخّص… ويطلعلك بنفس الشكل، كل مرة. احفظ الفيديو، وتابع تقني للدرس الرابع.",
+ "takes": 3,
+ "picked": "take1 (clearest words), pauses cut to 0.15 s with trim_silence.py"
+}

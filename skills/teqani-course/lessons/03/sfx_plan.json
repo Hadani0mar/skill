@@ -1,0 +1,295 @@
+{
+ "voiceLufs": -14,
+ "sounds": [
+  {
+   "name": "punch",
+   "at": 0.0,
+   "gain": -15
+  },
+  {
+   "name": "pop",
+   "at": 0.8,
+   "gain": -18
+  },
+  {
+   "name": "stamp",
+   "at": 2.42,
+   "gain": -14
+  },
+  {
+   "name": "swish",
+   "at": 3.06,
+   "gain": -18
+  },
+  {
+   "name": "pop_hi",
+   "at": 3.4,
+   "gain": -18
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 3.86,
+   "gain": -15
+  },
+  {
+   "name": "tick",
+   "at": 4.5,
+   "gain": -14
+  },
+  {
+   "name": "pop",
+   "at": 5.36,
+   "gain": -17
+  },
+  {
+   "name": "impact",
+   "at": 6.14,
+   "gain": -14
+  },
+  {
+   "name": "whoosh",
+   "at": 7.1,
+   "gain": -17
+  },
+  {
+   "name": "thump",
+   "at": 7.4,
+   "gain": -15
+  },
+  {
+   "name": "key_run",
+   "at": 8.6,
+   "gain": -20
+  },
+  {
+   "name": "whoosh_low",
+   "at": 9.32,
+   "gain": -16
+  },
+  {
+   "name": "blip_up",
+   "at": 9.85,
+   "gain": -17
+  },
+  {
+   "name": "pop_hi",
+   "at": 10.12,
+   "gain": -17
+  },
+  {
+   "name": "swish",
+   "at": 10.75,
+   "gain": -18
+  },
+  {
+   "name": "notif",
+   "at": 11.2,
+   "gain": -17
+  },
+  {
+   "name": "pop",
+   "at": 11.9,
+   "gain": -17
+  },
+  {
+   "name": "win",
+   "at": 13.98,
+   "gain": -16
+  },
+  {
+   "name": "whoosh",
+   "at": 14.55,
+   "gain": -17
+  },
+  {
+   "name": "pop",
+   "at": 14.85,
+   "gain": -18
+  },
+  {
+   "name": "pop_hi",
+   "at": 16.32,
+   "gain": -17
+  },
+  {
+   "name": "pop_hi",
+   "at": 17.22,
+   "gain": -17
+  },
+  {
+   "name": "pop_hi",
+   "at": 18.08,
+   "gain": -17
+  },
+  {
+   "name": "whoosh_low",
+   "at": 18.84,
+   "gain": -16
+  },
+  {
+   "name": "stamp",
+   "at": 19.26,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 19.7,
+   "gain": -15
+  },
+  {
+   "name": "pop",
+   "at": 20.55,
+   "gain": -18
+  },
+  {
+   "name": "click",
+   "at": 21.38,
+   "gain": -15
+  },
+  {
+   "name": "blip_up",
+   "at": 21.65,
+   "gain": -18
+  },
+  {
+   "name": "swish",
+   "at": 22.7,
+   "gain": -19
+  },
+  {
+   "name": "key_run",
+   "at": 23.5,
+   "gain": -21
+  },
+  {
+   "name": "key_run",
+   "at": 24.4,
+   "gain": -21
+  },
+  {
+   "name": "key_run",
+   "at": 25.3,
+   "gain": -21
+  },
+  {
+   "name": "key_run",
+   "at": 26.2,
+   "gain": -21
+  },
+  {
+   "name": "key_run",
+   "at": 27.1,
+   "gain": -21
+  },
+  {
+   "name": "click",
+   "at": 28.45,
+   "gain": -16
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 28.75,
+   "gain": -18
+  },
+  {
+   "name": "blip_up",
+   "at": 29.7,
+   "gain": -18
+  },
+  {
+   "name": "click",
+   "at": 29.97,
+   "gain": -15
+  },
+  {
+   "name": "ding",
+   "at": 30.25,
+   "gain": -15
+  },
+  {
+   "name": "whoosh",
+   "at": 30.8,
+   "gain": -18
+  },
+  {
+   "name": "swish",
+   "at": 31.2,
+   "gain": -19
+  },
+  {
+   "name": "pop",
+   "at": 31.6,
+   "gain": -17
+  },
+  {
+   "name": "key_run",
+   "at": 32.95,
+   "gain": -21
+  },
+  {
+   "name": "click",
+   "at": 33.66,
+   "gain": -16
+  },
+  {
+   "name": "notif",
+   "at": 34.0,
+   "gain": -18
+  },
+  {
+   "name": "sparkle",
+   "at": 34.4,
+   "gain": -19
+  },
+  {
+   "name": "pop",
+   "at": 35.62,
+   "gain": -17
+  },
+  {
+   "name": "pop_hi",
+   "at": 35.9,
+   "gain": -19
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 36.3,
+   "gain": -16
+  },
+  {
+   "name": "thump",
+   "at": 36.55,
+   "gain": -15
+  },
+  {
+   "name": "click",
+   "at": 36.82,
+   "gain": -15
+  },
+  {
+   "name": "blip_up",
+   "at": 37.08,
+   "gain": -16
+  },
+  {
+   "name": "whoosh_low",
+   "at": 37.4,
+   "gain": -19
+  },
+  {
+   "name": "pop",
+   "at": 38.2,
+   "gain": -17
+  },
+  {
+   "name": "click",
+   "at": 38.48,
+   "gain": -15
+  },
+  {
+   "name": "blip_up",
+   "at": 38.75,
+   "gain": -17
+  }
+ ]
+}

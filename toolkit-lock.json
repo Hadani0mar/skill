@@ -7685,6 +7685,202 @@
           "sha256": "948d56f0bc8c383c04c453136dcfb78407f97de65ff8bb4fabff2b79ddd17f59"
         }
       ]
+    },
+    "contentskills_sound": {
+      "repository": "blotato/contentskills",
+      "revision": "5a5e1319f68d6e1a1884139d0cc2696bf25ed046",
+      "license": "MIT",
+      "modules": [],
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "local": "skills/teqani-course/vendor/contentskills/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "library/_shared/safe-zone.json",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/safe-zone.json",
+          "sha256": "93a79be9668b373b0eb3ca5c107ee25c6498426a59d706f97390c1c8a32124a7"
+        },
+        {
+          "upstream": "library/_shared/sfx/blip_up.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/blip_up.wav",
+          "sha256": "3f77181477dcbc412a2285ac5e3b1cd1e1a4e92a4f1e2c97a3f2c4f58ae05037"
+        },
+        {
+          "upstream": "library/_shared/sfx/catalog.json",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/catalog.json",
+          "sha256": "762f3926ef4a86e259db0358dcdfccfb08f5ff5db5306df758768c83752f4c7b"
+        },
+        {
+          "upstream": "library/_shared/sfx/click.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/click.wav",
+          "sha256": "47f2856ea73ab62783ac5c921396eb87eec983f0831b9a901c4cd58cd4607208"
+        },
+        {
+          "upstream": "library/_shared/sfx/coin.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/coin.wav",
+          "sha256": "a43a6dba5db68a8903e658de2a19c7e28c9ee446820b59a92b3f8df26bf977a9"
+        },
+        {
+          "upstream": "library/_shared/sfx/ding.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/ding.wav",
+          "sha256": "e8583925c4a003a96870c03b4e970d625b8b4eb114fa1d80cbcd243abd505029"
+        },
+        {
+          "upstream": "library/_shared/sfx/explosion.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/explosion.wav",
+          "sha256": "19c04be1a11633128db0eea8032b1ac5261916158a683430b1a8e50a61baf012"
+        },
+        {
+          "upstream": "library/_shared/sfx/generate.py",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/generate.py",
+          "sha256": "c70c38b737369a413193b2cde057c6b51c43a21e3119230ad7952ce0eeccb10c"
+        },
+        {
+          "upstream": "library/_shared/sfx/generate_extra.py",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/generate_extra.py",
+          "sha256": "1a59c9d7024d76581fa00821f17d2cf01b38560616ecb7ba9d8436a16228eb1e"
+        },
+        {
+          "upstream": "library/_shared/sfx/glitch.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/glitch.wav",
+          "sha256": "58f40d24c307c9c0c68c84c6406a9b3b3ebf4fa755fe5ca3d11bb491e5e60d6a"
+        },
+        {
+          "upstream": "library/_shared/sfx/impact.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/impact.wav",
+          "sha256": "b3a3ccfc0195722edfde2e3b6b26fbacf57ba6bf32bbf435095159a2ec8963ce"
+        },
+        {
+          "upstream": "library/_shared/sfx/key_run.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/key_run.wav",
+          "sha256": "19f7b71a266b0645b1676c9ce58b96cdd8c55838b0f7b36a4322aa3ab43478ed"
+        },
+        {
+          "upstream": "library/_shared/sfx/notif.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/notif.wav",
+          "sha256": "243057bbead9a067835a68c9028e7ecfcbe375ec4cdfeefb049b7150d57fb675"
+        },
+        {
+          "upstream": "library/_shared/sfx/pop.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/pop.wav",
+          "sha256": "5064ab515fe74ec3683c116b1512b2f3c576912ed9555d98a59ac9a3db3f23af"
+        },
+        {
+          "upstream": "library/_shared/sfx/pop_hi.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/pop_hi.wav",
+          "sha256": "39606793e433594db7d0736e39a784806461ceb2ab0643f5d0cea21223aec811"
+        },
+        {
+          "upstream": "library/_shared/sfx/punch.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/punch.wav",
+          "sha256": "654ac6cc035fbd9334afeeeb38b1f13dbd39ae678181139f37f90aa95ffc1e28"
+        },
+        {
+          "upstream": "library/_shared/sfx/reject.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/reject.wav",
+          "sha256": "209090a8cf93e24df96229969f3afd7da22bff38c0000795a0580b87a082643f"
+        },
+        {
+          "upstream": "library/_shared/sfx/riser.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/riser.wav",
+          "sha256": "bce8636505eaa008b82c457df4aa44de7d42a1412796e36063930a196adcc5b9"
+        },
+        {
+          "upstream": "library/_shared/sfx/shutter.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/shutter.wav",
+          "sha256": "55b6fee5d30ed7bef682f113e241c9c3a9ffbf9a8993ddd632e3b6f2165e4f34"
+        },
+        {
+          "upstream": "library/_shared/sfx/siren.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/siren.wav",
+          "sha256": "8d9abc824297d22a682a3715d2543d36ff9ac8e295d462a7349813ae1195c834"
+        },
+        {
+          "upstream": "library/_shared/sfx/sparkle.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/sparkle.wav",
+          "sha256": "a01918e4a058feba83a8cc6f9c866927978bbbea0aa63a72729c54d86fa3cb0b"
+        },
+        {
+          "upstream": "library/_shared/sfx/stamp.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/stamp.wav",
+          "sha256": "ec61d39b5b74b35e981448f8ee305df286d3df1e1cec3845899bead44fd80447"
+        },
+        {
+          "upstream": "library/_shared/sfx/sub_drop.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/sub_drop.wav",
+          "sha256": "2f18c7996ca279c1f117b372f10d309828d186f4c730f19af760906f8c21d57d"
+        },
+        {
+          "upstream": "library/_shared/sfx/swish.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/swish.wav",
+          "sha256": "d5b6812c20aa276b7dfe7d78e5297c13dcf200cebd3339ae476cab0b3c6aa791"
+        },
+        {
+          "upstream": "library/_shared/sfx/thump.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/thump.wav",
+          "sha256": "3b53f870aa065ab9bd90b93dc327cb0d03f62066ddc87f02c8219c8781c45792"
+        },
+        {
+          "upstream": "library/_shared/sfx/tick.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/tick.wav",
+          "sha256": "a558989eeb326b08f39a0c08523a4a18606d72f78b152b95a36bc83e9faf6513"
+        },
+        {
+          "upstream": "library/_shared/sfx/trailer_hit.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/trailer_hit.wav",
+          "sha256": "aed4032efee3062f1f42f6ca8e6907c86d64ff1c0e167e5517946eff2427788e"
+        },
+        {
+          "upstream": "library/_shared/sfx/water_burst.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/water_burst.wav",
+          "sha256": "426e55abc6054e369110a0502107aeff03e4ae3755cba9c3f0e212bf0e36cc29"
+        },
+        {
+          "upstream": "library/_shared/sfx/water_shot.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/water_shot.wav",
+          "sha256": "300d2c269b47709c6f6aa67dcad77317db61068bc118bb1b85df531d95074cbc"
+        },
+        {
+          "upstream": "library/_shared/sfx/whoosh.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/whoosh.wav",
+          "sha256": "dff2e3de9bb05c9f7797aa0fe680b678e51beeeb3af7ac2bc46a7f7e9ed22e7a"
+        },
+        {
+          "upstream": "library/_shared/sfx/whoosh_fast.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/whoosh_fast.wav",
+          "sha256": "1406c8c13319f7c616b3d492754a8b5d7ef6cc343c518dce131f8fb8b8286c46"
+        },
+        {
+          "upstream": "library/_shared/sfx/whoosh_low.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/whoosh_low.wav",
+          "sha256": "07c972c78082b8eb305c64f79105a8d08fa493b6e9f027d20771175d938e30fa"
+        },
+        {
+          "upstream": "library/_shared/sfx/win.wav",
+          "local": "skills/teqani-course/vendor/contentskills/library/_shared/sfx/win.wav",
+          "sha256": "a4c063489088e576cbf8070172ebd671a5ccf096a9eb389baf24dc0bda1f1b7c"
+        },
+        {
+          "upstream": "pipeline/settings.py",
+          "local": "skills/teqani-course/vendor/contentskills/pipeline/settings.py",
+          "sha256": "14cc9ceb3a4f51a30f58a89a296b89cf3a3ab741fa6257db2e60f1430be4b5a1"
+        },
+        {
+          "upstream": "pipeline/sounds.py",
+          "local": "skills/teqani-course/vendor/contentskills/pipeline/sounds.py",
+          "sha256": "04bbc96f569df658f070b2c7c4665d2ceaa15e842fb29f7a1d280bbce0e57229"
+        },
+        {
+          "upstream": "settings/defaults.json",
+          "local": "skills/teqani-course/vendor/contentskills/settings/defaults.json",
+          "sha256": "4db92829bd2e5dd6874add11342c3c5396a616e10347c679220b124c2f613763"
+        }
+      ],
+      "omitted_assets": [
+        "everything except the sound mixer (pipeline/sounds.py, pipeline/settings.py, settings/defaults.json, library/_shared/safe-zone.json) and the synthesized sound-effect library (library/_shared/sfx)"
+      ]
     }
   },
   "excluded": [

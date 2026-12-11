@@ -1,0 +1,13 @@
+.art20 { padding: 4px 10px 0; }
+.calc20 { border-radius: 18px; box-shadow: 0 0 0 1px #ebe5d8, 0 6px 16px rgba(60, 40, 20, .06); }
+.cmp19 .line .chips20 { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; justify-content: flex-start; }
+.chip20 { display: inline-block; padding: 3px 9px; border-radius: 10px; font: 700 11.5px Kf; transform-origin: 50% 100%; }
+.chip20.o { background: #ffedd5; color: #9a3412; }
+.chip20.g { background: #dcfce7; color: #166534; }
+.chip20.r { background: #fee2e2; color: #991b1b; }
+.req20 { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 5; }
+.file19.on20 { box-shadow: 0 0 0 2px #d97757, 0 8px 20px rgba(217, 119, 87, .18); }
+.fi.a20 { background: #fbe9e1; color: #c15f3c; }
+.fi.g20 { background: #f1ece2; }
+.file19.ghost20 { opacity: .55; }
+.file19 .ss-badge { font-family: Kf; }

@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#000"><canvas id=c width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"../lib/three.module.js"}}</script>
+<script type=module>
+import * as THREE from 'three';import {loadClips,Stick3D,CLIPS} from '../eng/stick3d.js';
+const q=new URLSearchParams(location.search);const name=q.get('clip');
+await loadClips([name]);
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});r.setSize(1080,1920,false);r.shadowMap.enabled=true;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#2a2238');
+sc.add(new THREE.HemisphereLight('#ffe0c0','#302040',1.2));const d=new THREE.DirectionalLight('#fff',2);d.position.set(5,10,6);d.castShadow=true;sc.add(d);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:'#6a5060'}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;sc.add(g);
+const st=new Stick3D(sc,{base:name});st.add({at:0,clip:name,from:0,pos:[0,0],yaw:0});
+const cam=new THREE.PerspectiveCamera(35,1080/1920,.1,500);
+window.dur=CLIPS[name].clip.duration;window.st=st;
+window.seek=(t)=>{st.pose(t);const h=st.world('Hips');cam.position.set(h.x+5.5,1.2,h.z);cam.lookAt(h.x,0.85,h.z);r.render(sc,cam);return [h.x.toFixed(2),h.y.toFixed(2),h.z.toFixed(2)].join(',')};
+window.READY=true;
+</script>

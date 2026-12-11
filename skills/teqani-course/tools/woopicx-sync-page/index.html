@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مزامنة أيقونات Woopicx</title>
+<meta name="claude:search" content="A library page for 1,400+ 3D Woopicx icons kept in a GitHub skills repo, with search, category filters and copy buttons for each icon's repo path. A sync panel sends search terms to a Claude scheduled task that downloads new icons straight into the repo and refreshes the page. Arabic, right-to-left, white with a clay accent; an icon catalogue and sync tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working studio tool, calm and exact; Libyan-Arabic labels.
+   IDEA: a parts cabinet — every icon sits in its own drawer, the request is a requisition slip Claude fulfils.
+   PICTURE: the wall of real icons itself, dense and colourful, under a modest title.
+   COLOUR and TYPE: white ground, graphite ink, one clay accent (#d97757); IBM Plex Sans Arabic, Inter for paths and numbers.
+   LAYOUT: wall at the start (right), slip beside it; below 900px the slip follows the wall, with a jump button up top. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#1f1e1d,#f2f0ea);--dim:light-dark(#6f6a62,#a7a29a);--line:light-dark(#e9e5de,#2c2b28);--tile:light-dark(#f6f4f0,#1e1d1b);--acc:#d97757;--acc2:light-dark(#b85a3c,#e8936f);--ok:#16a34a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.lat{font-family:Inter,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:28px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;max-width:1400px;margin:0 auto}
+.top h1{margin:0;font-size:clamp(30px,4vw,44px);line-height:1.1;font-weight:700;text-wrap:balance}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:15px;padding-bottom:6px}
+.stats b{color:var(--ink);font-family:Inter;font-weight:700}
+</style>
+<header class="top">
+  <h1>مزامنة أيقونات Woopicx</h1>
+  <div class="stats"><span><b id="nAll">1,419</b> أيقونة في المستودع</span><span><b id="nCats">8</b> أقسام</span><span>المسار <span class="lat">assets/icons/woopicx</span></span></div>
+  <a class="jump" href="#add">+ زيد أيقونات</a>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;padding:12px max(4vw,16px) 40px;max-width:1400px;margin:0 auto;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.jump{display:none;align-items:center;height:44px;padding:0 18px;border-radius:22px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:900px){.jump{display:inline-flex}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search{flex:1 1 240px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:thin}
+.cat{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;white-space:nowrap}
+.cat i{font-style:normal;font-family:Inter;font-size:13px;color:var(--dim);margin-inline-start:6px}
+.cat[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cat[aria-pressed=true] i{color:inherit;opacity:.7}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.ic{position:relative;aspect-ratio:1;border:0;border-radius:18px;background:var(--tile);padding:0;display:grid;place-items:center;transition:transform .15s}
+.ic:hover{transform:translateY(-2px)}
+.ic span{width:88px;height:88px;background-repeat:no-repeat;background-size:1056px 1056px}
+.ic.sel{box-shadow:0 0 0 3px var(--acc)}
+.more{display:block;margin:18px auto 0;height:48px;padding:0 28px;border-radius:24px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.empty{padding:40px 10px;text-align:center;color:var(--dim)}
+.found{font-size:14px;color:var(--dim)}
+</style>
+<main class="main">
+<section aria-label="مكتبة الأيقونات">
+  <div class="bar"><input class="search" id="q" type="search" placeholder="دوّر: router, coins, shield…" autocomplete="off"><span class="found" id="found"></span></div>
+  <div class="cats" id="cats" role="toolbar" aria-label="الأقسام"></div>
+  <div class="wall" id="wall"><div class="empty">قاعد يحمّل الأيقونات…</div></div>
+  <button class="more" id="more" hidden>عرض المزيد</button>
+</section>
+
+<style>
+.slip{position:sticky;top:16px;border:1.5px solid var(--line);border-radius:22px;padding:20px;background:var(--bg)}
+@media(max-width:900px){.slip{position:static}}
+.slip h2{margin:0 0 4px;font-size:22px;line-height:1.2}
+.slip p{margin:0 0 14px;color:var(--dim);font-size:15px}
+.lab{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.terms{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:6px;border:1.5px solid var(--line);border-radius:14px;align-items:center}
+.terms input{flex:1 1 120px;border:0;outline:0;background:none;height:38px;font-size:16px;padding:0 6px;direction:ltr;text-align:right}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;background:var(--acc);color:#fff;font:600 14px Inter;direction:ltr}
+.chip button{border:0;background:none;color:#fff;font-size:18px;line-height:1;padding:0 2px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sugg button{height:34px;padding:0 10px;border-radius:17px;border:1px dashed var(--line);background:none;font:500 13px Inter;color:var(--dim)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sel2{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;height:48px;overflow:hidden}
+.step button{width:48px;height:100%;border:0;background:var(--tile);font-size:22px}
+.step output{flex:1;text-align:center;font:700 18px Inter}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;margin-top:18px;border-radius:16px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0}
+.go[aria-disabled=true]{opacity:.4;cursor:not-allowed}
+.alt{display:flex;gap:8px;margin-top:8px}
+.alt button{flex:1;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.note{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--tile);font-size:14px;color:var(--dim)}
+.note a{color:var(--acc2);font-weight:600}
+.note ol{margin:6px 0 0;padding-inline-start:18px}
+pre.req{margin:10px 0 0;max-height:150px;overflow:auto;padding:10px;border-radius:12px;background:var(--tile);font:12.5px/1.5 Inter;direction:ltr;text-align:left;white-space:pre-wrap}
+.status{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--dim)}
+.status .dot{width:10px;height:10px;border-radius:5px;background:var(--line);flex:none}
+.status.run .dot{background:var(--acc);animation:pulse 1s infinite alternate}.status.ok .dot{background:var(--ok)}.status.bad .dot{background:#e5484d}
+@keyframes pulse{to{opacity:.3}}
+details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--dim);min-height:32px}
+.hist{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.hist time{color:var(--dim);font-family:Inter;font-size:13px;white-space:nowrap}
+</style>
+<aside class="slip" id="add" aria-label="طلب مزامنة">
+  <h2>زيد أيقونات للمستودع</h2>
+  <p>اكتب شن تدور عليه بالإنجليزي، واختار القسم، واضغط «زامن توا». كلود ينزّل الأيقونات ويرفعها للمستودع على main مباشرة، ويحدّث الصفحة هذي.</p>
+  <label class="lab" for="termIn">كلمات البحث</label>
+  <div class="terms" id="terms"><input id="termIn" placeholder="rocket ثم Enter" autocomplete="off"></div>
+  <div class="sugg" id="sugg"></div>
+  <div class="row2">
+    <div><label class="lab" for="cat">القسم</label><select class="sel2" id="cat"></select></div>
+    <div><label class="lab" for="lim">من كل كلمة</label><div class="step"><button type="button" id="limDn" aria-label="أقل">−</button><output id="lim">12</output><button type="button" id="limUp" aria-label="أكثر">+</button></div></div>
+  </div>
+  <div id="newCatBox" hidden><label class="lab" for="newCat">اسم القسم الجديد (إنجليزي صغير)</label><input class="sel2 lat" id="newCat" placeholder="sports" pattern="[a-z0-9_-]{1,40}"></div>
+  <label class="lab" for="col">المجموعة</label>
+  <select class="sel2" id="col"><option value="basic3d">أيقونات 3D</option><option value="base">صور عامة</option><option value="mobile-phone-mockup">موكاب تلفون</option><option value="saas-mockups">موكاب مواقع</option><option value="certificates">شهادات</option><option value="tattoo">تاتو</option></select>
+  <button type="button" class="go" id="go" aria-disabled="true">زامن توا</button>
+  <div class="status" id="status" role="status"><i class="dot"></i><span id="stTxt">قاعد يتصل بكلود…</span></div>
+  <div class="alt"><button type="button" id="reload">حدّث المكتبة</button><button type="button" id="copyAsk">نسخ أمر لكلود</button></div>
+  <details><summary>الطلب اللي يمشي لكلود</summary><pre class="req" id="req" aria-label="الطلب"></pre></details>
+  <ul class="hist" id="hist"></ul>
+</aside>
+</main>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(20,19,18,.45)}
+.dlg[hidden]{display:none}
+.card{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;background:var(--bg);padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.card .big{width:100%;aspect-ratio:16/10;border-radius:18px;background:var(--tile);display:grid;place-items:center;margin-bottom:14px}
+.card .big span{width:176px;height:176px;background-repeat:no-repeat;background-size:2112px 2112px}
+.card h3{margin:0;font:600 18px/1.35 Inter;direction:ltr;text-align:left}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 12px;font-size:14px;color:var(--dim)}
+.path{padding:10px 12px;border-radius:12px;background:var(--tile);font:13px/1.5 Inter;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts button,.acts a{display:grid;place-items:center;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;text-decoration:none;color:inherit}
+.acts .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.credit{margin-top:12px;font-size:13px;color:var(--dim)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:20px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{padding:0 max(4vw,16px) 32px;max-width:1400px;margin:0 auto;font-size:13px;color:var(--dim)}
+</style>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="card">
+    <div class="big"><span id="dImg"></span></div>
+    <h3 id="dTitle"></h3>
+    <div class="meta"><span id="dCat"></span><span>بحث: <span class="lat" id="dQ"></span></span></div>
+    <div class="path" id="dPath"></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cpPath">نسخ المسار</button>
+      <button type="button" id="cpRaw">نسخ رابط الصورة</button>
+      <a id="ghLink" href="#" target="_blank" rel="noopener">افتحها في GitHub</a>
+      <a id="wxLink" href="#" target="_blank" rel="noopener">صفحتها في Woopicx</a>
+    </div>
+    <p class="credit">في الخطة المجانية Woopicx تطلب سطر «Image from Woopicx.com» في التصميم.</p>
+    <div class="acts" style="grid-template-columns:1fr"><button type="button" id="dClose">سكّر</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<footer>الصور من Woopicx.com، والرخصة تسمح بالاستعمال التجاري والتعديل، وتمنع بيعها أو توزيعها زي ما هي. المعاينة هنا مصغّرة، والنسخة في المستودع ‎512px‎ بخلفية شفافة.</footer>
+
+<script>
+{
+const REPO = 'Hadani0mar/skill', BASE = 'assets/icons/woopicx/';
+const CAT_AR = {tech:'تقنية', ai_code:'ذكاء وبرمجة', office:'مكتب', money:'فلوس', security:'أمان', social:'تواصل', home_life:'بيت وحياة', media:'ميديا'};
+const SUGG = ['rocket','robot','smartphone','trophy','gift box','car','coffee','map pin','heart','fire','headphones','calendar'];
+const PAGE = 120, $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catName = (c) => CAT_AR[c] || c;
+let ICONS = [], view = [], shown = 0, curCat = 'all', curIcon = null;
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }};
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800) }
+async function copy(text, msg) { try { await navigator.clipboard.writeText(text); toast(msg) } catch { toast('ما قدرتش ننسخ، انسخه يدوي') } }
+const spritePos = (ic, d) => `background-image:url(sprites/s${ic[5]}.webp);background-position:${-(ic[6] % 12) * d}px ${-Math.floor(ic[6] / 12) * d}px`;
+
+function renderCats() {
+  const counts = ICONS.reduce((m, ic) => (m[ic[1]] = (m[ic[1]] || 0) + 1, m), {});
+  const keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  $('cats').innerHTML = [['all', 'الكل', ICONS.length], ...keys.map((k) => [k, catName(k), counts[k]])]
+    .map(([k, n, c]) => `<button type="button" class="cat" data-c="${esc(k)}" aria-pressed="${k === curCat}">${esc(n)}<i>${c.toLocaleString('en')}</i></button>`).join('');
+  const opts = keys.map((k) => `<option value="${esc(k)}">${esc(catName(k))} · ${esc(k)}</option>`).join('');
+  $('cat').innerHTML = opts + '<option value="__new">قسم جديد…</option>';
+  $('nAll').textContent = ICONS.length.toLocaleString('en'); $('nCats').textContent = keys.length;
+}
+function filter() {
+  const q = $('q').value.trim().toLowerCase();
+  view = ICONS.filter((ic) => (curCat === 'all' || ic[1] === curCat) && (!q || ic[0].toLowerCase().includes(q) || ic[2].toLowerCase().includes(q) || catName(ic[1]).includes(q)));
+  shown = 0; $('wall').innerHTML = ''; more();
+  $('found').textContent = q || curCat !== 'all' ? `${view.length.toLocaleString('en')} نتيجة` : '';
+  if (!view.length) $('wall').innerHTML = '<div class="empty">ما فيش أيقونات بهالبحث. زيدها من الطلب على اليمين.</div>';
+}
+function more() {
+  const part = view.slice(shown, shown + PAGE);
+  $('wall').insertAdjacentHTML('beforeend', part.map((ic) => `<button type="button" class="ic" data-i="${ICONS.indexOf(ic)}" aria-label="${esc(ic[0])}" title="${esc(ic[0])}"><span style="${spritePos(ic, 88)}"></span></button>`).join(''));
+  shown += part.length; $('more').hidden = shown >= view.length;
+  if (!$('more').hidden) $('more').textContent = `عرض المزيد (${(view.length - shown).toLocaleString('en')})`;
+}
+function openIcon(ic) {
+  curIcon = ic; $('dImg').setAttribute('style', spritePos(ic, 176)); $('dTitle').textContent = ic[0];
+  $('dCat').textContent = catName(ic[1]); $('dQ').textContent = ic[2]; $('dPath').textContent = BASE + ic[3];
+  $('ghLink').href = `https://github.com/${REPO}/blob/main/${BASE}${encodeURI(ic[3])}`;
+  $('wxLink').href = `https://woopicx.com/asset/${encodeURIComponent(ic[4])}`;
+  $('dlg').hidden = false; $('cpPath').focus();
+}
+const closeIcon = () => { $('dlg').hidden = true; curIcon = null };
+
+/* the request slip */
+let terms = store.get('wx.terms', []), lim = store.get('wx.lim', 12), mcp = null, busy = false, pollH = 0;
+const SERVER = 'Claude Code Remote', TRIGGER = 'trig_01KXHBmSCFVLsNMJg9fVov77';
+function setStatus(cls, txt) { $('status').className = 'status ' + cls; $('stTxt').textContent = txt }
+function payloadOf(r) { let p = r && (r.payload ?? r); if (typeof p === 'string') { try { p = JSON.parse(p) } catch {} } return p }
+function findRun(p) {
+  const txt = typeof p === 'string' ? p : JSON.stringify(p || {});
+  const list = (p && (p.triggers || p.data || p.items)) || [];
+  const t = Array.isArray(list) ? list.find((x) => x && (x.id === TRIGGER || x.trigger_id === TRIGGER)) : null;
+  return t ? t.last_run || null : (txt.includes(TRIGGER) ? 'unknown' : null);
+}
+const when = (iso) => { try { const d = new Date(iso); return `${d.toLocaleDateString('en-GB')} ${d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'})}` } catch { return '' } };
+async function poll(soon) {
+  clearTimeout(pollH); if (!mcp) return;
+  try {
+    const run = findRun(payloadOf(await mcp.callTool(SERVER, 'list_triggers', {limit: 100})));
+    if (!run || run === 'unknown') setStatus('', 'جاهز. ما فيش مزامنة سابقة من الصفحة.');
+    else if (/RUNNING|PENDING|QUEUED|STARTED/i.test(run.status || '') || (run.fired_at && !run.finished_at)) { setStatus('run', `كلود قاعد يزامن (بدا ${when(run.fired_at)})…`); pollH = setTimeout(poll, 20000); return }
+    else if (/SUCC/i.test(run.status || '')) setStatus('ok', `آخر مزامنة كملت ${when(run.finished_at || run.fired_at)}. اضغط «حدّث المكتبة» تشوف الجديد.`);
+    else setStatus('bad', `آخر مزامنة ما كملتش (${run.status || '؟'}).`);
+  } catch { setStatus('', 'جاهز.') }
+  if (soon) pollH = setTimeout(poll, 20000);
+}
+function category() { return $('cat').value === '__new' ? $('newCat').value.trim().toLowerCase() : $('cat').value }
+function request() { const c = category(); return {queries: terms.map((q) => ({q, category: c, limit: lim, collection: $('col').value}))} }
+function stamp() { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}T${p(d.getUTCHours())}-${p(d.getUTCMinutes())}-${p(d.getUTCSeconds())}Z` }
+function renderSlip() {
+  $('terms').querySelectorAll('.chip').forEach((n) => n.remove());
+  $('termIn').insertAdjacentHTML('beforebegin', terms.map((t, i) => `<span class="chip">${esc(t)}<button type="button" data-x="${i}" aria-label="شيل ${esc(t)}">×</button></span>`).join(''));
+  $('sugg').innerHTML = SUGG.filter((s) => !terms.includes(s)).slice(0, 8).map((s) => `<button type="button" data-s="${esc(s)}">+ ${esc(s)}</button>`).join('');
+  $('lim').textContent = lim; $('newCatBox').hidden = $('cat').value !== '__new';
+  const ok = terms.length > 0 && /^[a-z0-9_-]{1,40}$/.test(category());
+  const json = JSON.stringify(request(), null, 1);
+  $('req').textContent = terms.length ? json : 'زيد كلمة بحث وحدة على الأقل.';
+  $('go').setAttribute('aria-disabled', String(!ok || !mcp || busy));
+  store.set('wx.terms', terms); store.set('wx.lim', lim);
+  const hist = store.get('wx.hist', []);
+  $('hist').innerHTML = hist.slice(0, 5).map((h) => `<li><span class="lat">${esc(h.terms.join(', '))} → ${esc(h.cat || '')}</span><time>${esc(h.at)}</time></li>`).join('');
+}
+function addTerm(v) { v = v.trim().toLowerCase().slice(0, 60); if (v && !terms.includes(v) && terms.length < 40) terms.push(v); $('termIn').value = ''; renderSlip() }
+
+$('termIn').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTerm($('termIn').value) } else if (e.key === 'Backspace' && !$('termIn').value && terms.length) { terms.pop(); renderSlip() } });
+$('termIn').addEventListener('blur', () => { if ($('termIn').value.trim()) addTerm($('termIn').value) });
+$('terms').addEventListener('click', (e) => { const x = e.target.closest('[data-x]'); if (x) { terms.splice(+x.dataset.x, 1); renderSlip() } else $('termIn').focus() });
+$('sugg').addEventListener('click', (e) => { const s = e.target.closest('[data-s]'); if (s) addTerm(s.dataset.s) });
+$('limDn').onclick = () => { lim = Math.max(1, lim - 2); renderSlip() }; $('limUp').onclick = () => { lim = Math.min(50, lim + 2); renderSlip() };
+['cat', 'col', 'newCat'].forEach((id) => $(id).addEventListener('input', renderSlip));
+$('go').addEventListener('click', async () => {
+  if ($('go').getAttribute('aria-disabled') === 'true') { if (!terms.length) toast('زيد كلمة بحث قبل'); else if (!mcp) toast('الزر يخدم من حسابك في Claude بس'); return }
+  busy = true; renderSlip(); setStatus('run', 'قاعد يبعت الطلب…');
+  try {
+    await mcp.callTool(SERVER, 'fire_trigger', {trigger_id: TRIGGER, text: JSON.stringify(request())});
+    const hist = store.get('wx.hist', []); const d = new Date();
+    hist.unshift({terms: [...terms], cat: category(), at: `${d.toLocaleDateString('en-GB')} ${d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'})}`});
+    store.set('wx.hist', hist.slice(0, 20)); terms = [];
+    setStatus('run', 'كلود بدا المزامنة. الأيقونات تطلع هنا لما يكمل (دقايق).'); poll(true);
+  } catch (e) {
+    setStatus('bad', e && e.code === 'consent_denied' ? 'ما عطيتش الإذن للصفحة.' : 'ما قدرتش نبدا المزامنة. جرب مرة ثانية.');
+  } finally { busy = false; renderSlip() }
+});
+$('reload').onclick = () => location.reload();
+$('copyAsk').onclick = () => terms.length ? copy(`زامن أيقونات Woopicx للمستودع Hadani0mar/skill بالطلب هذا: حطه في assets/icons/woopicx/requests/${stamp()}.json واعمل commit وpush على main، والوركفلو يكمل:\n${JSON.stringify(request())}`, 'نسخت الأمر، الصقه لكلود') : toast('زيد كلمة بحث قبل');
+
+/* library events */
+$('q').addEventListener('input', () => { clearTimeout(filter.h); filter.h = setTimeout(filter, 120) });
+$('cats').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; curCat = b.dataset.c; $('cats').querySelectorAll('.cat').forEach((n) => n.setAttribute('aria-pressed', String(n === b))); filter() });
+$('wall').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) openIcon(ICONS[+b.dataset.i]) });
+$('more').onclick = more;
+$('dClose').onclick = closeIcon; $('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) closeIcon() });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('dlg').hidden) closeIcon() });
+$('cpPath').onclick = () => curIcon && copy(BASE + curIcon[3], 'نسخت المسار');
+$('cpRaw').onclick = () => curIcon && copy(`https://raw.githubusercontent.com/${REPO}/main/${BASE}${encodeURI(curIcon[3])}`, 'نسخت رابط الصورة');
+
+renderSlip();
+(async () => { for (let i = 0; i < 50 && !window.claude?.use; i++) await new Promise((r) => setTimeout(r, 100));
+  try { mcp = window.claude?.use ? await window.claude.use('mcp') : null } catch { mcp = null }
+  if (mcp) { setStatus('', 'جاهز.'); poll() } else setStatus('bad', 'الزر يخدم لما تفتح الصفحة من حسابك في Claude. تقدر تنسخ الأمر وتلصقه لكلود.'); renderSlip() })();
+fetch('icons.json').then((r) => r.json()).then((d) => { ICONS = d; renderCats(); renderSlip(); filter() })
+  .catch(() => { $('wall').innerHTML = '<div class="empty">ما قدرتش نحمّل قائمة الأيقونات. حدّث الصفحة.</div>' });
+}
+</script>
+</body>
+</html>

@@ -18,12 +18,15 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 | [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills/tree/f4542923f7f796a1fa0e544cbfc1109d5eec87d8) | `f4542923f7f7` | MIT | Original studio-script and 8 Markdown references, no editing engine or media |
 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline/tree/034f4bf9902c6adcf3cf39d82f85e6010cb4e094) | `034f4bf9902c` | MIT | hairline-create (SKILL.md, kernel, bench, scripts, guides, 2 examples) and hairline-adopt SKILL.md; no npm package, registry, fixtures or CI |
 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video/tree/03ceb42f7fa2c4439aca01752118044baabffb8f) | `03ceb42f7fa2` | MIT | watch SKILL.md and 10 runtime scripts; no tests, hooks, plugin manifests or release tooling |
+| [blotato/contentskills](https://github.com/blotato/contentskills/tree/5a5e1319f68d6e1a1884139d0cc2696bf25ed046) | `5a5e1319f68d` | MIT | Sound mixer (sounds.py + settings) and the synthesized sound-effect library, in `skills/teqani-course/vendor/contentskills/` |
 
 ## Retained notices and adaptation boundaries
 
 - Studio Script: Copyright (c) 2026 Melvyn Malherbe (MIT), source license stored in `skills/studio-script/LICENSE.upstream`; only the 9 original Markdown files were imported, along with a separately authored `INTEGRATION.md`.
 - Hairline: Copyright (c) 2026 Lucas Marques (MIT), source license stored in `skills/hairline-create/LICENSE.upstream` and `skills/hairline-adopt/LICENSE.upstream`; all imported files are verbatim, with separately authored `INTEGRATION.md` files and channel figures in `examples/17-hairline-figures/`.
 - Watch: Copyright (c) 2026 Bradley Bonanno (MIT), source license stored in `skills/watch/LICENSE.upstream`; SKILL.md and the 10 runtime scripts are verbatim, with a separately authored `INTEGRATION.md`. It installs nothing on import; optional WhisperX setup and cloud engines run only when chosen.
+
+- ContentSkills: Copyright (c) 2026 Blotato (MIT), source license stored in `skills/teqani-course/vendor/contentskills/LICENSE.upstream`; the mixer, its settings and the synthesized sound effects are verbatim, used by `skills/teqani-course/scripts/mix.sh`.
 
 - Each imported skill includes LICENSE or LICENSE.upstream. HyperFrames/Shotcraft Apache-2.0 notices remain in their source files; local INTEGRATION.md explains adaptation.
 - The MIT earshot sound kit bundled with html-explainer-video is Copyright (c) 2026 Leon Lin. Its original sounds/LICENSE.txt and kit.json are included. Channel routing uses restrained click/key/slide cues; bells/pop/riser files are not default creative choices.

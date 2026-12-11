@@ -1,0 +1,82 @@
+/* Lesson 02, v4: ContentSkills "minimal" look (charcoal field → warm ivory), stageshow phone, Woopicx icons. */
+@font-face { font-family: Kf; font-weight: 400; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2); }
+@font-face { font-family: Kf; font-weight: 500; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-500-normal.woff2); }
+@font-face { font-family: Kf; font-weight: 600; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2); }
+@font-face { font-family: Kf; font-weight: 700 900; src: url(../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2); }
+@font-face { font-family: In; src: url(../assets/Inter.ttf); font-weight: 100 900; }
+@font-face { font-family: Am; font-weight: 700; src: url(../node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2); }
+@font-face { font-family: 'JetBrains Mono'; src: url(../assets/JetBrainsMono.ttf); font-weight: 100 900; }
+html, body { margin: 0; background: #1f1e1d; }
+#root { width: 1080px; height: 1920px; }
+
+.f22 { position: absolute; inset: 0; overflow: hidden; font-family: Kf, In, sans-serif; }
+.f22 .ph19 { position: absolute; left: 50%; top: 0; transform-origin: 50% 0; }
+.field { position: absolute; inset: 0; }
+.field.dark { background: #1f1e1d; }
+.field.lite { background: #f8f1ea; }
+.dots { position: absolute; inset: -60px; background-image: radial-gradient(rgba(250, 249, 245, .09) 1.6px, transparent 1.8px); background-size: 46px 46px; }
+.dots.lt { background-image: radial-gradient(rgba(60, 45, 30, .07) 1.6px, transparent 1.8px); }
+.vig { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, .45)); }
+.glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(217, 119, 87, .20), transparent); pointer-events: none; }
+
+/* captions: minimal "top-line" — one line of narration at the top, revealed word by word out of a soft blur */
+.cap22 { position: absolute; left: 110px; right: 110px; top: 300px; direction: rtl; text-align: center; font: 600 62px/1.32 Kf; letter-spacing: 0; text-wrap: balance; }
+.cap22 .w { display: inline-block; position: relative; margin: 0 .1em; }
+.cap22 .bd { font-weight: 700; }
+.cap22 .sf { font: 700 1.16em/1 Am; }
+.cap22 .hl { padding: 0 .16em; }
+.cap22 .hl em { position: absolute; inset: .06em 0 .02em; border-radius: .14em; transform-origin: 100% 50%; }
+.cap22 .hl b { position: relative; font-weight: 700; }
+.cap22 .hl u { position: absolute; left: -.06em; top: .04em; bottom: .0em; width: 5px; border-radius: 3px; }
+.cap22 [dir=ltr] { font-family: In; font-weight: 700; }
+
+/* hero: the finished tool, as a floating artifact card */
+.hero22 { position: absolute; left: 540px; top: 640px; width: 360px; transform-origin: 50% 0; }
+.card22 { border-radius: 22px; background: #faf9f5; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 80px rgba(0, 0, 0, .55); overflow: hidden; }
+.card22 .ah { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #ece6dc; direction: rtl; font: 700 14px Kf; color: #2b2520; }
+.card22 .ah .tag { margin-right: auto; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; background: #f1ede4; font: 600 11px In; color: #6f6a5d; direction: ltr; }
+.pill22 { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 16px 18px 16px 30px; border-radius: 44px; background: #30302e; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 18px 40px rgba(0, 0, 0, .4); direction: rtl; white-space: nowrap; font: 600 38px Kf; color: #faf9f5; }
+.pill22 .snd { width: 58px; height: 58px; border-radius: 29px; background: #d97757; display: grid; place-items: center; flex: none; }
+.pill22 .star { width: 42px; height: 42px; }
+.kc22 { display: inline-block; width: 4px; height: 1.05em; background: #d97757; vertical-align: -0.15em; margin-right: 3px; border-radius: 2px; }
+
+/* "02" */
+.big02 { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font: 900 520px/1 In; color: #faf9f5; letter-spacing: -.04em; }
+.big02 .slot { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.big02 .slot span { display: block; }
+.lbl22 { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; }
+.chip22 { display: inline-flex; align-items: center; gap: 14px; padding: 14px 30px; border-radius: 40px; font: 700 44px Kf; direction: rtl; white-space: nowrap; }
+.chip22.clay { background: #d97757; color: #fff; }
+.chip22.ink { background: #30302e; color: #faf9f5; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.chip22.ivory { background: #faf9f5; color: #1f1e1d; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.chip22.red { background: #e5484d; color: #fff; }
+.chip22.green { background: #16a34a; color: #fff; }
+.chip22 .mono { font: 700 40px In; direction: ltr; }
+.mono22 { font-family: 'JetBrains Mono'; font-weight: 600; letter-spacing: .02em; }
+
+/* icon tiles: Woopicx 3D icons on graphite tiles */
+.tile22 { position: absolute; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 52px; background: #2a2927; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .07), 0 30px 60px rgba(0, 0, 0, .45); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tile22 img { width: 180px; height: 180px; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); }
+.tile22 .tl { margin-top: 8px; font: 700 44px Kf; color: #faf9f5; direction: rtl; }
+.tile22 .ta { margin-top: 2px; font: 600 30px 'JetBrains Mono'; color: rgba(250, 249, 245, .55); direction: ltr; }
+.ico22 { position: absolute; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .5)); }
+.ico22.lt { filter: drop-shadow(0 20px 26px rgba(80, 50, 20, .28)); }
+.tape22 { position: absolute; width: 230px; margin-left: -115px; background: #faf9f5; border-radius: 6px 6px 0 0; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 18px; box-sizing: border-box; }
+.tape22 .tr { display: flex; justify-content: space-between; font: 600 30px/1.55 'JetBrains Mono'; color: #2b2520; direction: ltr; }
+.tape22 .tr i { font-style: normal; color: #a2958a; }
+
+/* budget meter */
+.meter22 { position: absolute; left: 110px; right: 110px; top: 1040px; height: 74px; border-radius: 37px; background: #30302e; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .07); overflow: visible; }
+.meter22 .fill { position: absolute; right: 0; top: 0; bottom: 0; border-radius: 37px; }
+.meter22 .lim { position: absolute; top: -26px; bottom: -26px; width: 6px; margin-left: -3px; border-radius: 3px; background: #faf9f5; }
+.meter22 .liml { position: absolute; top: -92px; transform: translateX(-50%); white-space: nowrap; font: 700 34px Kf; color: rgba(250, 249, 245, .7); direction: rtl; }
+.num22 { position: absolute; left: 0; right: 0; text-align: center; font: 900 230px/1 In; letter-spacing: -.03em; direction: ltr; }
+.num22 small { font: 700 70px Kf; margin-left: 22px; letter-spacing: 0; }
+
+/* light part */
+.iris { position: absolute; inset: 0; background: #f8f1ea; }
+.topfade { position: absolute; left: 0; right: 0; top: 0; height: 640px; background: linear-gradient(rgba(248, 241, 234, .97) 70%, rgba(248, 241, 234, 0)); pointer-events: none; }
+.bug22 { position: absolute; right: 175px; top: 215px; width: 64px; height: 64px; }
+.sat22 { position: absolute; }
+.save22 { position: absolute; left: 540px; top: 1250px; transform-origin: 50% 50%; display: flex; align-items: center; gap: 16px; padding: 22px 44px; margin-left: -10px; border-radius: 60px; background: #1f1e1d; color: #faf9f5; font: 700 60px Kf; direction: rtl; box-shadow: 0 24px 50px rgba(40, 25, 10, .35); white-space: nowrap; }
+.save22.on { background: #d97757; }

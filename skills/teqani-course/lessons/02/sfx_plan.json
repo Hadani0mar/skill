@@ -1,0 +1,270 @@
+{
+ "sounds": [
+  {
+   "name": "punch",
+   "at": 0.0,
+   "gain": -15
+  },
+  {
+   "name": "click",
+   "at": 0.75,
+   "gain": -19
+  },
+  {
+   "name": "pop",
+   "at": 1.58,
+   "gain": -17
+  },
+  {
+   "name": "blip_up",
+   "at": 1.94,
+   "gain": -18
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 2.32,
+   "gain": -15
+  },
+  {
+   "name": "tick",
+   "at": 2.98,
+   "gain": -14
+  },
+  {
+   "name": "pop",
+   "at": 3.44,
+   "gain": -17
+  },
+  {
+   "name": "whoosh",
+   "at": 4.3,
+   "gain": -17
+  },
+  {
+   "name": "thump",
+   "at": 4.58,
+   "gain": -15
+  },
+  {
+   "name": "pop_hi",
+   "at": 5.98,
+   "gain": -18
+  },
+  {
+   "name": "swish",
+   "at": 6.37,
+   "gain": -19
+  },
+  {
+   "name": "pop",
+   "at": 6.62,
+   "gain": -16
+  },
+  {
+   "name": "pop_hi",
+   "at": 7.68,
+   "gain": -16
+  },
+  {
+   "name": "pop",
+   "at": 8.42,
+   "gain": -16
+  },
+  {
+   "name": "pop_hi",
+   "at": 9.44,
+   "gain": -16
+  },
+  {
+   "name": "whoosh_low",
+   "at": 10.36,
+   "gain": -16
+  },
+  {
+   "name": "thump",
+   "at": 10.62,
+   "gain": -15
+  },
+  {
+   "name": "key_run",
+   "at": 11.05,
+   "gain": -19
+  },
+  {
+   "name": "pop_hi",
+   "at": 11.45,
+   "gain": -18
+  },
+  {
+   "name": "tick",
+   "at": 11.75,
+   "gain": -20
+  },
+  {
+   "name": "tick",
+   "at": 12.0,
+   "gain": -20
+  },
+  {
+   "name": "riser",
+   "at": 12.32,
+   "gain": -17
+  },
+  {
+   "name": "impact",
+   "at": 13.25,
+   "gain": -13
+  },
+  {
+   "name": "reject",
+   "at": 13.55,
+   "gain": -17
+  },
+  {
+   "name": "stamp",
+   "at": 14.36,
+   "gain": -14
+  },
+  {
+   "name": "whoosh",
+   "at": 14.92,
+   "gain": -15
+  },
+  {
+   "name": "sparkle",
+   "at": 15.25,
+   "gain": -19
+  },
+  {
+   "name": "key_run",
+   "at": 16.45,
+   "gain": -20
+  },
+  {
+   "name": "pop_hi",
+   "at": 18.04,
+   "gain": -18
+  },
+  {
+   "name": "pop_hi",
+   "at": 18.74,
+   "gain": -18
+  },
+  {
+   "name": "click",
+   "at": 19.99,
+   "gain": -16
+  },
+  {
+   "name": "ding",
+   "at": 20.3,
+   "gain": -16
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 20.66,
+   "gain": -18
+  },
+  {
+   "name": "blip_up",
+   "at": 20.95,
+   "gain": -18
+  },
+  {
+   "name": "key_run",
+   "at": 22.45,
+   "gain": -21
+  },
+  {
+   "name": "tick",
+   "at": 23.73,
+   "gain": -19
+  },
+  {
+   "name": "pop_hi",
+   "at": 24.0,
+   "gain": -18
+  },
+  {
+   "name": "coin",
+   "at": 24.66,
+   "gain": -15
+  },
+  {
+   "name": "whoosh_low",
+   "at": 26.6,
+   "gain": -17
+  },
+  {
+   "name": "key_run",
+   "at": 26.9,
+   "gain": -21
+  },
+  {
+   "name": "click",
+   "at": 27.33,
+   "gain": -16
+  },
+  {
+   "name": "thump",
+   "at": 27.6,
+   "gain": -16
+  },
+  {
+   "name": "reject",
+   "at": 27.82,
+   "gain": -18
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 28.1,
+   "gain": -17
+  },
+  {
+   "name": "blip_up",
+   "at": 28.75,
+   "gain": -17
+  },
+  {
+   "name": "win",
+   "at": 30.45,
+   "gain": -16
+  },
+  {
+   "name": "pop",
+   "at": 31.2,
+   "gain": -16
+  },
+  {
+   "name": "click",
+   "at": 31.52,
+   "gain": -16
+  },
+  {
+   "name": "blip_up",
+   "at": 31.8,
+   "gain": -17
+  },
+  {
+   "name": "whoosh_low",
+   "at": 32.15,
+   "gain": -19
+  },
+  {
+   "name": "pop",
+   "at": 32.72,
+   "gain": -17
+  },
+  {
+   "name": "click",
+   "at": 33.26,
+   "gain": -15
+  },
+  {
+   "name": "blip_up",
+   "at": 33.55,
+   "gain": -17
+  }
+ ],
+ "voiceLufs": -14
+}
