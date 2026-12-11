@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "sources": {
     "gsap": {
       "repository": "greensock/gsap-skills",
@@ -7880,6 +7880,33 @@
       ],
       "omitted_assets": [
         "everything except the sound mixer (pipeline/sounds.py, pipeline/settings.py, settings/defaults.json, library/_shared/safe-zone.json) and the synthesized sound-effect library (library/_shared/sfx)"
+      ]
+    },
+    "agency_agents_tiktok": {
+      "repository": "msitarzewski/agency-agents",
+      "revision": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+      "license": "MIT",
+      "modules": [
+        {
+          "name": "tiktok-strategist",
+          "upstream": "marketing/marketing-tiktok-strategist.md",
+          "local": "skills/tiktok-strategist"
+        }
+      ],
+      "files": [
+        {
+          "upstream": "marketing/marketing-tiktok-strategist.md",
+          "local": "skills/tiktok-strategist/upstream/marketing-tiktok-strategist.md",
+          "sha256": "980ca09138f63ec2d934e111af4fa59d76a483bb23220a5f862aa4e9f0c9124a"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/tiktok-strategist/LICENSE.upstream",
+          "sha256": "9a45258434d5cedf0af73c9ad4771373701225038d246c49219026c33677f66f"
+        }
+      ],
+      "omitted_assets": [
+        "every other agent, script and integration in the repository; only the TikTok Strategist file and the licence are copied"
       ]
     }
   },
