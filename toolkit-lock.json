@@ -7908,6 +7908,394 @@
       "omitted_assets": [
         "every other agent, script and integration in the repository; only the TikTok Strategist file and the licence are copied"
       ]
+    },
+    "contentskills_skills": {
+      "repository": "blotato/contentskills",
+      "revision": "c89ce124c32571e0011061659efc2fafd7a8e024",
+      "license": "MIT",
+      "modules": [
+        {
+          "name": "brand-brief",
+          "upstream": "skills/brand-brief",
+          "local": "skills/brand-brief"
+        },
+        {
+          "name": "collage",
+          "upstream": "skills/collage",
+          "local": "skills/collage"
+        },
+        {
+          "name": "content-coach",
+          "upstream": "skills/content-coach",
+          "local": "skills/content-coach"
+        },
+        {
+          "name": "generate",
+          "upstream": "skills/generate",
+          "local": "skills/generate"
+        },
+        {
+          "name": "make-video",
+          "upstream": "skills/make-video",
+          "local": "skills/make-video"
+        },
+        {
+          "name": "newsprint",
+          "upstream": "skills/newsprint",
+          "local": "skills/newsprint"
+        },
+        {
+          "name": "personal-brand-os",
+          "upstream": "skills/personal-brand-os",
+          "local": "skills/personal-brand-os"
+        },
+        {
+          "name": "phosphor",
+          "upstream": "skills/phosphor",
+          "local": "skills/phosphor"
+        },
+        {
+          "name": "post-grader",
+          "upstream": "skills/post-grader",
+          "local": "skills/post-grader"
+        },
+        {
+          "name": "post-scheduler",
+          "upstream": "skills/post-scheduler",
+          "local": "skills/post-scheduler"
+        },
+        {
+          "name": "post-writer",
+          "upstream": "skills/post-writer",
+          "local": "skills/post-writer"
+        },
+        {
+          "name": "quality-check",
+          "upstream": "skills/quality-check",
+          "local": "skills/quality-check"
+        },
+        {
+          "name": "repurpose",
+          "upstream": "skills/repurpose",
+          "local": "skills/repurpose"
+        },
+        {
+          "name": "reverse-engineer",
+          "upstream": "skills/reverse-engineer",
+          "local": "skills/reverse-engineer"
+        },
+        {
+          "name": "setup",
+          "upstream": "skills/setup",
+          "local": "skills/setup"
+        },
+        {
+          "name": "viral-hooks",
+          "upstream": "skills/viral-hooks",
+          "local": "skills/viral-hooks"
+        }
+      ],
+      "files": [
+        {
+          "upstream": "skills/brand-brief/SKILL.md",
+          "local": "skills/brand-brief/SKILL.md",
+          "sha256": "645c3066656214095689ac7013efe54ba289ab2c2bb5edab19bb3df2f5bbdf5f"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/brand-brief/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/collage/SKILL.md",
+          "local": "skills/collage/SKILL.md",
+          "sha256": "38463bceaa7d437627c1b6978c4e6d99951ad37d5c9cf42c255ae246deb74aba"
+        },
+        {
+          "upstream": "skills/collage/template/build-storyboard.py",
+          "local": "skills/collage/template/build-storyboard.py",
+          "sha256": "bc1f702cbd7265014aae78d200f310466c393b16de51692b1f7a846f634edec5"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/collage/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/content-coach/SKILL.md",
+          "local": "skills/content-coach/SKILL.md",
+          "sha256": "f49f6f73df7ff62df2e189a752b2504e0893be963850ca442188eb5901ba038d"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/content-coach/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/generate/.env.example",
+          "local": "skills/generate/.env.example",
+          "sha256": "a0de5a1d78ea82edf881a7fde35c9612b154dbd3e86902a33e00ffd55e2c441a"
+        },
+        {
+          "upstream": "skills/generate/.gitignore",
+          "local": "skills/generate/.gitignore",
+          "sha256": "8437ed9958cafbb0fc2d97a0a28c822ee385e87a4f71a128627093739a33c3df"
+        },
+        {
+          "upstream": "skills/generate/README.md",
+          "local": "skills/generate/README.md",
+          "sha256": "d0c541dd1b4fe4a65210865071fce834b4a9f94f52000eb90e2d72c0df32474f"
+        },
+        {
+          "upstream": "skills/generate/SKILL.md",
+          "local": "skills/generate/SKILL.md",
+          "sha256": "e4a46f2207325b96d7e7ecce8a0c9f66dac2b66942e76faee023436357a0e3df"
+        },
+        {
+          "upstream": "skills/generate/animate.sh",
+          "local": "skills/generate/animate.sh",
+          "sha256": "7ffea53727cb62843333c8f9351ddf205688ee1a43672f7d0d267231673dd22e"
+        },
+        {
+          "upstream": "skills/generate/balance.sh",
+          "local": "skills/generate/balance.sh",
+          "sha256": "3d01cdc3f8e92bfb3bff82422be370a307342709f57d5191599f0876e6527e81"
+        },
+        {
+          "upstream": "skills/generate/draft-image.sh",
+          "local": "skills/generate/draft-image.sh",
+          "sha256": "afa68b4cca671849e6138fef0c6b3b4b2ea57eed28e1628645b6778c43a4857f"
+        },
+        {
+          "upstream": "skills/generate/ledger.py",
+          "local": "skills/generate/ledger.py",
+          "sha256": "d035c681dc114819fa544a2bdbaaf0ab60ba988d6b32ec3e2a8cbfc0a1f1027a"
+        },
+        {
+          "upstream": "skills/generate/models/gpt-image-2.md",
+          "local": "skills/generate/models/gpt-image-2.md",
+          "sha256": "c4769bc459167470b4130858dbc01779d233e3dfc291653588d00bed3f8ed54f"
+        },
+        {
+          "upstream": "skills/generate/models/nano-banana-2.md",
+          "local": "skills/generate/models/nano-banana-2.md",
+          "sha256": "14f3ce7b213f0b1b70d02c8b42ef9f4fb2e9f52ca42becc08c6bbaaf9d83ddce"
+        },
+        {
+          "upstream": "skills/generate/models/seedance-1-0-lite-image-to-video.md",
+          "local": "skills/generate/models/seedance-1-0-lite-image-to-video.md",
+          "sha256": "34a01e50548ca608435cdc0d116f23e61603123bfce52715a6f11bfa13acc15b"
+        },
+        {
+          "upstream": "skills/generate/models/seedance-1-0-pro-image-to-video.md",
+          "local": "skills/generate/models/seedance-1-0-pro-image-to-video.md",
+          "sha256": "705884b984ac4f81d448025f0a7526f0612c3f6c0f216f8494a7c9ea937b2242"
+        },
+        {
+          "upstream": "skills/generate/models/seedance-2-5-image-to-video.md",
+          "local": "skills/generate/models/seedance-2-5-image-to-video.md",
+          "sha256": "102c9187c5082e6fd2d473fbddaffc3165f4386128449eacb643fad6f0609a66"
+        },
+        {
+          "upstream": "skills/generate/models/wan-2-6-image-to-video.md",
+          "local": "skills/generate/models/wan-2-6-image-to-video.md",
+          "sha256": "31cde76baf5679891507cff450730e3c0b8e18ffc976e06b4d7a7e87ffdc6460"
+        },
+        {
+          "upstream": "skills/generate/presets/app-watermark.md",
+          "local": "skills/generate/presets/app-watermark.md",
+          "sha256": "38e73477d5f0b5683f82657bcc3fada9b3aed374866d7ff083efae39dd74cb4d"
+        },
+        {
+          "upstream": "skills/generate/presets/before-after.md",
+          "local": "skills/generate/presets/before-after.md",
+          "sha256": "a99370667148bdedd7bb4e17f0ea0944bf50d8e7522f875359063ecf17c67c1d"
+        },
+        {
+          "upstream": "skills/generate/presets/brand-style.md",
+          "local": "skills/generate/presets/brand-style.md",
+          "sha256": "29f4d8ff751eb3eaf317c8c0a33a6d7e02a0c0015392bb1dcb8c9005dd533916"
+        },
+        {
+          "upstream": "skills/generate/presets/listicle.md",
+          "local": "skills/generate/presets/listicle.md",
+          "sha256": "28bba5496757b3df64308e96d774dfd054dbb93a1d22bfba344c9a9c91d4b065"
+        },
+        {
+          "upstream": "skills/generate/presets/pov.md",
+          "local": "skills/generate/presets/pov.md",
+          "sha256": "c75347bb53adee028fcaed5df67a7b92712a964ba7c279afd468dfb64030df87"
+        },
+        {
+          "upstream": "skills/generate/presets/problem-solution.md",
+          "local": "skills/generate/presets/problem-solution.md",
+          "sha256": "bfb55e83e487f1edc7d6dddda9d28828ee496def46987030e66084bbf5605e20"
+        },
+        {
+          "upstream": "skills/generate/presets/story.md",
+          "local": "skills/generate/presets/story.md",
+          "sha256": "bbc6a141a0f49dbebb8925e003738b90d336d2d2fbb9347b73077ab829a8effb"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/generate/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/make-video/SKILL.md",
+          "local": "skills/make-video/SKILL.md",
+          "sha256": "2e115ccf487a4c370cc996aad6de031bf5515663c00b9d996bc14125c649f95f"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/make-video/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/newsprint/SKILL.md",
+          "local": "skills/newsprint/SKILL.md",
+          "sha256": "1480b669ca610082d80f3870cd63ac8793815dd844d6645e96860b144858172a"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/newsprint/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/personal-brand-os/SKILL.md",
+          "local": "skills/personal-brand-os/SKILL.md",
+          "sha256": "eab6ca18db022b27edf6fdbf10d8c573bfa7f403330ef065098e849fb5eb9e53"
+        },
+        {
+          "upstream": "skills/personal-brand-os/references/blotato-workflows.md",
+          "local": "skills/personal-brand-os/references/blotato-workflows.md",
+          "sha256": "1d998e1c735980a6892c3871df325789fca3dacdb7e89112515765b502941bbe"
+        },
+        {
+          "upstream": "skills/personal-brand-os/references/contentskills-bridge.md",
+          "local": "skills/personal-brand-os/references/contentskills-bridge.md",
+          "sha256": "56cb8342f95ed1125bb7f808a8b5d375213b5114c505273122367e0c79a92334"
+        },
+        {
+          "upstream": "skills/personal-brand-os/references/platform-playbooks.md",
+          "local": "skills/personal-brand-os/references/platform-playbooks.md",
+          "sha256": "aa8d64207c131122a122998c01a6d03d003d44db23f9c001f4e652641f7c28d3"
+        },
+        {
+          "upstream": "skills/personal-brand-os/references/sample-review.md",
+          "local": "skills/personal-brand-os/references/sample-review.md",
+          "sha256": "54c466bd7cf05ca3db3be5a858132da36d4d3b67e9e2eaadc95cc169c64bea55"
+        },
+        {
+          "upstream": "skills/personal-brand-os/references/style-engine.md",
+          "local": "skills/personal-brand-os/references/style-engine.md",
+          "sha256": "c5ebd57dadfd413cdb9ccc3c5a1bddb69b381d159df9f5c14262d2f813f4c728"
+        },
+        {
+          "upstream": "skills/personal-brand-os/scripts/render-carousel.mjs",
+          "local": "skills/personal-brand-os/scripts/render-carousel.mjs",
+          "sha256": "4fec8587a97ed81d985bba9f2a2f6de3930dc2907f3b4b76d6ff4586e2f137ec"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/personal-brand-os/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/phosphor/SKILL.md",
+          "local": "skills/phosphor/SKILL.md",
+          "sha256": "8f52c2ce555e088b102f6e44a77bfe863fe47d9031ca841633efe6bbb35d92eb"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/phosphor/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/post-grader/SKILL.md",
+          "local": "skills/post-grader/SKILL.md",
+          "sha256": "8f3cdc9e2940b3dbff0abaee81cbe4a962ad3b62208e5df222e3e3dba70d693c"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/post-grader/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/post-scheduler/SKILL.md",
+          "local": "skills/post-scheduler/SKILL.md",
+          "sha256": "043a64884428d6e61d74f98f41371a0329e67205e172f466a632843bba1c64b6"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/post-scheduler/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/post-writer/SKILL.md",
+          "local": "skills/post-writer/SKILL.md",
+          "sha256": "ea3497f5a6b74147ddba8491e68c26896f7b41bfc684aa79e40bdf568b51f585"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/post-writer/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/quality-check/SKILL.md",
+          "local": "skills/quality-check/SKILL.md",
+          "sha256": "da316d1c29efd172138810154bafdecd0aff730f936bbd8a49f36050b9a99263"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/quality-check/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/repurpose/SKILL.md",
+          "local": "skills/repurpose/SKILL.md",
+          "sha256": "978f7bc4928d7b988bf416b304cfd9467d81cb5f9a78af524f9b8a91734e844f"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/repurpose/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/reverse-engineer/SKILL.md",
+          "local": "skills/reverse-engineer/SKILL.md",
+          "sha256": "c893f86e3aa92f7eb07d623240ab6a7696ed6e60cf2a672343a0b2f5148b97d6"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/reverse-engineer/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/setup/SKILL.md",
+          "local": "skills/setup/SKILL.md",
+          "sha256": "b4b76168264ae96d32d9e7d6fdf42271b3cab479f238ea9da45ccb6a3f1ebc13"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/setup/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        },
+        {
+          "upstream": "skills/viral-hooks/SKILL.md",
+          "local": "skills/viral-hooks/SKILL.md",
+          "sha256": "e13b7a1a2eb5b99be9f0447834161bf895eed1763ff1ec084052395607e9e260"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/viral-hooks/LICENSE.upstream",
+          "sha256": "ca7d505b1bc3a8c4a8b36043c2810aff6d349ceb1d1af22c8ad3ca9852f1bfd8"
+        }
+      ],
+      "omitted_assets": [
+        "the ContentSkills app itself (pipeline, library of themes/effects/fonts/models, packages, dashboard, templates, settings, style, docs) and the gallery/example videos; only the skills/ folder is copied. setup clones the app on request.",
+        "the sound mixer and sound effects already vendored for teqani-course stay under contentskills_sound at their own revision"
+      ]
     }
   },
   "excluded": [

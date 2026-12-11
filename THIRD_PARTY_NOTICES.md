@@ -20,6 +20,7 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 | [bradautomates/claude-video](https://github.com/bradautomates/claude-video/tree/03ceb42f7fa2c4439aca01752118044baabffb8f) | `03ceb42f7fa2` | MIT | watch SKILL.md and 10 runtime scripts; no tests, hooks, plugin manifests or release tooling |
 | [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents/tree/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1) | `dca2ec4dfad6` | MIT | tiktok-strategist (the TikTok Strategist file only, verbatim in `upstream/`) |
 | [blotato/contentskills](https://github.com/blotato/contentskills/tree/5a5e1319f68d6e1a1884139d0cc2696bf25ed046) | `5a5e1319f68d` | MIT | Sound mixer (sounds.py + settings) and the synthesized sound-effect library, in `skills/teqani-course/vendor/contentskills/` |
+| [blotato/contentskills](https://github.com/blotato/contentskills/tree/c89ce124c32571e0011061659efc2fafd7a8e024) | `c89ce124c325` | MIT | All 16 skills in its `skills/` folder: brand-brief, collage, content-coach, generate, make-video, newsprint, personal-brand-os, phosphor, post-grader, post-scheduler, post-writer, quality-check, repurpose, reverse-engineer, setup, viral-hooks; not the app engine, themes or media |
 
 ## Retained notices and adaptation boundaries
 
@@ -30,6 +31,7 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 - TikTok Strategist: Copyright (c) 2025 AgentLand Contributors (MIT), source license stored in `skills/tiktok-strategist/LICENSE.upstream`; `upstream/marketing-tiktok-strategist.md` is verbatim, with a separately authored `SKILL.md` wrapper (loader-safe name) and `INTEGRATION.md`. No other agents, scripts or integrations from that repository are included.
 
 - ContentSkills: Copyright (c) 2026 Blotato (MIT), source license stored in `skills/teqani-course/vendor/contentskills/LICENSE.upstream`; the mixer, its settings and the synthesized sound effects are verbatim, used by `skills/teqani-course/scripts/mix.sh`.
+- ContentSkills skills: Copyright (c) 2026 Blotato (MIT), source license stored in each `skills/<name>/LICENSE.upstream`; all 16 skill folders are verbatim at `c89ce124c325`, each with a separately authored `INTEGRATION.md`, and shared local rules in `docs/contentskills/README.md`. The ContentSkills app (pipeline, library, packages, templates, example and gallery videos) is not copied; `setup` installs it from upstream only on request. The teqani-course sound vendor stays at its own revision.
 
 - Each imported skill includes LICENSE or LICENSE.upstream. HyperFrames/Shotcraft Apache-2.0 notices remain in their source files; local INTEGRATION.md explains adaptation.
 - The MIT earshot sound kit bundled with html-explainer-video is Copyright (c) 2026 Leon Lin. Its original sounds/LICENSE.txt and kit.json are included. Channel routing uses restrained click/key/slide cues; bells/pop/riser files are not default creative choices.
