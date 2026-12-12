@@ -1,0 +1,118 @@
+/* Lesson 05 (e-menu) — ContentSkills COLLAGE look: cream ground, kraft + white torn paper, ink #2B2118,
+   accents tomato #F2452D / sun #F6C23E / sky #3B6BF5 / pink #FF9DB8, NEVER green; tape strips, hand-drawn marks,
+   every element overshoots and lands in <= .3 s, exits fall; jitter on a 12 fps clock. */
+@font-face { font-family: Lz; src: url(../node_modules/@fontsource/lalezar/files/lalezar-arabic-400-normal.woff2); }
+@font-face { font-family: Rk; src: url(../node_modules/@fontsource/rakkas/files/rakkas-arabic-400-normal.woff2); }
+@font-face { font-family: Rq; font-weight: 700; src: url(../node_modules/@fontsource/reem-kufi/files/reem-kufi-arabic-700-normal.woff2); }
+@font-face { font-family: Cg; font-weight: 800; src: url(../node_modules/@fontsource/changa/files/changa-arabic-800-normal.woff2); }
+html, body { background: #f3eada; }
+.f25 { position: absolute; inset: 0; overflow: hidden; background: #f3eada; color: #2b2118; font-family: Kf, In, sans-serif; }
+.f25 .grain { position: absolute; inset: 0; opacity: .28; mix-blend-mode: multiply; pointer-events: none; z-index: 40;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.f25 .fibre { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .5;
+  background: repeating-linear-gradient(93deg, rgba(200,168,120,.0) 0 22px, rgba(200,168,120,.10) 22px 23px), repeating-linear-gradient(-2deg, rgba(43,33,24,.0) 0 40px, rgba(43,33,24,.03) 40px 41px); }
+/* torn paper: an outer wrapper carries the shadow, the inner div is clipped */
+.tp { position: absolute; filter: drop-shadow(0 10px 14px rgba(60, 40, 20, .25)) drop-shadow(0 2px 2px rgba(60, 40, 20, .2)); }
+.tp > .rim { position: absolute; inset: -5px; background: #fffdf8; }
+.tp > .pp { position: absolute; inset: 0; }
+.tape { position: absolute; height: 46px; background: rgba(255, 250, 235, .62); box-shadow: 0 1px 2px rgba(60, 40, 20, .18); z-index: 6;
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 2%, 100% 0, 97% 30%, 100% 55%, 96% 80%, 100% 100%, 0 100%, 3% 70%, 0 45%); }
+/* captions: one torn tile per word, the spoken word in tomato */
+.cap25 { position: absolute; left: 70px; right: 70px; top: 292px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px 10px; direction: rtl; z-index: 30; }
+.cap25 .w { position: relative; padding: 4px 18px 10px; font: 800 56px/1.25 Kf; color: #2b2118; }
+.cap25 .w > i { position: absolute; inset: 0; z-index: -1; box-shadow: 0 4px 8px rgba(60, 40, 20, .22); }
+.cap25 .w.on { color: #fffdf8; }
+.cap25 .w.k { font-family: Lz; font-weight: 400; font-size: 62px; }
+.cap25 [dir=ltr] { font-family: In; font-weight: 900; }
+/* ransom tiles (title) */
+.rt { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+/* the e-menu (artifact) — designed at 1x inside the phone / window */
+.mn { direction: rtl; background: #fffdf8; font-family: Kf; color: #2b2118; min-height: 100%; }
+.mn .hero { position: relative; height: 96px; background: #f2452d; color: #fffdf8; padding: 18px 16px 0; overflow: hidden; }
+.mn .hero b { display: block; font: 400 30px/1 Lz; letter-spacing: .5px; }
+.mn .hero small { display: block; font: 600 11px/1.6 Kf; opacity: .9; margin-top: 4px; }
+.mn .hero .plate { position: absolute; left: -10px; bottom: -26px; width: 118px; height: 118px; border-radius: 59px; background: #f6c23e; box-shadow: inset 0 0 0 10px #fffdf8; }
+.mn .tabs { display: flex; gap: 6px; padding: 10px 12px; }
+.mn .tabs span { padding: 5px 11px; border-radius: 14px; font: 700 11px Kf; background: #f3eada; }
+.mn .tabs span.on { background: #2b2118; color: #fffdf8; }
+.mn h6 { margin: 8px 14px 2px; font: 800 13px Kf; color: #f2452d; }
+.mn .row { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px dashed #e4d6bd; }
+.mn .row .th { width: 34px; height: 34px; border-radius: 10px; flex: none; }
+.mn .row b { flex: 1; font: 700 13.5px Kf; }
+.mn .row b small { display: block; font: 500 10px Kf; color: #8a7a66; }
+.mn .row .pr { font: 800 14px In; direction: rtl; white-space: nowrap; position: relative; display: inline-grid; }
+.mn .row .pr > span { grid-area: 1/1; text-align: left; }
+.mn .row .pr em { font: 700 10px Kf; font-style: normal; color: #8a7a66; margin-right: 3px; }
+/* the phone's artifact top bar (approximate) */
+.av25 { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-bottom: 1px solid #ece3d3; background: #fffdf8; direction: rtl; font: 700 12.5px Kf; }
+.av25 .grow { flex: 1; }
+/* chat bubble on torn paper */
+.bub25 { position: absolute; padding: 34px 44px 40px; font: 800 60px/1.4 Kf; direction: rtl; }
+/* claude.ai artifact page in a Window */
+.cw { direction: ltr; background: #faf9f5; font-family: In; color: #1f1e1d; height: 100%; position: relative; }
+.cw .bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-bottom: 1px solid #ebe6da; }
+.cw .bar b { font: 650 12px Kf; direction: rtl; }
+.cw .bar .grow { flex: 1; }
+.cw .btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 8px; font: 650 11px In; background: #1f1e1d; color: #fff; }
+.cw .btn.lt { background: #fff; color: #1f1e1d; box-shadow: 0 0 0 1px #d6d2c6; }
+.cw .page { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; padding: 14px 70px; background: #efe9dd; }
+.cw .pop { position: absolute; right: 12px; top: 46px; width: 232px; background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.18), 0 0 0 1px #e6e1d6; padding: 12px; z-index: 5; }
+.cw .pop h6 { margin: 0 0 8px; font: 700 11.5px In; }
+.cw .pop .op { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; font: 600 10.5px In; color: #4a4741; }
+.cw .pop .op.on { background: #f3eada; color: #1f1e1d; }
+.cw .pop .op i { width: 12px; height: 12px; border-radius: 6px; box-shadow: inset 0 0 0 2px #b9b3a6; flex: none; }
+.cw .pop .op.on i { box-shadow: inset 0 0 0 4px #f2452d; }
+.cw .pop .copy { margin-top: 8px; display: flex; justify-content: center; }
+/* export menu (Claude Design) */
+.ex25 { position: absolute; background: #fff; border-radius: 22px; box-shadow: 0 24px 50px rgba(60, 40, 20, .25), 0 0 0 2px #eadfcb; padding: 18px; font-family: In; }
+.ex25 h6 { margin: 0 0 10px 18px; font: 700 26px In; color: #8a7a66; }
+.ex25 .it { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px; font: 700 30px In; }
+.ex25 .it.on { background: #f3eada; }
+.ex25 .it span { font: 700 26px Kf; color: #8a7a66; margin-left: auto; }
+/* CTA */
+.cmt25 { padding: 30px 34px; display: flex; gap: 22px; align-items: center; direction: rtl; }
+.cmt25 .av { width: 96px; height: 96px; border-radius: 48px; background: #2b2118; color: #f3eada; display: grid; place-items: center; font: 800 36px Kf; flex: none; }
+.cmt25 small { display: block; font: 600 28px Kf; color: #8a7a66; }
+.cmt25 b { font: 800 70px/1.2 Kf; }
+.cmt25 .kc { display: inline-block; width: 6px; height: 60px; background: #f2452d; vertical-align: middle; margin-right: 6px; }
+/* ---- Claude mobile screens, drawn from the owner's screenshots (Android, Dec 2026) ---- */
+.ph25 { position: absolute; inset: 0; background: #f8f7f5; font-family: In, Kf; color: #1f1e1d; overflow: hidden; }
+.ph25 .chatbar { position: absolute; left: 10px; right: 10px; top: 36px; height: 34px; display: flex; align-items: center; gap: 4px; direction: ltr; }
+.ph25 .chatbar .pill { display: flex; gap: 2px; }
+.ph25 .chatbar .pill span { width: 30px; height: 30px; border-radius: 9px; background: #fff; display: grid; place-items: center; }
+.ph25 .chatbar .ttl { flex: 1; text-align: right; font: 600 14px Kf; padding-right: 8px; direction: rtl; }
+.ph25 .chatbar .ham { width: 32px; height: 32px; border-radius: 16px; background: #fff; display: grid; place-items: center; }
+.ph25 .chatbody { position: absolute; left: 0; right: 0; top: 78px; bottom: 0; background: #f8f7f5; border-radius: 18px 18px 0 0; box-shadow: 0 -1px 0 #ebe8e2; padding: 16px 14px; direction: rtl; }
+.ph25 .ub { margin-right: 0; margin-left: 30px; background: #e3ebf3; border-radius: 18px; padding: 12px 15px; font: 600 17px/1.55 Kf; }
+.ph25 .plan { display: flex; align-items: center; gap: 6px; margin: 14px 4px 8px; font: 500 14px In; color: #8a877e; direction: ltr; justify-content: flex-end; }
+.ph25 .txt { font: 500 16px/1.6 Kf; margin: 4px 2px 10px; }
+.ph25 .card { display: flex; align-items: stretch; height: 74px; border: 1px solid #e4e1da; border-radius: 12px; background: #fff; overflow: hidden; }
+.ph25 .card .th { width: 68px; background: #ecebfc; display: grid; place-items: center; border-left: 1px solid #e4e1da; }
+.ph25 .card div { flex: 1; padding: 12px 14px; }
+.ph25 .card b { display: block; font: 700 17px Kf; }
+.ph25 .card small { font: 500 13px In; color: #8a877e; }
+.ph25 .composer { position: absolute; left: 12px; right: 12px; bottom: 28px; height: 46px; border-radius: 23px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08), 0 0 0 1px #ece9e2; display: flex; align-items: center; gap: 6px; padding: 0 6px; direction: ltr; }
+.ph25 .composer .vo { width: 34px; height: 34px; border-radius: 17px; background: #1f1e1d; display: grid; place-items: center; }
+.ph25 .composer .mic, .ph25 .composer .plus { width: 34px; height: 34px; border-radius: 17px; background: #f0eee9; display: grid; place-items: center; }
+.ph25 .composer .in { flex: 1; text-align: right; font: 500 15px Kf; color: #9a968c; direction: rtl; padding: 0 6px; white-space: nowrap; overflow: hidden; }
+.ph25 .composer .in.on { color: #1f1e1d; }
+.ph25 .composer .send { width: 34px; height: 34px; border-radius: 17px; background: #c96442; display: grid; place-items: center; }
+.ph25 .home { position: absolute; left: 50%; bottom: 8px; width: 104px; height: 4px; margin-left: -52px; border-radius: 2px; background: #555; z-index: 30; }
+/* the artifact viewer: a sheet over the chat */
+.vw25 { position: absolute; left: 0; right: 0; top: 38px; bottom: 0; background: #f8f7f5; border-radius: 22px 22px 0 0; overflow: hidden; }
+.vw25 .hd { height: 46px; display: flex; align-items: center; gap: 14px; padding: 0 14px; direction: ltr; }
+.vw25 .hd .ttl { flex: 1; text-align: center; font: 600 15px Kf; direction: rtl; }
+.vw25 .tb { height: 34px; display: flex; align-items: center; gap: 16px; padding: 0 14px; font: 500 11px In; direction: ltr; }
+.vw25 .tb .grow { flex: 1; }
+.vw25 .canvas { position: absolute; left: 10px; right: 10px; top: 92px; bottom: 0; border-radius: 16px 16px 0 0; overflow: hidden; box-shadow: 0 0 0 1px #e7e3dc; background: #fffdf8; }
+.vw25 .dim { position: absolute; inset: 0; background: rgba(0,0,0,.36); z-index: 8; }
+.pop25 { position: absolute; left: 12px; top: 82px; width: 168px; background: #fff; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.16), 0 0 0 1px #ece9e2; padding: 6px 0; z-index: 12; direction: ltr; }
+.pop25 div { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 11px 14px; font: 500 14px In; }
+.pop25 div.on { background: #f1efe9; }
+.pop25 hr { border: 0; border-top: 1px solid #ece9e2; margin: 4px 12px; }
+.sh25 { position: absolute; left: 0; right: 0; bottom: 0; top: 34%; background: #fff; border-radius: 18px 18px 0 0; z-index: 10; padding-top: 10px; direction: ltr; }
+.sh25 .hdl { width: 28px; height: 3px; border-radius: 2px; background: #d8d6d1; margin: 0 auto 12px; }
+.sh25 .op { display: flex; align-items: center; gap: 12px; padding: 15px 16px; font: 500 15px In; }
+.sh25 .op.on { background: #f6f5f2; }
+.sh25 .op .ck { margin-left: auto; }
+.tap25 { position: absolute; border-radius: 50%; border: 3px solid rgba(242, 69, 45, .9); z-index: 20; pointer-events: none; }
