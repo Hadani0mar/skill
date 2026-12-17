@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/apollo-fx.js"></script>
+<link rel="stylesheet" href="assets/apollo-ui.css" />
+<style>
+  @font-face { font-family: "Cairo"; src: url("assets/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; direction: rtl; font-family: "Cairo", sans-serif; color: #111; }
+  .p { position: absolute; width: 470px; height: 270px; border-radius: 40px; background: #fff; overflow: hidden; box-shadow: 0 24px 60px -18px rgba(0,0,0,0.18); }
+  .p .lb { position: absolute; right: 22px; top: 14px; font-size: 20px; font-weight: 800; color: #8e8e93; z-index: 5; direction: ltr; }
+  .big { position: absolute; left: 0; right: 0; top: 95px; text-align: center; font-size: 56px; font-weight: 900; }
+  .bg { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div id="root" class="a" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+  <div class="a-canvas"></div>
+  <!-- column right x=550, left x=60 ; rows every 300 from 40 -->
+  <div class="p" style="right:60px;top:40px"><div class="lb">blurText</div><div class="big" id="d1" style="font-size:46px">مهارة تصمم فيديو</div></div>
+  <div class="p" style="left:60px;top:40px"><div class="lb">riseText</div><div class="big" id="d2">من فكرة لفيديو</div></div>
+  <div class="p" style="right:60px;top:340px"><div class="lb">typewriter</div><div class="big" id="d3" style="font-size:44px">اكتب فكرتك هني</div></div>
+  <div class="p" style="left:60px;top:340px"><div class="lb">flipWords</div><div class="big">فيديو <span id="d4"></span></div></div>
+  <div class="p" style="right:60px;top:640px"><div class="lb">scramble</div><div class="big" id="d5">تقني</div></div>
+  <div class="p" style="left:60px;top:640px"><div class="lb">countUp</div><div class="big ltr" id="d6" style="font-size:80px">0</div></div>
+  <div class="p" style="right:60px;top:940px"><div class="lb">shine · highlight</div><div class="big" style="top:60px"><span id="d7">نص لامع</span></div><div class="big" style="top:150px;font-size:44px">كلمة <span id="d8">مهمة</span></div></div>
+  <div class="p" style="left:60px;top:940px"><div class="lb">gradientText · splitFlap</div><div class="big" id="d9" style="top:56px">ألوان متحركة</div><div class="big" id="d10" style="top:150px;font-size:44px">9:16 MP4</div></div>
+  <div class="p" style="right:60px;top:1240px"><div class="lb">dotGrid pulse</div><div class="bg" id="b1"></div></div>
+  <div class="p" style="left:60px;top:1240px"><div class="lb">meteors · sparkles</div><div class="bg" id="b2" style="background:#111"></div><div class="bg" id="b3"></div></div>
+  <div class="p" style="right:60px;top:1540px"><div class="lb">beams · spotlight</div><div class="bg" id="b4" style="background:#0f0f12"></div><div class="bg" id="b5"></div></div>
+  <div class="p" style="left:60px;top:1540px"><div class="lb">movingBorder · statefulButton</div>
+    <div id="mb" style="position:absolute;left:60px;top:70px;width:350px;height:90px;border-radius:45px;background:#fff;text-align:center;line-height:90px;font-size:30px;font-weight:800;box-shadow:inset 0 0 0 2px #eee">حد متحرك</div>
+    <div id="sb" class="a-btn a-btn--filled a-btn--s" style="position:absolute;left:150px;top:180px;width:170px">إرسال</div></div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  FX.blurText(tl, "#d1", 0.2);
+  FX.riseText(tl, "#d2", 0.3);
+  FX.typewriter(tl, "#d3", 0.2, { cps: 14 });
+  FX.flipWords(tl, "#d4", 0.2, { words: ["أسرع", "أحلى", "بالعربي"], hold: 0.9, color: "#ff7a1a" });
+  FX.scramble(tl, "#d5", 0.4, { dur: 1.2 });
+  FX.countUp(tl, "#d6", 0.2, { to: 13900, dur: 1.6, prefix: "+" });
+  FX.shine(tl, "#d7", 0.3, { base: "#111", hi: "#ff9f0a", repeat: 2 });
+  FX.highlight(tl, "#d8", 0.6);
+  FX.gradientText(tl, "#d9", 0, { dur: 6 });
+  FX.splitFlap(tl, "#d10", 0.3);
+  FX.dotGrid(tl, "#b1", 0.4, { w: 470, h: 270, gap: 30, speed: 300 });
+  FX.meteors(tl, "#b2", 0, { count: 10, dur: 2.5, len: 120 });
+  FX.sparkles(tl, "#b3", 0, { w: 470, h: 270, count: 30, dur: 2.5 });
+  FX.beams(tl, "#b4", 0, { w: 470, h: 270, count: 6 });
+  FX.spotlight(tl, "#b5", 0.2, { color: "rgba(255,180,90,0.55)" });
+  FX.movingBorder(tl, "#mb", 0, { dur: 6, turns: 3 });
+  FX.statefulButton(tl, "#sb", 1.0, { wait: 0.9 });
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+</script>
+</body>
+</html>

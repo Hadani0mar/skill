@@ -1,0 +1,154 @@
+<style>
+  @font-face { font-family:"Cairo"; src:url("assets/fonts/Cairo.ttf") format("truetype"); font-weight:200 1000; }
+  :root { --ink:#22201c; --sub:#8a847a; --acc:#6a3bff; --cream:#f6f1e7; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:var(--cream); }
+  #root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Cairo",sans-serif; color:var(--ink); direction:rtl; }
+  .ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+
+  /* ---------- background: cream + soft pastel fields (radial gradients, no filter blur) ---------- */
+  #bg { position:absolute; inset:-240px; background:var(--cream); }
+  .fld { position:absolute; border-radius:50%; }
+  #f1 { left:-80px;  top:120px;  width:900px; height:900px; background:radial-gradient(closest-side,rgba(247,190,165,.75),rgba(247,190,165,0)); }
+  #f2 { left:520px;  top:420px;  width:860px; height:860px; background:radial-gradient(closest-side,rgba(205,200,245,.8),rgba(205,200,245,0)); }
+  #f3 { left:40px;   top:1180px; width:980px; height:980px; background:radial-gradient(closest-side,rgba(196,234,208,.8),rgba(196,234,208,0)); }
+  #f4 { left:560px;  top:1500px; width:820px; height:820px; background:radial-gradient(closest-side,rgba(250,228,165,.85),rgba(250,228,165,0)); }
+  #f5 { left:300px;  top:-160px; width:760px; height:760px; background:radial-gradient(closest-side,rgba(196,222,247,.8),rgba(196,222,247,0)); }
+  #floor { position:absolute; left:-200px; right:-200px; top:760px; height:1100px; opacity:0;
+    background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 6%,rgba(240,236,228,.9) 30%,rgba(232,228,220,.95) 100%); }
+  #horizon { position:absolute; left:-200px; right:-200px; top:786px; height:3px; background:rgba(255,255,255,.95); box-shadow:0 0 40px 18px rgba(255,255,255,.7); opacity:0; }
+
+  /* ---------- candy spheres ---------- */
+  .ball { position:absolute; border-radius:50%; width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    background:
+      radial-gradient(circle at 33% 27%, rgba(255,255,255,.95) 0 5%, rgba(255,255,255,0) 19%),
+      radial-gradient(circle at 70% 78%, var(--c1) 0%, rgba(255,255,255,0) 42%),
+      radial-gradient(circle at 38% 34%, var(--c1) 0%, var(--c) 48%, var(--c3) 100%);
+    box-shadow: inset -0.09em -0.12em 0.2em rgba(0,0,0,.22), inset 0.06em 0.06em 0.16em rgba(255,255,255,.4), 0 0.3em 0.5em -0.15em var(--sh);
+    font-size:var(--s); }
+  .pink   { --c:#ff2d78; --c1:#ff86b3; --c3:#c3005a; --sh:rgba(255,45,120,.35); }
+  .blue   { --c:#2f6bff; --c1:#86a8ff; --c3:#1436c4; --sh:rgba(47,107,255,.35); }
+  .violet { --c:#6a3bff; --c1:#a88cff; --c3:#3a15c2; --sh:rgba(106,59,255,.35); }
+  .green  { --c:#22c55e; --c1:#86e6a8; --c3:#0d8a3c; --sh:rgba(34,197,94,.35); }
+  .orange { --c:#ff7a1a; --c1:#ffb47a; --c3:#d34e06; --sh:rgba(255,122,26,.35); }
+  .cyan   { --c:#1fb6e8; --c1:#8fdff8; --c3:#0a7cae; --sh:rgba(31,182,232,.35); }
+  .yellow { --c:#ffd21f; --c1:#fff0a0; --c3:#dba000; --sh:rgba(255,210,31,.4); }
+  .shd { position:absolute; width:var(--s); height:calc(var(--s) * .22); margin-left:calc(var(--s) / -2); border-radius:50%;
+    background:radial-gradient(closest-side,rgba(60,50,40,.32),rgba(60,50,40,0)); opacity:0; }
+
+  /* ---------- 3D stage ---------- */
+  #stage { position:absolute; inset:0; perspective:1500px; perspective-origin:50% 46%; }
+  #world { position:absolute; left:540px; top:900px; width:0; height:0; transform-style:preserve-3d; }
+  .card { position:absolute; left:-300px; top:-56px; width:600px; height:112px; border-radius:30px; background:rgba(255,255,255,.96);
+    box-shadow:0 24px 40px -18px rgba(70,60,45,.28), 0 0 0 1px rgba(60,50,40,.05); display:flex; align-items:center; gap:22px; padding:0 26px; }
+  .av { flex:0 0 64px; width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; color:#6b6457; background:#efe9dd; }
+  .av.y { background:#f8ecc3; color:#8a6a10; } .av.l { background:#e6e0fb; color:#4a32b0; } .av.g { background:#d8f0e0; color:#1f7a45; }
+  .tx2 { flex:1; min-width:0; text-align:right; }
+  .nm { font-size:30px; font-weight:800; line-height:1.15; }
+  .pv { font-size:24px; font-weight:500; color:var(--sub); line-height:1.3; white-space:nowrap; overflow:hidden; }
+  .tm { flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:10px; font-size:20px; color:#a8a194; font-weight:600; }
+  .dot { width:16px; height:16px; border-radius:50%; background:var(--acc); }
+  .card.bad { background:#ffe3dc; } .card.bad .dot { background:#ff5a3c; }
+
+  /* phone mockup */
+  #phone { position:absolute; left:-190px; top:-390px; width:380px; height:780px; border-radius:66px; background:#fbfaf7;
+    border:12px solid #1d1c21; box-shadow:0 60px 90px -30px rgba(40,30,80,.45), inset 0 0 0 2px #3b3a42; overflow:hidden; }
+  #phone .isl { position:absolute; left:50%; top:16px; width:118px; height:34px; margin-left:-59px; border-radius:20px; background:#111; }
+  #phone .hd { position:absolute; right:28px; top:76px; font-size:38px; font-weight:900; }
+  #phone .pill { position:absolute; left:26px; top:84px; padding:4px 16px; border-radius:20px; background:var(--acc); color:#fff; font-size:18px; font-weight:700; }
+  #phone .srch { position:absolute; left:22px; right:22px; top:146px; height:44px; border-radius:22px; background:#efebe3; }
+  .mrow { position:absolute; left:18px; right:18px; height:76px; border-radius:22px; background:#fff; box-shadow:0 6px 14px -8px rgba(0,0,0,.18); display:flex; align-items:center; gap:12px; padding:0 14px; }
+  .mrow .a { width:44px; height:44px; border-radius:50%; background:#efe9dd; flex:0 0 44px; }
+  .mrow .l1 { height:12px; width:110px; border-radius:6px; background:#8d867a; margin-bottom:8px; }
+  .mrow .l2 { height:10px; width:170px; border-radius:5px; background:#cfc8bb; }
+  .mrow .d { width:12px; height:12px; border-radius:50%; background:var(--acc); margin-right:auto; }
+
+  /* ---------- captions / sentence ---------- */
+  .say { position:absolute; left:0; width:1080px; text-align:center; font-size:72px; font-weight:800; line-height:1.3; opacity:0; z-index:20; }
+  .say b { color:var(--acc); font-weight:900; }
+  .tw { position:relative; display:inline-block; white-space:nowrap; }
+  .caret { position:absolute; top:12%; width:6px; height:76%; border-radius:3px; background:var(--acc); right:-12px; }
+  #s1 { top:860px; }
+  #s2 { top:1180px; }
+
+  #inl { position:absolute; left:0; width:1080px; top:880px; height:120px; display:flex; align-items:center; justify-content:center; gap:22px; z-index:20; opacity:0; }
+  #inl .w { font-size:70px; font-weight:900; }
+  #inl .w.a { color:var(--acc); }
+  #ipill { position:relative; width:500px; height:100px; border-radius:50px; background:rgba(255,255,255,.95); box-shadow:0 24px 40px -16px rgba(70,60,45,.3), 0 0 0 1px rgba(60,50,40,.06);
+    display:flex; align-items:center; padding:0 30px 0 18px; gap:14px; }
+  #ipT { flex:1; text-align:right; font-size:32px; font-weight:600; color:#4a453d; white-space:nowrap; }
+  #ipT .tw2 { display:inline-block; }
+  #send { flex:0 0 64px; width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,#4f7bff,#7b3cff 55%,#ff4fb0); display:flex; align-items:center; justify-content:center; }
+  #send svg { width:30px; height:30px; }
+
+  /* ---------- logo orb ---------- */
+  .orb { position:absolute; border-radius:50%; width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2); font-size:var(--s);
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255,255,255,.9) 0 5%, rgba(255,255,255,0) 20%),
+      radial-gradient(circle at 75% 80%, rgba(255,120,200,.9) 0%, rgba(255,120,200,0) 45%),
+      linear-gradient(140deg,#3f78ff 0%,#6a3bff 50%,#d23fd0 100%);
+    box-shadow: inset -0.08em -0.1em 0.18em rgba(20,0,80,.35), inset 0.05em 0.05em 0.14em rgba(255,255,255,.45), 0 0.25em 0.45em -0.12em rgba(90,50,255,.5), 0 0 0 0.03em rgba(255,255,255,.55); }
+  .orb .dots { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:0.07em; }
+  .orb .dots i { width:0.15em; height:0.15em; border-radius:50%; background:#fff; box-shadow:0 0.01em 0.03em rgba(0,0,0,.2); }
+  .ring { position:absolute; border-radius:50%; border:6px solid rgba(106,59,255,.45); width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity:0; }
+
+  /* ---------- results panel ---------- */
+  #panel { position:absolute; left:190px; top:520px; width:700px; border-radius:40px; background:rgba(255,255,255,.95); padding:30px 34px 22px;
+    box-shadow:0 40px 60px -26px rgba(70,60,45,.35), 0 0 0 1px rgba(60,50,40,.05); opacity:0; z-index:15; }
+  #panel .ph { display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:800; margin-bottom:10px; }
+  #panel .ph span { font-size:22px; color:var(--sub); font-weight:600; }
+  .prow { display:flex; align-items:center; gap:18px; height:88px; border-top:2px solid #f1ede5; }
+  .prow .av { flex:0 0 52px; width:52px; height:52px; font-size:24px; }
+  .prow .nm { font-size:26px; } .prow .pv { font-size:21px; }
+  .chk { flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:#ece8e0; display:flex; align-items:center; justify-content:center; margin-right:auto; }
+  .chk i { width:34px; height:34px; border-radius:50%; background:var(--acc); transform:scale(0); display:flex; align-items:center; justify-content:center; }
+  .chk svg { width:20px; height:20px; }
+  #count { position:absolute; left:0; width:1080px; top:1000px; display:flex; justify-content:center; align-items:baseline; gap:20px; opacity:0; z-index:15; }
+  #num { font-size:150px; font-weight:900; letter-spacing:-2px; color:#2d2a24; min-width:270px; text-align:center; }
+  #count .lb { font-size:34px; font-weight:700; color:var(--sub); }
+  #chips { position:absolute; left:0; width:1080px; top:1230px; display:flex; justify-content:center; gap:10px; z-index:15; }
+  #chips i { width:50px; height:50px; border-radius:50%; background:#f8ecc3; color:#8a6a10; font-style:normal; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px #fffaf0, 0 6px 10px -6px rgba(0,0,0,.25); transform:scale(0); }
+  #btn { position:absolute; left:390px; top:1330px; width:300px; height:84px; border-radius:42px; background:#fff; box-shadow:0 18px 30px -14px rgba(70,60,45,.35), 0 0 0 1px rgba(60,50,40,.08);
+    font-size:30px; font-weight:800; display:flex; align-items:center; justify-content:center; opacity:0; z-index:15; }
+
+  /* ---------- end ---------- */
+  #brand { position:absolute; left:0; width:1080px; top:910px; height:0; z-index:18; }
+  #word { position:absolute; right:495px; top:-96px; white-space:nowrap; font-size:136px; font-weight:900; color:#24211c; letter-spacing:-1px; line-height:1; }
+  #tag { position:absolute; left:0; width:1080px; top:1240px; text-align:center; font-size:46px; font-weight:700; color:#5d574d; opacity:0; z-index:18; }
+  #tag b { color:var(--acc); font-weight:900; }
+  #handle { position:absolute; left:0; width:1080px; top:1330px; text-align:center; font-size:30px; font-weight:700; color:#a39c8f; opacity:0; z-index:18; }
+</style>
+
+<div id="bg"><div class="fld" id="f1"></div><div class="fld" id="f2"></div><div class="fld" id="f3"></div><div class="fld" id="f4"></div><div class="fld" id="f5"></div></div>
+<div id="floor"></div><div id="horizon"></div>
+
+<div id="stage"><div id="world">
+  <div id="phone"><div class="isl"></div><div class="pill">رد تلقائي</div><div class="hd">الرسائل</div><div class="srch"></div>
+    <div class="mrow" style="top:208px"><div class="a"></div><div><div class="l1"></div><div class="l2"></div></div><div class="d"></div></div>
+    <div class="mrow" style="top:296px"><div class="a"></div><div><div class="l1"></div><div class="l2"></div></div><div class="d"></div></div>
+    <div class="mrow" style="top:384px"><div class="a"></div><div><div class="l1"></div><div class="l2"></div></div><div class="d"></div></div>
+    <div class="mrow" style="top:472px"><div class="a"></div><div><div class="l1"></div><div class="l2"></div></div><div class="d"></div></div>
+    <div class="mrow" style="top:560px"><div class="a"></div><div><div class="l1"></div><div class="l2"></div></div><div class="d"></div></div>
+    <div class="mrow" style="top:648px"><div class="a"></div><div><div class="l1"></div><div class="l2"></div></div><div class="d"></div></div>
+  </div>
+</div></div>
+
+<div id="balls"></div>
+
+<div class="say" id="s1"><span class="tw" id="s1t">كل يوم، <b>يكتبولك.</b></span><i class="caret" id="s1c"></i></div>
+<div class="say" id="s2"><span class="tw" id="s2t">وبلا رد… <b>يمشوا.</b></span></div>
+
+<div id="inl"><span class="w a" id="iw1">تقني</span><div id="ipill"><div id="ipT"><span class="tw2" id="ipTx">قداش سعر الكورس؟</span></div>
+  <div id="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div></div><span class="w" id="iw2">يرد.</span></div>
+
+<div id="panel"><div class="ph">ردود مرسلة <span>الآن</span></div><div id="prows"></div></div>
+<div id="count"><span id="num">0</span><span class="lb">رسالة رديت عليها الصبح</span></div>
+<div id="chips"></div>
+<div id="btn">شوف الكل</div>
+
+<div class="orb" id="orb" style="--s:220px;left:540px;top:960px;opacity:0"><div class="dots"><i></i><i></i><i></i></div></div>
+<div class="ring" id="ring" style="--s:220px;left:540px;top:960px"></div>
+
+<div id="brand"><span id="word">تقني</span></div>
+<div id="tag">كل رسالة، ليها <b>رد.</b></div>
+<div id="handle"><span class="ltr">@teqani.ly</span></div>

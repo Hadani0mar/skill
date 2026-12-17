@@ -24,6 +24,7 @@ Tuhfa channel profile, chosen lead workflow, and imported technique. Do not repe
 | `skills/mascot-explainer-video/SKILL.md` | Character presenter and animated UI B-roll. |
 | `skills/stageshow/SKILL.md` | Source-based phones, windows, UI and cursor choreography. |
 | `skills/teqani-video-bot-setup/SKILL.md` | After publishing a «تقني» video that asks for comments: add its context and link to the reply bot (see `docs/teqani-bot/README.md`). |
+| `skills/apollo-ui-motion/SKILL.md` | تقني UI-motion videos in the @apollox_ae style: real UI components morphing on a light grid, real logos and UI sounds; five video types incl. «Candy 3D» (pastel field, glossy candy spheres, 3D camera fly-through; `references/candy-3d.md`). |
 | `skills/teqani-course/SKILL.md` | «كورس كلود» daily lessons: Libyan Gemini voice, stageshow Claude-app phone, ContentSkills look + sound mix, Woopicx icons, channel ending, 9:00 PM schedule. |
 | `assets/icons/woopicx/` | 1,500+ transparent 3D icons (catalog.json); add more with `scripts/woopicx_sync.py` or the sync page in `skills/teqani-course/tools/`. |
 
