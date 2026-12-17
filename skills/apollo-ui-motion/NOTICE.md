@@ -1,0 +1,11 @@
+# مصادر وتراخيص
+- `vendor/liqui/` و `references/apple-hig/`: مشروع liqUI9 (github.com/Sthitapragna-009/liqUI9) — الكود MIT، والنصوص CC BY 4.0 (© 2026 KSP). ليس من Apple ولا معتمد منها؛ أسماء Apple علامات تجارية لـ Apple Inc.
+- `template/assets/sfx/`: Kenney Interface Sounds — CC0. whoosh/riser/subdrop/bed مولّدة بـ `scripts/synth_audio.py`.
+- `template/assets/icons/`: Lucide — ISC.
+- `template/assets/fonts/Cairo.ttf`: Google Fonts — OFL.
+- شعارات التطبيقات في `template/assets/logos/` من مستودع المستخدم Hadani0mar/m0usasvg؛ العلامات التجارية لأصحابها.
+- تحليل الأسلوب من قناة TikTok ‏@apollox_ae (للتعلم من الأسلوب فقط، بدون نسخ أعمالهم).
+- `references/react-bits.md`: كتالوج (أسماء وأوصاف من github.com/DavidHDev/react-bits، MIT + Commons Clause). كود المكونات **غير مضمّن** — يُجلب من المصدر وقت الاستعمال، ولا يُعاد توزيعه.
+- `references/aceternity.md`: كتالوج من ui.aceternity.com (المكونات المجانية). الكود غير مضمّن.
+- `template/assets/apollo-fx.js`: كود أصلي مكتوب لهذه المهارة.
+- أيقونات Woopicx ثلاثية الأبعاد غير مضمّنة؛ تُستعمل من مستودع Hadani0mar/skill مع سطر النسبة المطلوب.

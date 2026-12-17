@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="assets/apollo-ui.css" />
+<style>
+  @font-face { font-family: "Cairo"; src: url("assets/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; }
+  html, body { margin: 0; width: 1080px; height: 3600px; overflow: hidden; }
+  #root { position: relative; width: 1080px; height: 3600px; overflow: hidden; direction: rtl; font-family: "Cairo", sans-serif; color: #111; }
+  .lbl { position: absolute; font-size: 22px; font-weight: 800; color: #8e8e93; }
+</style>
+</head>
+<body>
+<div id="root" class="a" data-composition-id="gallery" data-start="0" data-duration="1" data-width="1080" data-height="3600" data-no-timeline>
+  <div class="a-canvas"></div>
+
+  <!-- row 1: icons + dock -->
+  <div class="lbl" style="right:60px;top:40px">a-icon · a-dock · a-icon__badge</div>
+  <div class="a-icon a-icon--l is-dark" style="position:absolute;right:60px;top:90px"><img src="assets/logos/duet.svg"></div>
+  <div class="a-icon a-icon--l" style="position:absolute;right:290px;top:90px"><img src="assets/logos/slack.svg"><div class="a-icon__badge">3</div></div>
+  <div class="a-dock" style="left:60px;top:110px"><div class="a-icon a-icon--s"><img src="assets/logos/gmail.svg"></div><div class="a-icon a-icon--s"><img src="assets/logos/notion.svg"></div><div class="a-icon a-icon--s"><img src="assets/logos/google-drive.svg"></div></div>
+
+  <!-- row 2: search / prompt -->
+  <div class="lbl" style="right:60px;top:330px">a-search (light / dark + send)</div>
+  <div class="a-search" style="right:60px;top:370px;width:960px"><img class="a-glyph" src="assets/icons/search.svg" style="width:40px;height:40px;opacity:.5"><div class="a-search__text">ابحث في تطبيقاتك…</div></div>
+  <div class="a-search is-dark" style="right:60px;top:520px;width:960px;padding-left:18px"><div class="a-search__text is-typed">لخّصلي قناة #المبيعات<span class="a-caret"></span></div><div class="a-send"><img src="assets/icons/arrow-up.svg"></div></div>
+
+  <!-- row 3: buttons, badges, chips -->
+  <div class="lbl" style="right:60px;top:680px">a-btn · a-badge · a-chip</div>
+  <div style="position:absolute;right:60px;top:720px;display:flex;gap:20px;flex-wrap:wrap;width:960px">
+    <div class="a-btn a-btn--filled">متابعة</div><div class="a-btn a-btn--tinted">تعديل</div><div class="a-btn a-btn--gray">إلغاء</div><div class="a-btn a-btn--success">اتبعت ✓</div><div class="a-btn a-btn--danger a-btn--s">حذف</div>
+    <span class="a-badge">OPEN</span><span class="a-badge a-badge--done">✓ DONE</span><span class="a-badge a-badge--new">جديد</span>
+    <span class="a-chip is-on">الكل</span><span class="a-chip">المبيعات</span><span class="a-chip">الفريق</span>
+  </div>
+
+  <!-- row 4: list card dark + controls card light -->
+  <div class="lbl" style="right:60px;top:1010px">a-card.is-dark + a-list/a-row · a-card + controls</div>
+  <div class="a-card is-dark" style="right:60px;top:1050px;width:470px;height:470px">
+    <div class="a-card__head">مهمة يومية</div>
+    <div class="a-list">
+      <div class="a-row"><div class="a-icon a-icon--s"><img src="assets/logos/slack.svg"></div><div class="a-row__body"><div class="a-row__t">#المبيعات</div><div class="a-row__s">قراءة</div></div><span class="a-badge a-badge--done">✓</span></div>
+      <div class="a-row"><div class="a-icon a-icon--s"><img src="assets/logos/gmail.svg"></div><div class="a-row__body"><div class="a-row__t">الإيميلات</div><div class="a-row__s">مراجعة</div></div><span class="a-badge">OPEN</span></div>
+      <div class="a-row"><div class="a-icon a-icon--s"><img src="assets/logos/google-calendar.svg"></div><div class="a-row__body"><div class="a-row__t">المواعيد</div><div class="a-row__s">اليوم</div></div><img class="a-chev a-glyph--light" src="assets/icons/chevron-right.svg"></div>
+    </div>
+  </div>
+  <div class="a-card" style="left:60px;top:1050px;width:470px;height:470px;padding:34px">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700">إشعارات<div class="a-toggle is-on"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;margin-top:26px">صامت<div class="a-toggle"></div></div>
+    <div class="a-seg" style="margin-top:34px"><div class="a-seg__thumb" style="right:6px;width:128px"></div><div class="a-seg__opt">يوم</div><div class="a-seg__opt">أسبوع</div><div class="a-seg__opt">شهر</div></div>
+    <div class="a-slider" style="margin-top:56px"><div class="a-slider__fill" style="width:60%"></div><div class="a-slider__thumb" style="right:calc(60% - 28px)"></div></div>
+    <div class="a-progress" style="margin-top:56px"><div class="a-progress__fill" style="transform:scaleX(.72)"></div></div>
+    <div class="a-stepper" style="margin-top:34px"><span>−</span><b>2</b><span>+</span></div>
+  </div>
+
+  <!-- row 5: notifications, island, toast -->
+  <div class="lbl" style="right:60px;top:1570px">a-notif · a-island · a-toast</div>
+  <div class="a-notif" style="right:60px;top:1610px;width:960px"><div class="a-icon a-icon--s"><img src="assets/logos/slack.svg"></div><div><div class="a-notif__app ltr">Slack · now</div><div class="a-notif__t">ملخّص اليوم جاهز ☀️</div><div class="a-notif__b">3 حاجات تحتاجك</div></div></div>
+  <div class="a-island" style="right:60px;top:1800px"><div class="a-icon a-icon--s is-dark" style="width:64px;height:64px"><img src="assets/logos/duet.svg"></div><span style="font-size:26px;font-weight:700">يجهّز العرض…</span><span class="ltr" style="font-size:26px;color:#30c75e;font-weight:800">64%</span></div>
+  <div class="a-toast a-toast--ok" style="left:60px;top:1804px"><img class="a-glyph a-glyph--light" src="assets/icons/check.svg" style="width:36px;height:36px"> اتحفظ</div>
+
+  <!-- row 6: alert, menu -->
+  <div class="lbl" style="right:60px;top:1960px">a-alert · a-menu</div>
+  <div class="a-alert" style="right:60px;top:2000px;width:470px"><div class="a-alert__t">نبعت الرد؟</div><div class="a-alert__b">حنبعت المسودة للعميل</div><div class="a-alert__btns"><div>إلغاء</div><div>إرسال</div></div></div>
+  <div class="a-menu" style="left:60px;top:2000px;width:470px"><div class="a-menu__item">نسخ <img class="a-glyph" src="assets/icons/copy.svg"></div><div class="a-menu__item is-hover">مشاركة <img class="a-glyph" src="assets/icons/share-2.svg"></div><div class="a-menu__item is-danger">حذف <img class="a-glyph" src="assets/icons/trash-2.svg"></div></div>
+
+  <!-- row 7: chat + player -->
+  <div class="lbl" style="right:60px;top:2330px">a-chat/a-bubble/a-typing · a-player · a-swatches</div>
+  <div class="a-card" style="right:60px;top:2370px;width:470px;height:420px"><div class="a-chat"><div class="a-bubble a-bubble--me">لخّصلي اليوم</div><div class="a-bubble a-bubble--them">تمام، جاهز في دقيقة ✓</div><div class="a-typing"><i></i><i></i><i></i></div></div></div>
+  <div class="a-player is-dark" style="left:60px;top:2370px;width:470px"><div style="display:flex;gap:20px;align-items:center"><div class="a-player__art"></div><div><div style="font-size:28px;font-weight:800">اسم الأغنية</div><div style="font-size:22px;color:#8e8e93">الفنان</div></div></div><div class="a-progress" style="margin-top:24px;height:10px"><div class="a-progress__fill" style="background:#fff;transform:scaleX(.4)"></div></div><div class="a-player__ctrls"><img class="a-glyph--light" src="assets/icons/skip-back.svg"><img class="a-glyph--light" src="assets/icons/pause.svg"><img class="a-glyph--light" src="assets/icons/skip-forward.svg"></div></div>
+  <div class="a-swatches" style="position:absolute;left:90px;top:2700px"><div class="a-swatch" style="background:#d0ddd1"></div><div class="a-swatch is-on" style="background:#2d343e"></div><div class="a-swatch" style="background:#e3e4e6"></div><div class="a-swatch" style="background:#e87365"></div></div>
+
+  <!-- row 8: data -->
+  <div class="lbl" style="right:60px;top:2840px">a-stat · a-bars · a-days · a-upload · a-avatars · a-dots</div>
+  <div class="a-card" style="right:60px;top:2880px;width:470px;height:360px;padding:34px"><div class="a-stat ltr" style="text-align:right">12.4K</div><div class="a-stat__delta ltr">+18%</div><div class="a-bars" style="height:150px;margin-top:20px"><i style="height:40%" class="is-dim"></i><i style="height:60%" class="is-dim"></i><i style="height:52%" class="is-dim"></i><i style="height:80%"></i><i style="height:100%"></i></div></div>
+  <div class="a-card" style="left:60px;top:2880px;width:470px;height:360px;padding:30px"><div class="a-days"><div class="a-day"><div class="a-day__n">أحد</div><div class="a-day__dot is-on"></div></div><div class="a-day"><div class="a-day__n">إثنين</div><div class="a-day__dot is-on"></div></div><div class="a-day"><div class="a-day__n">ثلاثاء</div><div class="a-day__dot"></div></div></div><div class="a-upload"><div class="a-upload__file"><img class="a-glyph" src="assets/icons/file-text.svg" style="width:40px;height:40px"></div><div style="flex:1"><div style="font-size:26px;font-weight:700">التقرير.pdf</div><div class="a-progress" style="height:12px;margin-top:10px"><div class="a-progress__fill" style="transform:scaleX(.8)"></div></div></div></div></div>
+  <div class="a-avatars" style="position:absolute;right:60px;top:3300px"><div class="a-avatar">ت</div><div class="a-avatar" style="background:linear-gradient(135deg,#ff9f0a,#ff2d55)">م</div><div class="a-avatar" style="background:linear-gradient(135deg,#30c75e,#40c8e0)">ع</div></div>
+  <div class="a-dots" style="position:absolute;right:400px;top:3334px"><i class="is-on"></i><i></i><i></i></div>
+  <div class="a-tabbar" style="left:60px;top:3270px;width:470px;height:120px"><div class="a-tab is-on"><img src="assets/icons/home.svg">الرئيسية</div><div class="a-tab"><img src="assets/icons/search.svg">بحث</div><div class="a-tab"><img src="assets/icons/settings.svg">إعدادات</div></div>
+  <div class="a-tap" style="left:150px;top:3420px"></div>
+</div>
+</body>
+</html>
