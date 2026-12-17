@@ -19,6 +19,7 @@ Tuhfa channel profile, chosen lead workflow, and imported technique. Do not repe
 | `skills/tiktok-strategist/SKILL.md` | TikTok management: content pillars, 3-second hooks, trends, hashtags, comments and metrics; read `INTEGRATION.md` first. |
 | `docs/contentskills/README.md` | ContentSkills by Blotato (16 skills): ContentSkills video app and its looks, post writing/grading/hooks/repurpose, weekly plan and Blotato scheduling; read it and each skill's `INTEGRATION.md` first. |
 | `skills/watch/SKILL.md` | Watch a YouTube/local video (transcript + frames) to study techniques or hooks; read `INTEGRATION.md`; lessons go to `docs/learning/`. |
+| `skills/instagram-reel-to-script/SKILL.md` | Turn a saved Reel/TikTok/Short into its script, beat sheet and why it worked, then an original remake; read `INTEGRATION.md` first. Other viral-research tools: `docs/viral-research/README.md`. |
 | `skills/motion-storytelling/SKILL.md` | Nine Arabic video styles, React Bits, researched stories, product worlds. |
 | `skills/motion-reel/SKILL.md` | In-product app ads and brand films. |
 | `skills/mascot-explainer-video/SKILL.md` | Character presenter and animated UI B-roll. |
@@ -28,9 +29,9 @@ Tuhfa channel profile, chosen lead workflow, and imported technique. Do not repe
 | `skills/teqani-course/SKILL.md` | «كورس كلود» daily lessons: Libyan Gemini voice, stageshow Claude-app phone, ContentSkills look + sound mix, Woopicx icons, channel ending, 9:00 PM schedule. |
 | `assets/icons/woopicx/` | 1,500+ transparent 3D icons (catalog.json); add more with `scripts/woopicx_sync.py` or the sync page in `skills/teqani-course/tools/`. |
 
-The 48 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
+The 50 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
 `toolkit-lock.json`: Shotcraft, Anatomy, html-explainer-video, Lottie motion-design, design-motion-principles,
-eight official GSAP guides, tiktok-strategist (TikTok management), 16 ContentSkills skills (Blotato), watch (YouTube/video study), hairline-create and hairline-adopt (isometric line figures), nine HyperFrames public skills and five optional upstream-internal seam/
+eight official GSAP guides, tiktok-strategist (TikTok management), 16 ContentSkills skills (Blotato), watch (YouTube/video study), instagram-reel-to-script and instagram-reel-mcp (viral research), hairline-create and hairline-adopt (isometric line figures), nine HyperFrames public skills and five optional upstream-internal seam/
 cursor/caption techniques. Read each selected module's INTEGRATION.md and SKILL.md in full. Imported
 default palettes/providers/music/approval gates never supersede the actual request or channel profile.
 

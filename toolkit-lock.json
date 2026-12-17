@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-11",
+  "date": "2026-12-17",
   "sources": {
     "gsap": {
       "repository": "greensock/gsap-skills",
@@ -8296,6 +8296,162 @@
         "the ContentSkills app itself (pipeline, library of themes/effects/fonts/models, packages, dashboard, templates, settings, style, docs) and the gallery/example videos; only the skills/ folder is copied. setup clones the app on request.",
         "the sound mixer and sound effects already vendored for teqani-course stay under contentskills_sound at their own revision"
       ]
+    },
+    "instagram_reel_to_script": {
+      "repository": "social-media-skills/instagram-reel-to-script",
+      "revision": "c03319059e76a250f15115a46796a83dee5f9255",
+      "license": "MIT",
+      "modules": [
+        {
+          "name": "instagram-reel-to-script",
+          "upstream": ".",
+          "local": "skills/instagram-reel-to-script"
+        }
+      ],
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "local": "skills/instagram-reel-to-script/LICENSE.upstream",
+          "sha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13"
+        },
+        {
+          "upstream": "README.md",
+          "local": "skills/instagram-reel-to-script/README.md",
+          "sha256": "9a7210a78d692736b7dec8cc6f8fd1d0156318bc0c38a6dd7a55d07f7543e07c"
+        },
+        {
+          "upstream": "SKILL.md",
+          "local": "skills/instagram-reel-to-script/SKILL.md",
+          "sha256": "95bd06034bed6dae5ba75d6c647da3bce6050902b1fe78d11546b87a1c305910"
+        },
+        {
+          "upstream": "evals/evals.json",
+          "local": "skills/instagram-reel-to-script/evals/evals.json",
+          "sha256": "a049495387dee2cb2e8c5c062cee6780ab2044f780c3c34a90ba981bd480c3d6"
+        },
+        {
+          "upstream": "references/capability-levels.md",
+          "local": "skills/instagram-reel-to-script/references/capability-levels.md",
+          "sha256": "30d21ce4562665cf52ebe0edd9863842d8e565eeb6c0e80517f552d632f8d3fb"
+        },
+        {
+          "upstream": "references/reel-remake-2026-reality.md",
+          "local": "skills/instagram-reel-to-script/references/reel-remake-2026-reality.md",
+          "sha256": "da56c7ce6afd325f0af940e2ce4e680ef2f8ba6133b8b5eaf0cadf4dfe261103"
+        },
+        {
+          "upstream": "references/remake-framework.md",
+          "local": "skills/instagram-reel-to-script/references/remake-framework.md",
+          "sha256": "3c0e0af44522a6f78ffa38815124f5e6cebec4d9795c97500bf1b9a6e14dccad"
+        },
+        {
+          "upstream": "references/remake-recipes.md",
+          "local": "skills/instagram-reel-to-script/references/remake-recipes.md",
+          "sha256": "0e6197a9de8eb4200fff31470bc490ed3a3f58254d9c71f29bcbef2fa2e51320"
+        },
+        {
+          "upstream": "references/scope-and-connections.md",
+          "local": "skills/instagram-reel-to-script/references/scope-and-connections.md",
+          "sha256": "e3aa0b52e12443198b7de2056c6fe284c5f7b0bc11391377629a4f5263995a9f"
+        },
+        {
+          "upstream": "references/woopsocial.md",
+          "local": "skills/instagram-reel-to-script/references/woopsocial.md",
+          "sha256": "fc3f9776c6f76bc3d5d8b46332bdaef78a49f0d200ecf5811b3f19c428b3038f"
+        },
+        {
+          "upstream": "references/writing-and-publishing.md",
+          "local": "skills/instagram-reel-to-script/references/writing-and-publishing.md",
+          "sha256": "73ef6fb46246d2d8b92b203b3c90f6ef95860581a73f57b133de7ae6065c9039"
+        },
+        {
+          "upstream": "scripts/video-eyes.py",
+          "local": "skills/instagram-reel-to-script/scripts/video-eyes.py",
+          "sha256": "523baecb5e46e4057836e50458288c7c1a96e5394e69362a50394e0b7e654f86"
+        }
+      ],
+      "omitted_assets": []
+    },
+    "instagram_reel_mcp": {
+      "repository": "cashy349-bit/instagram-reel-mcp",
+      "revision": "ea3816d4a16ae724eee58f94c32b40eca3fe3a32",
+      "license": "MIT",
+      "modules": [
+        {
+          "name": "instagram-reel-mcp",
+          "upstream": ".",
+          "local": "skills/instagram-reel-mcp"
+        }
+      ],
+      "files": [
+        {
+          "upstream": ".gitignore",
+          "local": "skills/instagram-reel-mcp/.gitignore",
+          "sha256": "0555602cc34220a269722c81439e0ea3a66dfe9524e0247652d3320219379adc"
+        },
+        {
+          "upstream": "Dockerfile",
+          "local": "skills/instagram-reel-mcp/Dockerfile",
+          "sha256": "e6c154b4ab0bd934740c5f6e73af84c27b119b0a4aa9e733eb2c2dcba336fa72"
+        },
+        {
+          "upstream": "HELP.md",
+          "local": "skills/instagram-reel-mcp/HELP.md",
+          "sha256": "88946cd057e1804238d55ef4ec3d7e74a769d0c6b73efd2274e1d09e921d93e2"
+        },
+        {
+          "upstream": "LICENSE",
+          "local": "skills/instagram-reel-mcp/LICENSE.upstream",
+          "sha256": "cf33a6dea2d16da0c277d99cfc8cb1551ee1f2cb550ccd115f057424303a64da"
+        },
+        {
+          "upstream": "README.md",
+          "local": "skills/instagram-reel-mcp/README.md",
+          "sha256": "cc4e30d83671372465648a2f27f7978a7b4336a3be050488827723b1ffc1b561"
+        },
+        {
+          "upstream": "SKILL.md",
+          "local": "skills/instagram-reel-mcp/SKILL.md",
+          "sha256": "e27232bc126c207ce80ffbadb58c7e6e3c12f2bd9b7147eea62b40bfb8b57c93"
+        },
+        {
+          "upstream": "assets/banner.svg",
+          "local": "skills/instagram-reel-mcp/assets/banner.svg",
+          "sha256": "3bc56882a57a87e4606c5c51ac2ea830d1463a21bfa4e4686ca322efc9df8190"
+        },
+        {
+          "upstream": "requirements.txt",
+          "local": "skills/instagram-reel-mcp/requirements.txt",
+          "sha256": "f569e53d310b83ba2dd33cb3fb70bb652aeaa18c67ad330751c2276c48725cd6"
+        },
+        {
+          "upstream": "server.py",
+          "local": "skills/instagram-reel-mcp/server.py",
+          "sha256": "7cc4bbcf1e6163a157c7aec91ddcc96da087fcb155dca3701e9163557db4f76b"
+        },
+        {
+          "upstream": "usage.txt",
+          "local": "skills/instagram-reel-mcp/usage.txt",
+          "sha256": "5eb80605aaa9634d9db373a243e0305f9830b46a97f89f5afbe56629099b50e8"
+        }
+      ],
+      "omitted_assets": []
+    },
+    "viral_scout": {
+      "repository": "disit-tech/viral-scout",
+      "revision": "005598a007e81664fcb8b017fae74f5dc2cd2253",
+      "license": "MIT",
+      "mode": "external-reference-only",
+      "modules": [],
+      "files": []
+    },
+    "autoviralai": {
+      "repository": "kgarbacinski/AutoViralAI",
+      "revision": "96338f3f938686333e8e7034b822c03e2283baa2",
+      "license": "MIT",
+      "mode": "external-reference-only",
+      "modules": [],
+      "files": []
     }
   },
   "excluded": [
@@ -8306,6 +8462,10 @@
     {
       "repository": "Vincentwei1021/video-talkcraft",
       "reason": "PolyForm Noncommercial; not bundled in this commercial-capable toolkit."
+    },
+    {
+      "repository": "shixinzhang/tiktok-viral-hooks",
+      "reason": "CC BY-NC-SA 4.0 (noncommercial); not bundled in this commercial-capable toolkit. Linked for reading only."
     }
   ]
 }

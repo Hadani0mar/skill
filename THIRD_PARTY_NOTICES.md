@@ -21,6 +21,10 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 | [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents/tree/dca2ec4dfad654e7e0b355786aa79566ecdeb7d1) | `dca2ec4dfad6` | MIT | tiktok-strategist (the TikTok Strategist file only, verbatim in `upstream/`) |
 | [blotato/contentskills](https://github.com/blotato/contentskills/tree/5a5e1319f68d6e1a1884139d0cc2696bf25ed046) | `5a5e1319f68d` | MIT | Sound mixer (sounds.py + settings) and the synthesized sound-effect library, in `skills/teqani-course/vendor/contentskills/` |
 | [blotato/contentskills](https://github.com/blotato/contentskills/tree/c89ce124c32571e0011061659efc2fafd7a8e024) | `c89ce124c325` | MIT | All 16 skills in its `skills/` folder: brand-brief, collage, content-coach, generate, make-video, newsprint, personal-brand-os, phosphor, post-grader, post-scheduler, post-writer, quality-check, repurpose, reverse-engineer, setup, viral-hooks; not the app engine, themes or media |
+| [social-media-skills/instagram-reel-to-script](https://github.com/social-media-skills/instagram-reel-to-script/tree/c03319059e76a250f15115a46796a83dee5f9255) | `c03319059e76` | MIT | instagram-reel-to-script (all files) |
+| [cashy349-bit/instagram-reel-mcp](https://github.com/cashy349-bit/instagram-reel-mcp/tree/ea3816d4a16ae724eee58f94c32b40eca3fe3a32) | `ea3816d4a16a` | MIT | instagram-reel-mcp (all files) |
+| [disit-tech/viral-scout](https://github.com/disit-tech/viral-scout/tree/005598a007e81664fcb8b017fae74f5dc2cd2253) | `005598a007e8` | MIT | External reference only; no copied files |
+| [kgarbacinski/AutoViralAI](https://github.com/kgarbacinski/AutoViralAI/tree/96338f3f938686333e8e7034b822c03e2283baa2) | `96338f3f9386` | MIT | External reference only; no copied files |
 
 ## Retained notices and adaptation boundaries
 
@@ -32,6 +36,9 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 
 - ContentSkills: Copyright (c) 2026 Blotato (MIT), source license stored in `skills/teqani-course/vendor/contentskills/LICENSE.upstream`; the mixer, its settings and the synthesized sound effects are verbatim, used by `skills/teqani-course/scripts/mix.sh`.
 - ContentSkills skills: Copyright (c) 2026 Blotato (MIT), source license stored in each `skills/<name>/LICENSE.upstream`; all 16 skill folders are verbatim at `c89ce124c325`, each with a separately authored `INTEGRATION.md`, and shared local rules in `docs/contentskills/README.md`. The ContentSkills app (pipeline, library, packages, templates, example and gallery videos) is not copied; `setup` installs it from upstream only on request. The teqani-course sound vendor stays at its own revision.
+- Instagram Reel to Script: Copyright (c) 2026 Frank Heijdenrijk (MIT), source license stored in `skills/instagram-reel-to-script/LICENSE.upstream`; all files are verbatim, with a separately authored `INTEGRATION.md`.
+- Instagram Reel MCP: Copyright (c) 2026 Vinayaka (MIT), source license stored in `skills/instagram-reel-mcp/LICENSE.upstream`; all files are verbatim, with a separately authored `INTEGRATION.md`.
+- TikTok Viral Hooks (shixinzhang/tiktok-viral-hooks) is CC BY-NC-SA 4.0 and is not bundled; `docs/viral-research/README.md` only links to it.
 
 - Each imported skill includes LICENSE or LICENSE.upstream. HyperFrames/Shotcraft Apache-2.0 notices remain in their source files; local INTEGRATION.md explains adaptation.
 - The MIT earshot sound kit bundled with html-explainer-video is Copyright (c) 2026 Leon Lin. Its original sounds/LICENSE.txt and kit.json are included. Channel routing uses restrained click/key/slide cues; bells/pop/riser files are not default creative choices.
