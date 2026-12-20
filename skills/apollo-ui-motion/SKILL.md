@@ -75,6 +75,8 @@ python3 -c "import json;c=json.load(open('$W/catalog.json'));c=c if isinstance(c
 ```
 ابحث في `catalog.json` بالكلمة (title/query)، وانسخ اللي تحتاجه لـ `assets/3d/`. استعملها كأبطال بحجم 300–400px، أو حقل أيقونات، أو داخل بطاقات. **الترخيص:** في الخطة المجانية لازم سطر صغير «Image from Woopicx.com» في الفيديو، وممنوع إعادة توزيع الأيقونات كما هي (لا تحطها داخل حزمة المهارة). وصفات حركتها (النط، حقل الألوان، العجلة ثلاثية الأبعاد، التقليب والتفتح) في `skills/video-shotcraft/references/shots/` في نفس المستودع.
 
+**مكتبات واجهات الذكاء الاصطناعي (أورب التفكير، بطاقات الوكلاء، رسوم بيانية، انتقالات بالصوت)**: `references/ai-ui-libraries.md` — عشر مكتبات (affectUI، Libraries.dev، Transitions.dev، beUI، Arc UI، Evil Charts…) ومتى تستعمل كل وحدة. ارجعلها في أي مشهد فيه «كلود يفكر/يشتغل» أو أرقام.
+
 **أيقونات الواجهة (بحث، إرسال، ✓، سهم، جرس…)**: `template/assets/icons/` — 74 أيقونة من Lucide (ترخيص ISC). للمزيد: `npm pack lucide-static` (فيها 2500+ أيقونة). على البطاقات الداكنة أضف `a-glyph--light`. لا تستعمل SF Symbols (ترخيصها لتطبيقات Apple فقط).
 
 ## خطوات العمل
