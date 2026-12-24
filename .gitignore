@@ -4,3 +4,5 @@ render/dist/
 *.mp4
 __pycache__/
 *.pyc
+# Woopicx licence forbids redistributing the images; only the catalogue is committed
+assets/icons/woopicx/**/*.webp

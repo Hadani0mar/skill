@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Sync 3D icons from Woopicx (woopicx.com) into assets/icons/woopicx/.
 
-  python3 scripts/woopicx_sync.py <request.json> [--size 512]
+  python3 scripts/woopicx_sync.py <request.json> [--size 512]   add new icons to the catalogue
+  python3 scripts/woopicx_sync.py --restore [word]              download catalogued icons missing on this machine
+
+The image files are ignored by git (the Woopicx licence forbids redistributing them); only catalog.json is committed.
 
 Searches go through the public search pages of woopicx.com (no key needed). If WOOPICX_API_KEY is set in the
 environment, the official API is used instead.
@@ -86,8 +89,25 @@ def fetch(uid, size, need_alpha=False):
             continue
     return None, None
 
+def restore(word='', size=512):
+    """Download catalogued icons that are missing locally; word filters by title, search term or category."""
+    word = word.lower()
+    todo = [c for c in json.loads((ROOT / 'catalog.json').read_text())
+            if not (ROOT / c['file']).exists() and word in f"{c['title']} {c['query']} {c['category']}".lower()]
+    def one(c):
+        im, _ = fetch(c['uid'], size)
+        if im is None: return c['file']
+        (ROOT / c['file']).parent.mkdir(parents=True, exist_ok=True)
+        im.save(ROOT / c['file'], 'WEBP', quality=86, method=5)
+    with ThreadPoolExecutor(8) as ex: failed = [f for f in ex.map(one, todo) if f]
+    print(f'Restored {len(todo) - len(failed)} of {len(todo)} missing icons.')
+    for f in failed: print(f'  could not download {f}')
+    return failed
+
 def main():
     args = sys.argv[1:]
+    if args and args[0] == '--restore':
+        sys.exit(1 if restore(' '.join(args[1:])) else 0)
     size = int(args[args.index('--size') + 1]) if '--size' in args else 512
     paths = [a for a in args if a.endswith('.json')]
     if not paths: sys.exit(__doc__)

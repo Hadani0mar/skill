@@ -27,7 +27,7 @@ Tuhfa channel profile, chosen lead workflow, and imported technique. Do not repe
 | `skills/teqani-video-bot-setup/SKILL.md` | After publishing a «تقني» video that asks for comments: add its context and link to the reply bot (see `docs/teqani-bot/README.md`). |
 | `skills/apollo-ui-motion/SKILL.md` | تقني UI-motion videos in the @apollox_ae style: real UI components morphing on a light grid, real logos and UI sounds; five video types incl. «Candy 3D» (pastel field, glossy candy spheres, 3D camera fly-through; `references/candy-3d.md`). |
 | `skills/teqani-course/SKILL.md` | «كورس كلود» daily lessons: Libyan Gemini voice, stageshow Claude-app phone, ContentSkills look + sound mix, Woopicx icons, channel ending, 9:00 PM schedule. |
-| `assets/icons/woopicx/` | 1,500+ transparent 3D icons (catalog.json); add more with `scripts/woopicx_sync.py` or the sync page in `skills/teqani-course/tools/`. |
+| `assets/icons/woopicx/` | Catalogue of 1,500+ transparent 3D icons (catalog.json). The image files are not in the repo: download what you need with `python3 scripts/woopicx_sync.py --restore <word>`; add more with `scripts/woopicx_sync.py` or the sync page in `skills/teqani-course/tools/`. |
 
 The 50 imported modules are catalogued in `skills/tuhfa/references/toolkit-routing.md` and pinned in
 `toolkit-lock.json`: Shotcraft, Anatomy, html-explainer-video, Lottie motion-design, design-motion-principles,

@@ -1,6 +1,10 @@
 # Woopicx 3D icons
 
-1,400+ transparent 3D icons from [Woopicx](https://woopicx.com), cropped to the object, longest side 512 px, WebP.
+**The image files are not in this repo.** The Woopicx licence forbids redistributing them, so only the catalogue is
+committed and git ignores the images. Download them from Woopicx with `python3 scripts/woopicx_sync.py --restore`
+(all) or `--restore rocket` (matching icons only).
+
+The catalogue covers 1,500+ transparent 3D icons from [Woopicx](https://woopicx.com), cropped to the object, longest side 512 px, WebP.
 `catalog.json` lists every icon: `uid`, `title`, `category`, `query`, `file` (path in this folder), `width`, `height`,
 `source` (its page on Woopicx) and `added`.
 
@@ -15,7 +19,7 @@ forbids selling or redistributing the images as they are. Use them inside design
 ## Adding icons
 
 - From the «مزامنة أيقونات Woopicx» page: add search terms, pick a folder, press «زامن توا». It fires the Claude
-  scheduled task «مزامنة أيقونات Woopicx», which runs the sync below, commits the icons straight to main and refreshes the page.
+  scheduled task «مزامنة أيقونات Woopicx», which runs the sync below, commits the updated catalogue straight to main and refreshes the page.
 - Locally: `python3 scripts/woopicx_sync.py <request.json>` (searches the public woopicx.com search pages; set
   `WOOPICX_API_KEY` to use the official API instead), then `python3 scripts/woopicx_page.py <outdir>` for the page's data.
 

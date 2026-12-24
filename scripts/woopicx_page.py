@@ -2,15 +2,19 @@
 """Build the «مزامنة أيقونات Woopicx» page's data from assets/icons/woopicx/catalog.json.
   python3 scripts/woopicx_page.py <outdir>
 Writes <outdir>/icons.json ([title, category, query, file, uid, sheet, cell] per icon) and
-<outdir>/sprites/s<N>.webp (12 x 12 cells of 96 px each), the files the page shows its thumbnails from."""
+<outdir>/sprites/s<N>.webp (12 x 12 cells of 96 px each), the files the page shows its thumbnails from.
+Icons missing on this machine are downloaded first."""
 import json, sys
 from pathlib import Path
 from PIL import Image
+from woopicx_sync import restore
 
 ROOT = Path(__file__).resolve().parent.parent / 'assets' / 'icons' / 'woopicx'
 C, N = 96, 12
 out = Path(sys.argv[1] if len(sys.argv) > 1 else 'wxpage'); (out / 'sprites').mkdir(parents=True, exist_ok=True)
 cat = json.loads((ROOT / 'catalog.json').read_text())
+if any(not (ROOT / x['file']).exists() for x in cat) and restore():
+    sys.exit('Some icons could not be downloaded; the page was not built.')
 per = N * N
 for s in range(0, len(cat), per):
     sheet = Image.new('RGBA', (N * C, N * C), (0, 0, 0, 0))

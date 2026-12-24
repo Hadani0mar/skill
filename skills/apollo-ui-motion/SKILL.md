@@ -67,11 +67,12 @@ cp /tmp/m0usasvg/public/icons/slack/default.svg <project>/assets/logos/slack.svg
 ```
 كل تطبيق في مجلد `public/icons/<اسم>/` وفيه نسخ: `default.svg` (الملوّن، استعمله في المربعات)، `mono.svg` (لون واحد)، `color.svg`، `wordmark.svg` / `wordmark-dark.svg` / `wordmark-light.svg` (الاسم المكتوب للختام)، `dark.svg` / `light.svg`. أمثلة موجودة: claude، claude-ai، anthropic، slack، gmail، google-calendar، google-drive، notion، linear، github، jira، outlook-calendar. أحياناً فيه نسخ بسنة (`gmail-2026`، `google-calendar-2026`) — فضّل الأحدث. لو التطبيق مش موجود: ابحث في الويب عن ملف رسمي، وإن تعذر اطلب سكرين شوت من المستخدم.
 
-**أيقونات ثلاثية الأبعاد (الأسلوب المفضل للأبطال والمشاهد التوضيحية)** — مكتبة Woopicx في مستودع مهارة تقني `Hadani0mar/skill` (أكثر من 1,500 أيقونة PNG/WebP شفافة، 512px):
+**أيقونات ثلاثية الأبعاد (الأسلوب المفضل للأبطال والمشاهد التوضيحية)** — فهرس Woopicx في مستودع مهارة تقني `Hadani0mar/skill` (أكثر من 1,500 أيقونة WebP شفافة، 512px). الصور نفسها غير مرفقة في المستودع بسبب الرخصة؛ نزّل اللي تحتاجه من المصدر:
 ```bash
 git clone --depth 1 https://github.com/Hadani0mar/skill /tmp/teqani-skill
 W=/tmp/teqani-skill/assets/icons/woopicx      # مجلدات: tech ai_code office money security social home_life media
 python3 -c "import json;c=json.load(open('$W/catalog.json'));c=c if isinstance(c,list) else c['icons'];[print(i['file']) for i in c if 'rocket' in (i['title']+i['query']).lower()]"
+python3 /tmp/teqani-skill/scripts/woopicx_sync.py --restore rocket   # ينزّل الأيقونات المطابقة (يحتاج pillow)
 ```
 ابحث في `catalog.json` بالكلمة (title/query)، وانسخ اللي تحتاجه لـ `assets/3d/`. استعملها كأبطال بحجم 300–400px، أو حقل أيقونات، أو داخل بطاقات. **الترخيص:** في الخطة المجانية لازم سطر صغير «Image from Woopicx.com» في الفيديو، وممنوع إعادة توزيع الأيقونات كما هي (لا تحطها داخل حزمة المهارة). وصفات حركتها (النط، حقل الألوان، العجلة ثلاثية الأبعاد، التقليب والتفتح) في `skills/video-shotcraft/references/shots/` في نفس المستودع.
 

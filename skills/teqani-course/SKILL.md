@@ -23,7 +23,7 @@ worked examples you can rebuild byte for byte.
   camera so the composer and its typed text sit in the middle (`CMPF = onPh(PW/2, PH − 50)`, see Film23).
 - **Words**: «الضي» (not الضو), «مكيف», never «خلص», times in 12-hour form. Voice: `voice_1nn9zk6feyri`, pauses cut
   to 0.15 s, normal pace.
-- **Icons**: 3D icons from `assets/icons/woopicx/` (catalogue in `catalog.json`; add more from the sync page). Never
+- **Icons**: 3D icons from `assets/icons/woopicx/` (catalogue in `catalog.json`; the images are not in git, download them with `python3 scripts/woopicx_sync.py --restore <word>`; add more from the sync page). Never
   AI-generated images. Woopicx free plan asks for a credit line «Image from Woopicx.com».
 - **Each lesson gets a fresh look** within the ContentSkills *minimal* family: lesson 02 charcoal → warm ivory
   (Film22), lesson 03 flat sky periwinkle (Film23). Captions are the *minimal* "top-line": one line at the top,
