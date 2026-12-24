@@ -75,7 +75,7 @@ python3 -m http.server 8791 &              # serve engine/ (keep it in the same 
 | `engine/src/Film21e.tsx` | The channel ending only, retimed (`cues21e.json`), next lesson 04 |
 | `engine/src/Film22.tsx` | Lesson 02 final: ContentSkills charcoal → ivory, Woopicx icons; tail = Film21 from 32.5 s |
 | `engine/src/Film23.tsx` | Lesson 03 (skills): sky look, SKILL.md card, Capabilities › skill-creator, «لخّص» |
-| `engine/assets/` | Logos (`m0/`), lesson icons (`wx/`, `wx3/`), fonts |
+| `engine/assets/` | Logos (`m0/`), fonts; lesson icons (`wx/`, `wx3/`) are not in git, run `python3 engine/fetch_icons.py` once before rendering lessons 02 and 03 |
 | `lessons/02`, `lessons/03` | Script, final voice, Whisper words, sound plan (03 also the TTS settings) |
 | `scripts/` | `build.sh`, `render.mjs`, `gemini_tts.py`, `whisper_words.py`, `trim_silence.py`, `mix.sh` |
 | `vendor/contentskills/` | ContentSkills' mixer and synthesized sound effects (pinned in `toolkit-lock.json`) |

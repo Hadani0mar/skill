@@ -28,6 +28,8 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 
 ## Retained notices and adaptation boundaries
 
+- Music in `skills/techno-ly/template/assets/audio/music/`: "Happy Beats & Business Moves" Vol. 1, 9, 10, 11 and 12 by Sascha Ende (https://ende.app), CC BY 4.0, unmodified.
+- Woopicx icons are not bundled. `scripts/woopicx_sync.py --restore` and `skills/teqani-course/engine/fetch_icons.py` download them from woopicx.com under Woopicx's own licence.
 - Studio Script: Copyright (c) 2026 Melvyn Malherbe (MIT), source license stored in `skills/studio-script/LICENSE.upstream`; only the 9 original Markdown files were imported, along with a separately authored `INTEGRATION.md`.
 - Hairline: Copyright (c) 2026 Lucas Marques (MIT), source license stored in `skills/hairline-create/LICENSE.upstream` and `skills/hairline-adopt/LICENSE.upstream`; all imported files are verbatim, with separately authored `INTEGRATION.md` files and channel figures in `examples/17-hairline-figures/`.
 - Watch: Copyright (c) 2026 Bradley Bonanno (MIT), source license stored in `skills/watch/LICENSE.upstream`; SKILL.md and the 10 runtime scripts are verbatim, with a separately authored `INTEGRATION.md`. It installs nothing on import; optional WhisperX setup and cloud engines run only when chosen.
