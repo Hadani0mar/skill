@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<title>مسابقة 10 آلاف — تقني</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Cairo";src:url("assets/fonts/Cairo.ttf") format("truetype");font-weight:200 1000}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#ededed}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Cairo",sans-serif;color:#111;direction:rtl}
+#root>div,#root img{position:absolute}
+#canvas{inset:-128px;background-color:#ededed;background-image:linear-gradient(to right,rgba(0,0,0,.05) 2px,transparent 2px),linear-gradient(to bottom,rgba(0,0,0,.05) 2px,transparent 2px);background-size:128px 128px}
+.cap{left:120px;width:700px;top:450px;text-align:center;font-size:70px;font-weight:800;line-height:1.3;white-space:nowrap;opacity:0}
+.cap b{color:#c85f3d;font-weight:900}
+#shapeWrap{inset:0;opacity:0;filter:drop-shadow(0 40px 50px rgba(0,0,0,.2)) drop-shadow(0 6px 14px rgba(0,0,0,.08))}
+#shape{position:absolute;inset:0;background:#fff;clip-path:inset(850px 410px 830px 270px round 56px)}
+.layer{opacity:0}.layer>*{position:absolute}
+.ic{width:44px;height:44px}.inv{filter:invert(1)}
+.ok{position:absolute;left:36px;width:64px;height:64px;border-radius:32px;background:#30c75e;display:flex;align-items:center;justify-content:center}
+.ok svg{width:34px}
+/* gift */
+#gift{left:180px;top:760px;width:580px;height:580px}
+#gift>*{position:absolute}#body,#lid,#front,#whole{left:0;top:0;width:580px;height:580px}
+#pop{position:absolute;left:170px;top:-10px;width:210px;height:210px;border-radius:54px;background:#fff;box-shadow:0 20px 40px rgba(0,0,0,.22)}
+#pop img{left:40px;top:40px;width:130px;height:130px}
+.cf{left:280px;top:170px;width:24px;height:36px;border-radius:7px}
+/* cards */
+.gc{left:225px;top:640px;width:490px;height:347px;border-radius:32px;overflow:hidden;opacity:0}
+.gcs{inset:0;filter:drop-shadow(0 24px 30px rgba(0,0,0,.24))}.gcs>.gc{position:absolute}
+.gc>img:first-child{left:0;top:0;width:100%;height:100%}.gc .lg{left:307px;top:58px;width:58px;height:58px}
+.gc .no{position:absolute;right:24px;bottom:20px;width:64px;height:64px;border-radius:32px;background:#d97757;color:#fff;font-size:36px;font-weight:900;text-align:center;line-height:62px}
+/* ten */
+#L-ten{left:160px;top:640px;width:620px;height:600px;border-radius:56px;overflow:hidden}
+#ten{left:95px;top:14px;width:430px;height:430px;mix-blend-mode:multiply}
+#cntw{left:0;right:0;top:440px;text-align:center;font-size:84px;font-weight:900;line-height:120px;direction:ltr}
+#cntl{left:0;right:0;top:540px;text-align:center;font-size:30px;font-weight:700;color:#6e6e73;line-height:40px}
+#mini{left:640px;top:560px;width:210px;height:210px;opacity:0}#mini img{left:0;top:0;width:100%}
+/* invite */
+#L-inv,#L-act,#L-req,#L-draw{left:160px;width:620px}
+#L-inv{top:640px;height:600px}
+.iv{left:34px;right:34px;height:150px;color:#fff}
+.iv .sq{position:absolute;right:0;top:18px;width:110px;height:110px;border-radius:29px;background:#fff}.iv .sq img{left:20px;top:20px;width:70px;height:70px}
+.iv .a{position:absolute;right:136px;top:14px;font-size:42px;font-weight:800;white-space:nowrap}.iv .b{position:absolute;right:136px;top:78px;font-size:28px;font-weight:600;color:#a1a1a8}
+.iv .ok{left:0;top:42px}
+#dw{left:0;right:0;top:372px;height:200px}#dw p{position:absolute;right:34px;top:0;font-size:32px;font-weight:800;color:#fff}
+.dy{position:absolute;top:76px;width:70px;height:96px;border-radius:20px;background:#2c2c31;overflow:hidden}.dy i{position:absolute;inset:0;background:#30c75e;border-radius:20px}.dy span{position:absolute;inset:0;text-align:center;line-height:94px;font-size:36px;font-weight:900;color:#fff}
+/* actions */
+#L-act{top:730px;height:440px}
+.ac{top:44px;width:176px;height:210px}.ac div{position:absolute;left:28px;top:0;width:120px;height:120px;border-radius:60px;background:#f0f0f3}.ac .on{background:#d97757;opacity:0}
+.ac .ic{left:34px;top:34px;width:52px;height:52px}.ac p{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:34px;font-weight:800}
+#cm{left:34px;right:34px;top:296px;height:100px;border-radius:50px;background:#f0f0f3}
+#ph,#ty{position:absolute;right:40px;line-height:98px;font-size:32px;white-space:nowrap}#ph{color:#8e8e93;font-weight:600}#ty{font-weight:800}
+.cur{left:-38px;top:-38px;width:76px;height:76px;border-radius:38px;background:rgba(30,30,34,.28);border:4px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0}
+/* rehook */
+#stop{left:120px;width:700px;top:660px;height:520px;text-align:center;opacity:0}#stop img{left:250px;top:0;width:200px;height:200px}#stop p{position:absolute;left:0;right:0;top:220px;font-size:170px;font-weight:900;color:#fff;line-height:1.3}
+#L-hg{inset:0}#hg{left:466px;top:362px;width:614px;height:1560px;transform-origin:100% 100%}#hg img{left:0;top:0;width:614px;height:1560px;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
+#hg .gr{position:absolute;left:458px;top:712px;width:7px;height:9px;border-radius:4px;background:#a98a6c}
+#w1,#w2{right:570px;width:440px;font-weight:900;line-height:1.25;font-size:92px}#w1{top:700px}#w2{top:960px;color:#c85f3d}#w3{right:570px;top:1215px;width:330px;height:12px;border-radius:6px;background:#d97757;transform-origin:100% 50%}
+/* req */
+#L-req{top:680px;height:560px}
+.rq{left:20px;right:20px;height:146px;border-radius:36px;background:#f4f4f7}
+.rq .ri{position:absolute;right:22px;top:24px;width:98px;height:98px;border-radius:28px;background:#fff}.rq .ri .ic{left:25px;top:25px;width:48px;height:48px}
+.rq .a{position:absolute;right:142px;top:18px;font-size:39px;font-weight:800;white-space:nowrap}.rq .b{position:absolute;right:142px;top:78px;font-size:27px;font-weight:600;color:#6e6e73;white-space:nowrap}.rq .ok{left:24px;top:41px}
+#sw{position:absolute;left:20px;top:41px;width:116px;height:64px;border-radius:32px;background:#30c75e}#sw i{position:absolute;right:6px;top:6px;width:52px;height:52px;border-radius:26px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#offt{left:190px;top:1168px;height:0}#offt span{display:block}
+/* calendar */
+#cal{left:28px;top:560px;width:883px;height:844px;transform-origin:52% 52%;opacity:0}#cal>*{position:absolute}#cal img,#cal svg{left:0;top:0;width:883px;height:844px}
+#cal svg{overflow:visible}
+.tag{height:56px;padding:0 20px;border-radius:28px;color:#fff;font-size:30px;font-weight:900;line-height:54px;white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+#t26{left:694px;top:472px;background:#d92d20}#t29{left:290px;top:592px;background:#168752}
+/* draw */
+#L-draw{top:760px;height:380px}
+.slot{top:44px;width:176px;height:180px;overflow:hidden;border-radius:36px;background:#2c2c31}.strip{position:absolute;left:0;right:0;top:0}
+.av{position:relative;width:120px;height:120px;border-radius:60px;margin:30px 28px}.av .ic{left:32px;top:32px;width:56px;height:56px}
+.wn{top:250px;width:176px;text-align:center;font-size:36px;font-weight:900;color:#fff}
+/* end */
+#L-end{inset:0;color:#fff}
+#e1,#e2{left:100px;width:740px;text-align:center;font-weight:900;line-height:1.3}#e1{top:440px;font-size:74px}#e2{top:545px;font-size:74px;color:#e98b6b}
+.tile{top:730px;width:190px;height:190px;border-radius:50px}#eT{left:490px;background:#22c55e;text-align:center;font-size:130px;font-weight:900;line-height:160px}#eK{left:260px;background:#fff}#eK img{left:43px;top:37px;width:104px;height:116px}
+#eh{left:120px;width:700px;top:955px;text-align:center;font-size:58px;font-weight:800;direction:ltr}
+#ef{left:270px;top:1100px;width:400px;height:112px;border-radius:56px;background:#fff;color:#111;text-align:center;font-size:44px;font-weight:900;line-height:108px}#ef span{position:absolute;inset:0}#f2{color:#0b2414}
+#disc{left:120px;width:700px;top:320px;text-align:center;font-size:29px;font-weight:700;color:#77777c;opacity:0}
+#c0{z-index:2}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+<div id="canvas"></div>
+<div id="c0" class="cap" style=opacity:1>أسبوع كلود <b>ببلاش</b></div><div id="c1" class="cap">لـ <b>3 منكم</b></div><div id="c2" class="cap">وصلنا <b>10 آلاف</b></div><div id="c3" class="cap">دعوة لـ <b>7 أيام</b></div><div id="c4" class="cap">طريقة <b>المشاركة</b></div><div id="c5" class="cap">قبل ما <b>تعلّق</b></div><div id="c6" class="cap">عندك <b>3 أيام</b></div><div id="c7" class="cap">السحب من <b>التعليقات</b></div>
+<div id="gift"><img id="body" src="assets/img/gift-body.png"><i class="cf" style="background:#d97757"></i><i class="cf" style="background:#e5333c"></i><i class="cf" style="background:#f2b01e"></i><i class="cf" style="background:#22c55e"></i><i class="cf" style="background:#d97757"></i><i class="cf" style="background:#f2b01e"></i><i class="cf" style="background:#e5333c"></i><i class="cf" style="background:#0a84ff"></i>
+<div id="pop"><img src="assets/logos/claude.svg"></div><img id="front" src="assets/img/gift-front.png"><img id="lid" src="assets/img/gift-lid.png"><img id="whole" src="assets/img/gift.png"></div>
+<div class="gcs"><div class="gc" id="g1"><img src="assets/img/gift-card.png"><img class="lg" src="assets/logos/claude.svg"><div class="no">1</div></div><div class="gc" id="g2"><img src="assets/img/gift-card.png"><img class="lg" src="assets/logos/claude.svg"><div class="no">2</div></div><div class="gc" id="g3"><img src="assets/img/gift-card.png"><img class="lg" src="assets/logos/claude.svg"><div class="no">3</div></div></div>
+<div id="shapeWrap"><div id="shape"></div></div>
+<div id="L-ten" class="layer"><img id="ten" src="assets/img/ten.png"><div id="cntw"><span id="cnt">0</span></div><div id="cntl">متابع على تقني</div></div>
+<div id="mini"><img src="assets/img/gift.png"></div>
+<div id="L-inv" class="layer">
+<div class="iv" id="i1" style="top:26px"><div class="sq"><img src="assets/logos/claude.svg"></div><div class="a">كلود المدفوع</div><div class="b"><bdi>Claude Pro</bdi></div><div class="ok"><svg width="34" height="28" viewBox="0 0 24 20"><path d="M2 10l7 7L22 3" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="iv" id="i2" style="top:192px"><div class="sq"><img src="assets/logos/claude-code.svg"></div><div class="a">كلود كود</div><div class="b"><bdi>Claude Code</bdi></div><div class="ok"><svg width="34" height="28" viewBox="0 0 24 20"><path d="M2 10l7 7L22 3" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div id="dw"><p>سبعة أيام</p><div class="dy" style="right:34px"><i></i><span>1</span></div><div class="dy" style="right:114px"><i></i><span>2</span></div><div class="dy" style="right:194px"><i></i><span>3</span></div><div class="dy" style="right:274px"><i></i><span>4</span></div><div class="dy" style="right:354px"><i></i><span>5</span></div><div class="dy" style="right:434px"><i></i><span>6</span></div><div class="dy" style="right:514px"><i></i><span>7</span></div></div></div>
+<div id="L-act" class="layer"><div class="ac" id="a0" style="right:34px"><div class="off"><img class="ic " src="assets/icons/bookmark.svg"></div><div class="on"><img class="ic inv" src="assets/icons/bookmark.svg"></div><p>احفظ</p></div><div class="ac" id="a1" style="right:222px"><div class="off"><img class="ic " src="assets/icons/share-2.svg"></div><div class="on"><img class="ic inv" src="assets/icons/share-2.svg"></div><p>شارك</p></div><div class="ac" id="a2" style="right:410px"><div class="off"><img class="ic " src="assets/icons/message-circle.svg"></div><div class="on"><img class="ic inv" src="assets/icons/message-circle.svg"></div><p>علّق</p></div><div id="cm"><span id="ph">أضف تعليقاً…</span><span id="ty">نبي أسبوع كلود!</span></div></div>
+<div id="stop"><img class="inv" src="assets/icons/alert-triangle.svg"><p>استنى…</p></div>
+<div id="L-hg" class="layer"><div id="hg"><img src="assets/img/hourglass.png"><i class="gr" id="gr0"></i><i class="gr" id="gr1"></i><i class="gr" id="gr2"></i><i class="gr" id="gr3"></i><i class="gr" id="gr4"></i><i class="gr" id="gr5"></i><i class="gr" id="gr6"></i><i class="gr" id="gr7"></i><i class="gr" id="gr8"></i></div><div id="w1">قبل ما تعلّق</div><div id="w2">لازم تعرف هذا</div><div id="w3"></div></div>
+<div id="L-req" class="layer"><div class="rq" id="q1" style="top:36px"><div class="ri"><img class="ic " src="assets/icons/user.svg"></div><div class="a">مشترك جديد</div><div class="b">عمره ما اشترك في كلود</div><div class="ok"><svg width="34" height="28" viewBox="0 0 24 20"><path d="M2 10l7 7L22 3" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="rq" id="q2" style="top:208px"><div class="ri"><img class="ic " src="assets/icons/credit-card.svg"></div><div class="a">فيزا افتراضية</div><div class="b">لازمة للتفعيل</div><div class="ok"><svg width="34" height="28" viewBox="0 0 24 20"><path d="M2 10l7 7L22 3" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="rq" id="q3" style="top:380px"><div class="ri"><img class="ic " src="assets/icons/refresh-cw.svg"></div><div class="a">التجديد التلقائي</div><div class="b">وقّفه أول ما تفعّلها</div><div id="sw"><i></i></div></div></div>
+<div id="offt"><span class="tag" style="background:#168752">موقوف ✓</span></div>
+<div id="cal"><img src="assets/img/calendar.png"><svg viewBox="0 0 736 703"><rect id="d27" x="184" y="443" width="38" height="36" rx="10" fill="#f2b01e" fill-opacity=".45"/><rect id="d28" x="242" y="442" width="40" height="36" rx="10" fill="#f2b01e" fill-opacity=".45"/>
+<path id="m26" pathLength="100" stroke-dasharray="100" d="M566 398C548 384 520 393 518 415C516 440 545 447 564 438C584 427 580 398 556 392" fill="none" stroke="#d92d20" stroke-width="5" stroke-linecap="round"/>
+<path id="m29" pathLength="100" stroke-dasharray="100" d="M341 441C322 427 294 436 292 458C290 483 319 490 339 481C359 470 354 441 330 435" fill="none" stroke="#168752" stroke-width="5" stroke-linecap="round"/></svg>
+<div id="t26" class="tag">اليوم</div><div id="t29" class="tag">نهاية المسابقة</div></div>
+<div id="L-draw" class="layer"><div class="slot" style="right:34px"><div class="strip" id="st0"><div class="av" style="background:#d97757"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#0a84ff"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#30c75e"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#8e5cf7"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#ff9f0a"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#e0457b"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#8e5cf7"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#d97757"><img class="ic inv" src="assets/icons/user.svg"><u></u></div></div></div><div class="wn" id="wn0" style="right:34px">فايز 1</div><div class="slot" style="right:222px"><div class="strip" id="st1"><div class="av" style="background:#d97757"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#0a84ff"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#30c75e"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#8e5cf7"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#ff9f0a"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#e0457b"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#8e5cf7"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#0a84ff"><img class="ic inv" src="assets/icons/user.svg"><u></u></div></div></div><div class="wn" id="wn1" style="right:222px">فايز 2</div><div class="slot" style="right:410px"><div class="strip" id="st2"><div class="av" style="background:#d97757"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#0a84ff"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#30c75e"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#8e5cf7"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#ff9f0a"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#e0457b"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#8e5cf7"><img class="ic inv" src="assets/icons/user.svg"><u></u></div><div class="av" style="background:#30c75e"><img class="ic inv" src="assets/icons/user.svg"><u></u></div></div></div><div class="wn" id="wn2" style="right:410px">فايز 3</div></div>
+<div id="cur" class="cur"></div>
+<div id="L-end" class="layer"><div id="e1">جرّب كلود المدفوع</div><div id="e2">وبعدها قرّر</div><div id="eT" class="tile">ت</div><div id="eK" class="tile"><img src="assets/logos/tiktok.svg"></div><div id="eh">@teqani.ly</div><div id="ef"><span id="f1">متابعة</span><span id="f2">تمت المتابعة ✓</span></div></div>
+<div id="cur2" class="cur"></div>
+<div id="disc">مسابقة قناة تقني، ليست من <bdi>Anthropic</bdi></div>
+<audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="27.92" data-track-index="10" data-volume="1"></audio>
+<audio id="bed" class="clip" src="assets/sfx/bed.wav" data-start="0" data-duration="30" data-track-index="11" data-volume="0.14" data-fade-out="1"></audio>
+<audio id="x0" class="clip" src="assets/sfx/select_001.wav" data-start="0.020" data-track-index="12" data-volume="0.6"></audio>
+<audio id="x1" class="clip" src="assets/sfx/whoosh.wav" data-start="0.150" data-track-index="13" data-volume="0.45"></audio>
+<audio id="x2" class="clip" src="assets/sfx/pluck_001.wav" data-start="0.420" data-track-index="14" data-volume="0.6"></audio>
+<audio id="x3" class="clip" src="assets/sfx/confirmation_001.wav" data-start="0.600" data-track-index="15" data-volume="0.35"></audio>
+<audio id="x4" class="clip" src="assets/sfx/click_002.wav" data-start="2.030" data-track-index="16" data-volume="0.5"></audio>
+<audio id="x5" class="clip" src="assets/sfx/click_002.wav" data-start="2.310" data-track-index="17" data-volume="0.5"></audio>
+<audio id="x6" class="clip" src="assets/sfx/click_002.wav" data-start="2.590" data-track-index="12" data-volume="0.5"></audio>
+<audio id="x7" class="clip" src="assets/sfx/minimize_003.wav" data-start="3.550" data-track-index="13" data-volume="0.4"></audio>
+<audio id="x8" class="clip" src="assets/sfx/maximize_003.wav" data-start="3.720" data-track-index="14" data-volume="0.45"></audio>
+<audio id="x9" class="clip" src="assets/sfx/tick_001.wav" data-start="3.900" data-track-index="15" data-volume="0.35"></audio>
+<audio id="x10" class="clip" src="assets/sfx/tick_001.wav" data-start="4.050" data-track-index="16" data-volume="0.35"></audio>
+<audio id="x11" class="clip" src="assets/sfx/tick_001.wav" data-start="4.200" data-track-index="17" data-volume="0.35"></audio>
+<audio id="x12" class="clip" src="assets/sfx/tick_001.wav" data-start="4.350" data-track-index="12" data-volume="0.35"></audio>
+<audio id="x13" class="clip" src="assets/sfx/tick_001.wav" data-start="4.500" data-track-index="13" data-volume="0.35"></audio>
+<audio id="x14" class="clip" src="assets/sfx/tick_001.wav" data-start="4.650" data-track-index="14" data-volume="0.35"></audio>
+<audio id="x15" class="clip" src="assets/sfx/confirmation_002.wav" data-start="4.880" data-track-index="15" data-volume="0.5"></audio>
+<audio id="x16" class="clip" src="assets/sfx/select_003.wav" data-start="4.970" data-track-index="16" data-volume="0.5"></audio>
+<audio id="x17" class="clip" src="assets/sfx/maximize_006.wav" data-start="5.840" data-track-index="17" data-volume="0.4"></audio>
+<audio id="x18" class="clip" src="assets/sfx/toggle_002.wav" data-start="7.250" data-track-index="12" data-volume="0.6"></audio>
+<audio id="x19" class="clip" src="assets/sfx/select_003.wav" data-start="8.000" data-track-index="13" data-volume="0.35"></audio>
+<audio id="x20" class="clip" src="assets/sfx/toggle_002.wav" data-start="8.620" data-track-index="14" data-volume="0.6"></audio>
+<audio id="x21" class="clip" src="assets/sfx/tick_002.wav" data-start="9.200" data-track-index="15" data-volume="0.4"></audio>
+<audio id="x22" class="clip" src="assets/sfx/tick_002.wav" data-start="9.285" data-track-index="16" data-volume="0.4"></audio>
+<audio id="x23" class="clip" src="assets/sfx/tick_002.wav" data-start="9.370" data-track-index="17" data-volume="0.4"></audio>
+<audio id="x24" class="clip" src="assets/sfx/tick_002.wav" data-start="9.455" data-track-index="12" data-volume="0.4"></audio>
+<audio id="x25" class="clip" src="assets/sfx/tick_002.wav" data-start="9.540" data-track-index="13" data-volume="0.4"></audio>
+<audio id="x26" class="clip" src="assets/sfx/tick_002.wav" data-start="9.625" data-track-index="14" data-volume="0.4"></audio>
+<audio id="x27" class="clip" src="assets/sfx/tick_002.wav" data-start="9.710" data-track-index="15" data-volume="0.4"></audio>
+<audio id="x28" class="clip" src="assets/sfx/minimize_006.wav" data-start="9.980" data-track-index="16" data-volume="0.4"></audio>
+<audio id="x29" class="clip" src="assets/sfx/click_002.wav" data-start="10.400" data-track-index="17" data-volume="0.7"></audio>
+<audio id="x30" class="clip" src="assets/sfx/click_002.wav" data-start="11.120" data-track-index="12" data-volume="0.7"></audio>
+<audio id="x31" class="clip" src="assets/sfx/click_002.wav" data-start="11.800" data-track-index="13" data-volume="0.7"></audio>
+<audio id="x32" class="clip" src="assets/sfx/tick_001.wav" data-start="12.000" data-track-index="14" data-volume="0.4"></audio>
+<audio id="x33" class="clip" src="assets/sfx/tick_001.wav" data-start="12.090" data-track-index="15" data-volume="0.4"></audio>
+<audio id="x34" class="clip" src="assets/sfx/tick_001.wav" data-start="12.180" data-track-index="16" data-volume="0.4"></audio>
+<audio id="x35" class="clip" src="assets/sfx/tick_001.wav" data-start="12.270" data-track-index="17" data-volume="0.4"></audio>
+<audio id="x36" class="clip" src="assets/sfx/riser.wav" data-start="12.300" data-track-index="12" data-volume="0.35"></audio>
+<audio id="x37" class="clip" src="assets/sfx/tick_001.wav" data-start="12.360" data-track-index="13" data-volume="0.4"></audio>
+<audio id="x38" class="clip" src="assets/sfx/tick_001.wav" data-start="12.450" data-track-index="14" data-volume="0.4"></audio>
+<audio id="x39" class="clip" src="assets/sfx/subdrop.wav" data-start="12.820" data-track-index="15" data-volume="0.6"></audio>
+<audio id="x40" class="clip" src="assets/sfx/error_004.wav" data-start="12.880" data-track-index="16" data-volume="0.45"></audio>
+<audio id="x41" class="clip" src="assets/sfx/whoosh.wav" data-start="13.420" data-track-index="17" data-volume="0.45"></audio>
+<audio id="x42" class="clip" src="assets/sfx/tick_002.wav" data-start="13.700" data-track-index="12" data-volume="0.45"></audio>
+<audio id="x43" class="clip" src="assets/sfx/tick_002.wav" data-start="14.100" data-track-index="13" data-volume="0.45"></audio>
+<audio id="x44" class="clip" src="assets/sfx/tick_002.wav" data-start="14.500" data-track-index="14" data-volume="0.45"></audio>
+<audio id="x45" class="clip" src="assets/sfx/tick_002.wav" data-start="14.900" data-track-index="15" data-volume="0.45"></audio>
+<audio id="x46" class="clip" src="assets/sfx/minimize_003.wav" data-start="15.240" data-track-index="16" data-volume="0.4"></audio>
+<audio id="x47" class="clip" src="assets/sfx/select_003.wav" data-start="15.450" data-track-index="17" data-volume="0.45"></audio>
+<audio id="x48" class="clip" src="assets/sfx/tick_001.wav" data-start="16.950" data-track-index="12" data-volume="0.6"></audio>
+<audio id="x49" class="clip" src="assets/sfx/select_003.wav" data-start="17.680" data-track-index="13" data-volume="0.45"></audio>
+<audio id="x50" class="clip" src="assets/sfx/tick_001.wav" data-start="18.700" data-track-index="14" data-volume="0.6"></audio>
+<audio id="x51" class="clip" src="assets/sfx/select_003.wav" data-start="18.980" data-track-index="15" data-volume="0.45"></audio>
+<audio id="x52" class="clip" src="assets/sfx/click_004.wav" data-start="20.360" data-track-index="16" data-volume="0.7"></audio>
+<audio id="x53" class="clip" src="assets/sfx/toggle_002.wav" data-start="20.420" data-track-index="17" data-volume="0.7"></audio>
+<audio id="x54" class="clip" src="assets/sfx/glass_002.wav" data-start="20.640" data-track-index="12" data-volume="0.35"></audio>
+<audio id="x55" class="clip" src="assets/sfx/drop_002.wav" data-start="22.100" data-track-index="13" data-volume="0.5"></audio>
+<audio id="x56" class="clip" src="assets/sfx/scroll_002.wav" data-start="22.420" data-track-index="14" data-volume="0.6"></audio>
+<audio id="x57" class="clip" src="assets/sfx/select_001.wav" data-start="22.600" data-track-index="15" data-volume="0.5"></audio>
+<audio id="x58" class="clip" src="assets/sfx/tick_001.wav" data-start="22.900" data-track-index="16" data-volume="0.6"></audio>
+<audio id="x59" class="clip" src="assets/sfx/tick_001.wav" data-start="23.080" data-track-index="17" data-volume="0.6"></audio>
+<audio id="x60" class="clip" src="assets/sfx/scroll_002.wav" data-start="23.260" data-track-index="12" data-volume="0.6"></audio>
+<audio id="x61" class="clip" src="assets/sfx/confirmation_001.wav" data-start="23.460" data-track-index="13" data-volume="0.5"></audio>
+<audio id="x62" class="clip" src="assets/sfx/scroll_002.wav" data-start="24.400" data-track-index="14" data-volume="0.35"></audio>
+<audio id="x63" class="clip" src="assets/sfx/scroll_002.wav" data-start="24.490" data-track-index="15" data-volume="0.35"></audio>
+<audio id="x64" class="clip" src="assets/sfx/scroll_002.wav" data-start="24.580" data-track-index="16" data-volume="0.35"></audio>
+<audio id="x65" class="clip" src="assets/sfx/scroll_002.wav" data-start="24.670" data-track-index="17" data-volume="0.35"></audio>
+<audio id="x66" class="clip" src="assets/sfx/scroll_002.wav" data-start="24.760" data-track-index="12" data-volume="0.35"></audio>
+<audio id="x67" class="clip" src="assets/sfx/scroll_002.wav" data-start="24.850" data-track-index="13" data-volume="0.35"></audio>
+<audio id="x68" class="clip" src="assets/sfx/scroll_002.wav" data-start="24.940" data-track-index="14" data-volume="0.35"></audio>
+<audio id="x69" class="clip" src="assets/sfx/glass_002.wav" data-start="24.950" data-track-index="15" data-volume="0.45"></audio>
+<audio id="x70" class="clip" src="assets/sfx/glass_002.wav" data-start="25.150" data-track-index="16" data-volume="0.45"></audio>
+<audio id="x71" class="clip" src="assets/sfx/glass_002.wav" data-start="25.350" data-track-index="17" data-volume="0.45"></audio>
+<audio id="x72" class="clip" src="assets/sfx/whoosh.wav" data-start="25.700" data-track-index="12" data-volume="0.5"></audio>
+<audio id="x73" class="clip" src="assets/sfx/subdrop.wav" data-start="25.950" data-track-index="13" data-volume="0.45"></audio>
+<audio id="x74" class="clip" src="assets/sfx/drop_002.wav" data-start="26.200" data-track-index="14" data-volume="0.5"></audio>
+<audio id="x75" class="clip" src="assets/sfx/bong_001.wav" data-start="26.700" data-track-index="15" data-volume="0.4"></audio>
+<audio id="x76" class="clip" src="assets/sfx/click_004.wav" data-start="27.850" data-track-index="16" data-volume="0.8"></audio>
+<audio id="x77" class="clip" src="assets/sfx/confirmation_002.wav" data-start="27.950" data-track-index="17" data-volume="0.55"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true}),SPRING="elastic.out(1, 0.75)";
+const R=(x,y,w,h,r)=>`inset(${y}px ${1080-x-w}px ${1920-y-h}px ${x}px round ${r}px)`;
+const morph=(to,at,color,d=.5,ease="expo.out")=>tl.to("#shape",{clipPath:to,backgroundColor:color,duration:d,ease},at);
+const hide=(q,at,d=.12)=>tl.to(q,{opacity:0,duration:d,ease:"power2.in"},at);
+const rise=(q,at)=>tl.fromTo(q,{opacity:0,y:26},{opacity:1,y:0,duration:.35,ease:"expo.out"},at);
+const pop=(q,at)=>tl.fromTo(q,{opacity:0,scale:0},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},at);
+const press=(q,at)=>{tl.to("#cur",{scale:.8,duration:.07},at);tl.to("#cur",{scale:1,duration:.2},at+.07);tl.to(q,{scale:.9,duration:.07},at);tl.to(q,{scale:1,duration:.28,ease:"back.out(2.6)"},at+.07);tl.to(q+" .on",{opacity:1,duration:.08},at+.05)};
+const capIn=(q,at)=>tl.fromTo(q,{opacity:0,y:14,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.25,ease:"expo.out"},at);
+const capOut=(q,at)=>tl.to(q,{opacity:0,filter:"blur(8px)",duration:.12,ease:"power2.in"},at);
+tl.fromTo("#canvas",{x:0,y:0},{x:-64,y:-96,duration:30,ease:"none"},0);
+tl.fromTo("#disc",{opacity:0},{opacity:1,duration:.3},6);
+capOut("#c0",1.7599999999999998);
+capIn("#c1",1.95);
+capOut("#c1",3.6);
+capIn("#c2",3.8);
+capOut("#c2",5.68);
+capIn("#c3",5.9);
+capOut("#c3",9.860000000000001);
+capIn("#c4",10.05);
+capOut("#c4",12.58);
+capIn("#c5",15.4);
+capOut("#c5",21.88);
+capIn("#c6",22.2);
+capOut("#c6",24.18);
+capIn("#c7",24.4);
+capOut("#c7",25.599999999999998);
+tl.set("#whole",{opacity:0},.2);
+tl.fromTo("#gift",{scale:.94,rotation:-3},{scale:1,rotation:0,duration:.5,ease:SPRING},0);
+tl.to("#lid",{y:-120,x:285,rotation:30,duration:.5,ease:"back.out(1.5)"},.22);
+tl.fromTo("#pop",{y:250,scale:.4},{y:0,scale:1,duration:.6,ease:"back.out(1.5)"},.3);
+tl.fromTo(".cf",{x:0,y:0,scale:0},{x:i=>[-330,-250,-150,170,260,330,-60,90][i],y:i=>[-120,-300,-390,-400,-290,-90,-450,-470][i],rotation:i=>i*70,scale:1,duration:.7,ease:"expo.out"},.32);
+tl.to(".cf",{y:i=>[40,-140,-230,-240,-130,70,-290,-310][i],opacity:0,duration:.7,ease:"power1.in"},1.05);
+tl.to("#gift",{y:420,scale:.55,opacity:0,duration:.3,ease:"power3.in"},1.76);
+tl.fromTo("#g1",{opacity:0,x:0,y:620,scale:.4,rotation:-28},{opacity:1,x:-50,y:0,scale:1,rotation:-7,duration:.5,ease:"back.out(1.4)"},1.98);
+tl.fromTo("#g1 .no",{scale:0},{scale:1,duration:.3,ease:"back.out(2.4)"},2.28);
+tl.fromTo("#g2",{opacity:0,x:0,y:620,scale:.4,rotation:16},{opacity:1,x:40,y:190,scale:1,rotation:4,duration:.5,ease:"back.out(1.4)"},2.26);
+tl.fromTo("#g2 .no",{scale:0},{scale:1,duration:.3,ease:"back.out(2.4)"},2.5599999999999996);
+tl.fromTo("#g3",{opacity:0,x:0,y:620,scale:.4,rotation:-16},{opacity:1,x:-20,y:390,scale:1,rotation:-4,duration:.5,ease:"back.out(1.4)"},2.54);
+tl.fromTo("#g3 .no",{scale:0},{scale:1,duration:.3,ease:"back.out(2.4)"},2.84);
+tl.to(".gc",{x:0,y:195,rotation:0,scale:.7,opacity:0,duration:.22,ease:"power3.in"},3.55);
+tl.set("#shape",{clipPath:R(270,850,400,240,56),backgroundColor:"#ffffff"},3.7);tl.fromTo("#shapeWrap",{opacity:0},{opacity:1,duration:.1},3.7);
+morph(R(160,640,620,600,56),3.74,"#ffffff",.5);
+tl.set("#L-ten",{opacity:1},3.8);
+tl.fromTo("#ten",{x:-430,rotation:-7},{x:0,rotation:0,duration:.95,ease:"power2.out"},3.82);
+tl.to("#ten",{y:-26,duration:.16,yoyo:true,repeat:5,ease:"sine.out"},3.82);
+tl.to("#ten",{rotation:3,duration:.18,yoyo:true,repeat:1},4.9);
+const cnt={v:0};tl.fromTo(cnt,{v:0},{v:10000,duration:1.0,ease:"power2.out",onUpdate:()=>{document.querySelector("#cnt").textContent=Math.round(cnt.v).toLocaleString("en-US")}},3.86);
+tl.fromTo("#cntw",{scale:1},{scale:1.1,duration:.12,yoyo:true,repeat:1},4.88);
+tl.fromTo("#mini",{opacity:0,scale:0,rotation:-30},{opacity:1,scale:1,rotation:10,duration:.45,ease:"back.out(2)"},4.95);
+hide("#L-ten",5.78,.1);hide("#mini",5.78,.1);
+morph(R(160,640,620,192,56),5.84,"#1a1a1e",.45);morph(R(160,640,620,358,56),7.92,"#1a1a1e",.4);morph(R(160,640,620,600,56),8.92,"#1a1a1e",.4);tl.set("#L-inv",{opacity:1},5.9);
+rise("#i1",5.98);pop("#i1 .ok",7.25);rise("#i2",8.0);pop("#i2 .ok",8.62);rise("#dw",9.0);
+tl.fromTo(".dy i",{scale:0},{scale:1,duration:.25,stagger:.085,ease:"back.out(2)"},9.2);
+tl.to("#dw",{scale:1.04,duration:.12,yoyo:true,repeat:1},9.8);
+hide("#L-inv",9.93,.1);
+morph(R(160,730,620,440,56),9.98,"#ffffff",.42,"back.out(1.4)");tl.set("#L-act",{opacity:1},10.03);
+tl.fromTo(".ac",{opacity:0,y:24},{opacity:1,y:0,duration:.28,stagger:.05,ease:"power3.out"},10.03);
+rise("#cm",10.2);
+tl.fromTo("#cur",{opacity:0,x:560,y:1340},{opacity:1,x:671,y:850,duration:.3,ease:"power2.out"},10.05);
+press("#a0",10.4);tl.to("#cur",{x:483,duration:.32,ease:"power2.inOut"},10.72);press("#a1",11.12);
+tl.to("#cur",{x:295,duration:.32,ease:"power2.inOut"},11.42);press("#a2",11.8);
+tl.to("#cur",{opacity:0,duration:.15},12.05);
+tl.fromTo("#ty",{clipPath:"inset(-20px 0 -20px 100%)"},{clipPath:"inset(-20px 0% -20px 0%)",duration:.55,ease:"steps(11)"},11.98);tl.to("#ph",{opacity:0,duration:.05},11.98);
+hide("#L-act",12.68,.08);
+morph(R(0,0,1080,1920,0),12.72,"#121212",.3,"power3.inOut");
+tl.fromTo("#stop",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.28,ease:"expo.out"},12.86);
+tl.fromTo("#stop img",{rotation:-14},{rotation:0,duration:.5,ease:SPRING},12.92);
+hide("#stop",13.42,.08);
+tl.to("#shape",{backgroundColor:"#ffffff",duration:.12},13.46);
+tl.fromTo("#L-hg",{opacity:0},{opacity:1,duration:.12},13.48);
+tl.fromTo("#hg",{x:240,scale:1.08},{x:0,scale:1,duration:.55,ease:"expo.out"},13.48);
+tl.to("#hg",{scale:1.04,duration:1.3,ease:"none"},14.03);
+tl.fromTo("#w1",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"back.out(1.5)"},13.55);
+tl.fromTo("#w2",{opacity:0,y:40},{opacity:1,y:0,duration:.25,ease:"back.out(1.5)"},14.3);
+tl.fromTo("#w3",{scaleX:0},{scaleX:1,duration:.35,ease:"expo.out"},14.75);
+for(let i=0;i<9;i++)tl.fromTo("#gr"+i,{y:0,opacity:1},{y:400,duration:.42,repeat:4,ease:"power1.in"},13.5+i*.047);
+hide("#L-hg",15.2,.1);
+morph(R(160,680,620,218,56),15.26,"#ffffff",.42);morph(R(160,680,620,390,56),17.6,"#ffffff",.4);morph(R(160,680,620,560,56),18.9,"#ffffff",.4);tl.set("#L-req",{opacity:1},15.35);
+rise("#q1",15.45);pop("#q1 .ok",16.95);rise("#q2",17.68);pop("#q2 .ok",18.7);rise("#q3",18.98);
+tl.to(["#q1","#q2"],{opacity:.28,duration:.3},19.9);tl.to("#q3",{scale:1.05,duration:.35,ease:"back.out(2)"},19.95);
+tl.fromTo("#cur",{opacity:0,x:420,y:1350},{opacity:1,x:232,y:1112,duration:.4,ease:"power2.inOut",immediateRender:false},19.95);
+tl.to("#cur",{scale:.8,duration:.07},20.36);tl.to("#cur",{scale:1,duration:.25,ease:"back.out(2.6)"},20.43);
+tl.to("#sw",{backgroundColor:"#d1d1d6",duration:.2},20.4);tl.to("#sw i",{x:-52,duration:.25,ease:"back.out(1.6)"},20.4);
+tl.fromTo("#offt",{opacity:0,y:-16,scale:.8},{opacity:1,y:0,scale:1,duration:.35,ease:"back.out(1.8)"},20.62);
+tl.to("#cur",{opacity:0,duration:.2},20.9);
+hide("#L-req",22.0,.1);hide("#offt",22.0,.1);
+tl.to("#shapeWrap",{opacity:0,duration:.12},22.02);
+tl.fromTo("#cal",{opacity:0,y:260,rotation:-9,scale:.85},{opacity:1,y:0,rotation:0,scale:1,duration:.45,ease:"back.out(1.3)"},22.04);
+tl.fromTo("#m26",{strokeDashoffset:100},{strokeDashoffset:0,duration:.28,ease:"power2.out"},22.42);pop("#t26",22.6);
+tl.fromTo("#d27",{opacity:0},{opacity:1,duration:.12},22.9);tl.fromTo("#d28",{opacity:0},{opacity:1,duration:.12},23.08);
+tl.fromTo("#m29",{strokeDashoffset:100},{strokeDashoffset:0,duration:.28,ease:"power2.out"},23.26);pop("#t29",23.46);
+tl.to("#cal",{scale:1.07,duration:1.7,ease:"power1.inOut"},22.6);
+tl.to("#cal",{opacity:0,y:-120,duration:.16,ease:"power2.in"},24.24);
+tl.set("#shape",{clipPath:R(270,860,400,160,56),backgroundColor:"#1a1a1e"},24.3);tl.to("#shapeWrap",{opacity:1,duration:.08},24.32);
+morph(R(160,760,620,380,56),24.34,"#1a1a1e",.4);tl.set("#L-draw",{opacity:1},24.4);
+for(let i=0;i<3;i++){tl.fromTo("#st"+i,{y:0},{y:-1050,duration:.6+i*.2,ease:"power2.out"},24.4);pop("#wn"+i,24.95+i*.2);}
+hide("#L-draw",25.74,.08);
+morph(R(0,0,1080,1920,0),25.76,"#121212",.42,"power3.inOut");tl.set("#L-end",{opacity:1},25.85);
+rise("#e1",25.95);rise("#e2",27.0);
+tl.fromTo("#eT",{opacity:0,scale:.5,x:60},{opacity:1,scale:1,x:0,duration:.6,ease:SPRING},26.15);
+tl.fromTo("#eK",{opacity:0,scale:.5,x:-60},{opacity:1,scale:1,x:0,duration:.6,ease:SPRING},26.27);
+rise("#eh",26.45);
+tl.fromTo("#ef",{opacity:0,scale:.6},{opacity:1,scale:1,duration:.45,ease:"back.out(2)"},26.7);
+tl.fromTo("#cur2",{opacity:0,x:640,y:1420},{opacity:1,x:470,y:1160,duration:.45,ease:"power2.inOut"},27.35);
+tl.to(["#ef","#cur2"],{scale:.9,duration:.07},27.85);tl.to(["#ef","#cur2"],{scale:1,duration:.28,ease:"back.out(2.6)"},27.92);
+tl.to("#ef",{backgroundColor:"#22c55e",duration:.15},27.9);tl.to("#f1",{opacity:0,duration:.08},27.9);tl.fromTo("#f2",{opacity:0},{opacity:1,duration:.12},27.96);
+tl.to("#cur2",{opacity:0,duration:.2},28.2);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
