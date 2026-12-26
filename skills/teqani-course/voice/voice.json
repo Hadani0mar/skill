@@ -1,0 +1,14 @@
+{
+  "name": "صوت قناة تقني",
+  "voice_id": "voice_1nn9zk6feyri",
+  "provider": "Google Gemini TTS (designed/prompted voice)",
+  "tts_model": "gemini-3.8-flash-tts",
+  "endpoint": "POST https://generativelanguage.googleapis.com/v1beta/interactions",
+  "auth": "GEMINI_API_KEY environment variable (never stored in this repo)",
+  "important": "Designed voices belong to the Gemini project of the key that created them; another project's key cannot use this voice_id.",
+  "example_style": "Speak in natural Libyan Arabic dialect (Tripoli). You are the narrator of the Libyan tech channel Teqani, teaching one short lesson of a free Claude course; warm, confident, energetic but natural pace, clear articulation, short pauses only.",
+  "post_processing": {
+    "trim_pauses_to_seconds": 0.15,
+    "pace": "normal"
+  }
+}
