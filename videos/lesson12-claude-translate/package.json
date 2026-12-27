@@ -1,0 +1,20 @@
+{
+  "name": "teqani-lesson12-claude-translate",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "still": "node render.mjs still",
+    "render": "node render.mjs",
+    "dots": "node make-dots.cjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.373",
+    "@remotion/renderer": "4.0.373",
+    "d3-geo": "^3.1.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.373",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

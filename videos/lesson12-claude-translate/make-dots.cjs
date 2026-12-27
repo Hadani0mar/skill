@@ -1,0 +1,2 @@
+const t=require('topojson-client'),w=require('world-atlas/land-110m.json');
+import('d3-geo').then(g=>{const l=t.feature(w,w.objects.land);const o=[];for(let a=-56;a<=78;a+=2.6){const n=Math.round(360*Math.cos(a*Math.PI/180)/2.6);for(let i=0;i<n;i++){const L=-180+i*360/n;if(g.geoContains(l,[L,a]))o.push([+L.toFixed(1),+a.toFixed(1)])}}require('fs').writeFileSync(__dirname+'/src/dots.json',JSON.stringify(o));console.log('dots',o.length)});
