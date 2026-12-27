@@ -1,0 +1,107 @@
+{
+ "id": "overlays",
+ "title": "Overlays",
+ "summary": "Arabic spec cards",
+ "usage": "",
+ "groups": [
+  "Specs"
+ ],
+ "items": [
+  {
+   "id": "cpu",
+   "name": "cpu",
+   "group": "Specs",
+   "piece": "overlays/cpu",
+   "description": "cpu",
+   "over": true
+  },
+  {
+   "id": "ram",
+   "name": "ram",
+   "group": "Specs",
+   "piece": "overlays/ram",
+   "description": "ram",
+   "over": true
+  },
+  {
+   "id": "gpu",
+   "name": "gpu",
+   "group": "Specs",
+   "piece": "overlays/gpu",
+   "description": "gpu",
+   "over": true
+  },
+  {
+   "id": "screen",
+   "name": "screen",
+   "group": "Specs",
+   "piece": "overlays/screen",
+   "description": "screen",
+   "over": true
+  },
+  {
+   "id": "cooling",
+   "name": "cooling",
+   "group": "Specs",
+   "piece": "overlays/cooling",
+   "description": "cooling",
+   "over": true
+  },
+  {
+   "id": "vram",
+   "name": "vram",
+   "group": "Specs",
+   "piece": "overlays/vram",
+   "description": "vram",
+   "over": true
+  },
+  {
+   "id": "ssd",
+   "name": "ssd",
+   "group": "Specs",
+   "piece": "overlays/ssd",
+   "description": "ssd",
+   "over": true
+  },
+  {
+   "id": "price",
+   "name": "price",
+   "group": "Specs",
+   "piece": "overlays/price",
+   "description": "price",
+   "over": true
+  },
+  {
+   "id": "brand",
+   "name": "brand",
+   "group": "Specs",
+   "piece": "overlays/brand",
+   "description": "brand",
+   "over": true
+  },
+  {
+   "id": "apps",
+   "name": "apps",
+   "group": "Specs",
+   "piece": "overlays/apps",
+   "description": "apps",
+   "over": true
+  },
+  {
+   "id": "recap",
+   "name": "recap",
+   "group": "Specs",
+   "piece": "overlays/recap",
+   "description": "recap",
+   "over": true
+  },
+  {
+   "id": "outro",
+   "name": "outro",
+   "group": "Specs",
+   "piece": "overlays/outro",
+   "description": "outro",
+   "over": true
+  }
+ ]
+}

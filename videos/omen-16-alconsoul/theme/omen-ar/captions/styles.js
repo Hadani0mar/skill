@@ -1,0 +1,4 @@
+import {esc, bare, clamp} from '/library/_shared/captions.js';
+export const styles = [{id:'ar-box', name:'Arabic box', font:'Cairo', description:'RTL phrase on a dark pill, spoken word on red.', group:{maxWords:4,maxChars:26,pause:.7},
+css:`.cap-ar-box{bottom:31%;direction:rtl;font:800 5.7cqw/1.5 Cairo;color:#fff;white-space:nowrap}.cap-ar-box .bx{display:inline-block;background:rgba(10,10,14,.88);border-radius:.55em;padding:.12em .4em;transform-origin:50% 50%}.cap-ar-box .w{display:inline-block;padding:0 .16em;border-radius:.3em;unicode-bidi:isolate}.cap-ar-box .on{background:#e8173f}`,
+render:(p,t)=>{let a=-1;p.words.forEach((w,i)=>{if(t>=w.start)a=i});const q=1-Math.pow(1-clamp((t-p.start)/.16),3);return `<span class="bx" style="transform:scale(${(.9+.1*q).toFixed(3)});opacity:${q.toFixed(3)}">`+p.words.map((w,i)=>`<span class="w${i===a?' on':''}">${esc(bare(w.text))}</span>`).join(' ')+'</span>'}}];

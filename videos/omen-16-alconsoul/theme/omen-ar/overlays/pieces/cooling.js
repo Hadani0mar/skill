@@ -1,0 +1,6 @@
+import {specCard,stage2,ar,tile,cl,out,bk,RED} from '../../kit.js';
+export const meta={duration:3,live:true};
+export const defaults={label:"نظام التبريد",value:"\u0645\u0645\u062a\u0627\u0632",sub:"تخدم وانت متهني",icon:null,vAt:.3,sAt:.6};
+const fan=(k,cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#101015" stroke="#4a4a58" stroke-width="5"/><g data-k="${k}">${Array.from({length:7},(_,i)=>`<path transform="rotate(${i*360/7} ${cx} ${cy})" d="M${cx} ${cy}C${cx+r*.18} ${cy-r*.5} ${cx+r*.55} ${cy-r*.6} ${cx+r*.52} ${cy-r*.72}C${cx+r*.2} ${cy-r*.95} ${cx-r*.1} ${cy-r*.7} ${cx} ${cy}" fill="#39c5ff"/>`).join('')}</g><circle cx="${cx}" cy="${cy}" r="${r*.2}" fill="#2c2c36"/>`;
+const ART=fan('f1',250,466,126)+[0,1,2].map(i=>`<path data-k="w${i}" d="M${168+i*82} 650q-16 -14 0 -28t0 -28" stroke="#39c5ff" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('');
+export function mount(el,props){const p={...defaults,...props};return specCard(el,p,ART,(s,t)=>{s.q('f1').setAttribute('transform',`rotate(${t*720} 250 466)`);for(let i=0;i<3;i++){const u=(t*1.4+i*.33)%1;s.q('w'+i).setAttribute('transform',`translate(0 ${14-26*u})`);s.q('w'+i).setAttribute('opacity',Math.sin(u*Math.PI))}})}

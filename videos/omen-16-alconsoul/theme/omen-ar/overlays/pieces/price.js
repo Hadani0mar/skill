@@ -1,0 +1,5 @@
+import {specCard,stage2,ar,tile,cl,out,bk,RED} from '../../kit.js';
+export const meta={duration:3,live:true};
+export const defaults={};
+export function mount(el,props){const p={...defaults,...props};const s=stage2(el,`<g data-k="c"><rect x="110" y="270" width="770" height="400" rx="50" fill="url(#$Gr)"/><circle cx="166" cy="326" r="20" fill="#0a0a0e" opacity=".55"/>${ar('بسعر',822,372,64,{w:800})}<g data-k="n">${ar('1325',495,590,250,{a:'middle',ltr:1,w:900,id:'num'})}</g></g><g data-k="b"><rect x="130" y="600" width="230" height="124" rx="40" fill="#0d0d11"/>${ar('بس!',245,690,76,{a:'middle',w:900})}</g>`);
+return{seek(t){const o=p.life?out((t-p.life+.2)/.2):0,i=bk((t+.25)/.4),k=1+.05*Math.exp(-7*cl(t-1.0))*(t>=1.0);s.q('c').setAttribute('transform',`translate(495 470) rotate(${-4*i}) scale(${i*k}) translate(-495 -470)`);s.q('num').textContent=Math.round(1325*out((t+.1)/1.0));s.pop('b',bk((t-p.bAt)/.3),245,662);s.q('root').setAttribute('opacity',1-o);s.q('root').setAttribute('transform',`translate(0 ${-80*o})`)}}}
