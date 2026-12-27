@@ -11,105 +11,339 @@
  },
  "overlays": [
   {
-   "piece": "overlays/price",
+   "piece": "three/hook",
    "start": 0,
-   "end": 2.6,
+   "end": 0.74,
    "sound": null,
    "props": {
-    "bAt": 2.15
+    "lines": [],
+    "hits": [],
+    "open": false
    }
   },
   {
-   "piece": "overlays/brand",
-   "start": 2.62,
-   "end": 6.0,
+   "piece": "overlays/words",
+   "start": 0.74,
+   "end": 2.62,
    "sound": null,
    "props": {
-    "aAt": 0.45,
-    "oAt": 2.55
+    "lines": [
+     {
+      "s": "1325",
+      "y": 640,
+      "size": 400,
+      "at": 0,
+      "k": "slam",
+      "ltr": 1,
+      "rot": -4
+     },
+     {
+      "s": "بس!",
+      "y": 860,
+      "size": 150,
+      "at": 1.44,
+      "k": "stamp",
+      "w": 420,
+      "rot": 5,
+      "x": 700
+     }
+    ]
    }
   },
   {
-   "piece": "overlays/cpu",
-   "start": 6.05,
-   "end": 10.38,
+   "piece": "overlays/words",
+   "start": 3.08,
+   "end": 5.14,
    "sound": null,
    "props": {
-    "vAt": 1.77,
-    "sAt": 2.6
+    "lines": [
+     {
+      "s": "محل",
+      "y": 430,
+      "size": 130,
+      "at": 0,
+      "k": "rise"
+     },
+     {
+      "s": "القنصل",
+      "y": 650,
+      "size": 230,
+      "at": 0.27,
+      "k": "slam"
+     }
+    ]
    }
   },
   {
-   "piece": "overlays/ram",
-   "start": 10.42,
-   "end": 12.58,
+   "piece": "overlays/omen",
+   "start": 5.14,
+   "end": 6.04,
    "sound": null,
    "props": {
-    "vAt": 0.55,
-    "sAt": 1.14
+    "lines": [
+     {
+      "s": "OMEN",
+      "y": 1060,
+      "size": 250,
+      "at": 0.3,
+      "k": "slam",
+      "ltr": 1
+     },
+     {
+      "s": "HP",
+      "y": 770,
+      "size": 130,
+      "at": 0.06,
+      "k": "rise",
+      "ltr": 1
+     }
+    ]
    }
   },
   {
-   "piece": "overlays/gpu",
-   "start": 12.62,
-   "end": 14.66,
+   "piece": "three/cpu",
+   "start": 7.78,
+   "end": 10.4,
    "sound": null,
    "props": {
-    "vAt": 0.78,
-    "sAt": 1.1
+    "lines": [
+     {
+      "s": "Core i9",
+      "y": 520,
+      "size": 250,
+      "at": 0.04,
+      "k": "slam",
+      "ltr": 1
+     },
+     {
+      "s": "الجيل 13",
+      "y": 690,
+      "size": 120,
+      "at": 0.92,
+      "k": "stamp",
+      "w": 560
+     },
+     {
+      "s": "HX",
+      "y": 1290,
+      "size": 170,
+      "at": 2.08,
+      "k": "slam",
+      "ltr": 1,
+      "x": 860
+     }
+    ],
+    "hits": [
+     0.04,
+     0.92,
+     2.08
+    ]
    }
   },
   {
-   "piece": "overlays/screen",
-   "start": 14.7,
-   "end": 16.8,
+   "piece": "three/ram",
+   "start": 10.92,
+   "end": 12.6,
    "sound": null,
    "props": {
-    "vAt": 1.1,
-    "sAt": 1.6
+    "lines": [
+     {
+      "s": "16GB",
+      "y": 540,
+      "size": 330,
+      "at": 0.06,
+      "k": "slam",
+      "ltr": 1
+     },
+     {
+      "s": "DDR5",
+      "y": 720,
+      "size": 130,
+      "at": 0.64,
+      "k": "stamp",
+      "w": 440,
+      "ltr": 1,
+      "bg": "#0f9d63"
+     }
+    ],
+    "hits": [
+     0.16,
+     0.32,
+     0.64
+    ]
    }
   },
   {
-   "piece": "overlays/cooling",
-   "start": 16.86,
-   "end": 19.95,
+   "piece": "three/gpu",
+   "start": 13.34,
+   "end": 14.7,
    "sound": null,
    "props": {
-    "vAt": 1.1,
-    "sAt": 1.64
+    "lines": [
+     {
+      "s": "RTX",
+      "y": 430,
+      "size": 190,
+      "at": 0.05,
+      "k": "slam",
+      "ltr": 1
+     },
+     {
+      "s": "4060",
+      "y": 700,
+      "size": 330,
+      "at": 0.5,
+      "k": "slam",
+      "ltr": 1
+     }
+    ],
+    "hits": [
+     0.05,
+     0.5
+    ]
    }
   },
   {
-   "piece": "overlays/vram",
-   "start": 20,
-   "end": 22.34,
+   "piece": "three/screen",
+   "start": 15.82,
+   "end": 16.86,
    "sound": null,
    "props": {
-    "vAt": 1.75,
-    "sAt": 1.95
+    "lines": [
+     {
+      "s": "16\"",
+      "y": 560,
+      "size": 380,
+      "at": 0.06,
+      "k": "slam",
+      "ltr": 1
+     }
+    ],
+    "hits": [
+     0.06,
+     0.35
+    ]
    }
   },
   {
-   "piece": "overlays/ssd",
-   "start": 22.38,
-   "end": 24.36,
+   "piece": "three/cooling",
+   "start": 17.5,
+   "end": 19.98,
    "sound": null,
    "props": {
-    "vAt": 1.2,
-    "sAt": 0.5
+    "lines": [
+     {
+      "s": "تبريد",
+      "y": 390,
+      "size": 170,
+      "at": 0.04,
+      "k": "slam"
+     },
+     {
+      "s": "ممتاز",
+      "y": 640,
+      "size": 230,
+      "at": 0.46,
+      "k": "slam"
+     }
+    ],
+    "hits": [
+     0.04,
+     0.46
+    ]
    }
   },
   {
-   "piece": "overlays/apps",
-   "start": 24.42,
-   "end": 28.15,
+   "piece": "three/vram",
+   "start": 21.26,
+   "end": 22.4,
    "sound": null,
    "props": {
-    "title": "الجهاز مناسب لـ",
+    "lines": [
+     {
+      "s": "8GB",
+      "y": 540,
+      "size": 360,
+      "at": 0.12,
+      "k": "slam",
+      "ltr": 1
+     }
+    ],
+    "hits": [
+     0.12,
+     0.44
+    ]
+   }
+  },
+  {
+   "piece": "three/ssd",
+   "start": 22.86,
+   "end": 24.4,
+   "sound": null,
+   "props": {
+    "lines": [
+     {
+      "s": "SSD",
+      "y": 420,
+      "size": 170,
+      "at": 0.04,
+      "k": "rise",
+      "ltr": 1
+     },
+     {
+      "s": "1TB",
+      "y": 700,
+      "size": 360,
+      "at": 0.74,
+      "k": "slam",
+      "ltr": 1
+     }
+    ],
+    "hits": [
+     0.04,
+     0.74
+    ]
+   }
+  },
+  {
+   "piece": "three/apps",
+   "start": 25.2,
+   "end": 28.2,
+   "sound": null,
+   "props": {
+    "lines": [
+     {
+      "s": "مونتاج",
+      "y": 520,
+      "size": 240,
+      "at": 0.06,
+      "k": "slam",
+      "to": 0.86
+     },
+     {
+      "s": "رندر",
+      "y": 520,
+      "size": 260,
+      "at": 0.86,
+      "k": "slam",
+      "to": 1.86
+     },
+     {
+      "s": "3D ديزاين",
+      "y": 520,
+      "size": 210,
+      "at": 1.86,
+      "k": "slam"
+     }
+    ],
+    "hits": [
+     0.06,
+     0.86,
+     1.86
+    ],
     "groups": [
      {
-      "label": "المونتاج",
-      "at": 0.8,
+      "at": 0.06,
       "icons": [
        "premiere",
        "davinci",
@@ -117,16 +351,14 @@
       ]
      },
      {
-      "label": "الرندر",
-      "at": 1.6,
+      "at": 0.86,
       "icons": [
        "blender",
        "c4d"
       ]
      },
      {
-      "label": "3D ديزاين",
-      "at": 2.55,
+      "at": 1.86,
       "icons": [
        "maya",
        "autocad"
@@ -136,249 +368,310 @@
    }
   },
   {
-   "piece": "overlays/recap",
-   "start": 28.2,
-   "end": 31.4,
+   "piece": "three/explode",
+   "start": 29.46,
+   "end": 31.46,
    "sound": null,
    "props": {
-    "at": 0.25,
-    "step": 0.42,
-    "cells": [
-     [
-      "المعالج",
-      "Core i9"
-     ],
-     [
-      "كرت الشاشة",
-      "RTX 4060"
-     ],
-     [
-      "الرامات",
-      "16GB"
-     ],
-     [
-      "التخزين",
-      "1TB"
-     ],
-     [
-      "الشاشة",
-      "16\""
-     ],
-     [
-      "ذاكرة الكرت",
-      "8GB"
-     ]
-    ]
-   }
-  },
-  {
-   "piece": "overlays/apps",
-   "start": 31.44,
-   "end": 32.75,
-   "sound": null,
-   "props": {
-    "title": "مواصفات عالية",
-    "groups": [
+    "lines": [
      {
-      "label": "الشغل",
-      "at": 0.05,
-      "icons": [
-       "excel",
-       "word"
-      ]
+      "s": "أقوى",
+      "y": 380,
+      "size": 180,
+      "at": 0.06,
+      "k": "slam"
      },
      {
-      "label": "القراية",
-      "at": 0.62,
-      "icons": [
-       "ppt",
-       "vscode",
-       "autocad"
-      ]
+      "s": "أداء",
+      "y": 640,
+      "size": 230,
+      "at": 0.4,
+      "k": "slam"
      }
+    ],
+    "hits": [
+     0.06,
+     0.4,
+     0.86
     ]
    }
   },
   {
-   "piece": "overlays/outro",
-   "start": 32.72,
+   "piece": "three/outro",
+   "start": 32.7,
    "end": 36.6,
    "sound": null,
-   "props": {}
+   "props": {
+    "lines": [
+     {
+      "s": "OMEN 16",
+      "y": 360,
+      "size": 130,
+      "at": 0.12,
+      "k": "rise",
+      "ltr": 1
+     },
+     {
+      "s": "1325",
+      "y": 660,
+      "size": 340,
+      "at": 0.42,
+      "k": "slam",
+      "ltr": 1
+     },
+     {
+      "s": "محل القنصل",
+      "y": 1370,
+      "size": 104,
+      "at": 1.25,
+      "k": "stamp",
+      "w": 760
+     },
+     {
+      "s": "@alconsoul",
+      "y": 1475,
+      "size": 56,
+      "at": 1.55,
+      "k": "rise",
+      "ltr": 1
+     }
+    ],
+    "hits": [
+     0.42,
+     1.25
+    ]
+   }
   }
  ],
  "sounds": [
   {
-   "name": "impact",
+   "name": "riser",
    "at": 0,
-   "gain": -15
+   "gain": -26
   },
   {
-   "name": "pop",
-   "at": 2.17,
-   "gain": -15
-  },
-  {
-   "name": "swish",
-   "at": 2.6,
-   "gain": -19
+   "name": "trailer_hit",
+   "at": 0.72,
+   "gain": -9
   },
   {
    "name": "stamp",
-   "at": 5.17,
-   "gain": -16
-  },
-  {
-   "name": "whoosh_fast",
-   "at": 6.0,
-   "gain": -21
-  },
-  {
-   "name": "whoosh_fast",
-   "at": 10.37,
-   "gain": -21
-  },
-  {
-   "name": "whoosh_fast",
-   "at": 12.57,
-   "gain": -21
-  },
-  {
-   "name": "whoosh_fast",
-   "at": 14.65,
-   "gain": -21
-  },
-  {
-   "name": "whoosh_fast",
-   "at": 16.81,
-   "gain": -21
-  },
-  {
-   "name": "whoosh_fast",
-   "at": 19.95,
-   "gain": -21
-  },
-  {
-   "name": "whoosh_fast",
-   "at": 22.33,
-   "gain": -21
+   "at": 2.17,
+   "gain": -10
   },
   {
    "name": "punch",
+   "at": 3.33,
+   "gain": -14
+  },
+  {
+   "name": "impact",
+   "at": 5.4,
+   "gain": -11
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 7.68,
+   "gain": -15
+  },
+  {
+   "name": "impact",
    "at": 7.82,
-   "gain": -18
+   "gain": -11
   },
   {
    "name": "punch",
-   "at": 10.97,
-   "gain": -18
+   "at": 8.7,
+   "gain": -13
+  },
+  {
+   "name": "thump",
+   "at": 9.86,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 10.82,
+   "gain": -15
+  },
+  {
+   "name": "impact",
+   "at": 11.08,
+   "gain": -11
   },
   {
    "name": "punch",
-   "at": 13.4,
-   "gain": -18
+   "at": 11.24,
+   "gain": -13
+  },
+  {
+   "name": "thump",
+   "at": 11.56,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 13.24,
+   "gain": -15
+  },
+  {
+   "name": "impact",
+   "at": 13.39,
+   "gain": -11
   },
   {
    "name": "punch",
-   "at": 15.8,
-   "gain": -18
+   "at": 13.84,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 15.72,
+   "gain": -15
+  },
+  {
+   "name": "impact",
+   "at": 15.88,
+   "gain": -11
+  },
+  {
+   "name": "punch",
+   "at": 16.17,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 17.4,
+   "gain": -15
+  },
+  {
+   "name": "impact",
+   "at": 17.54,
+   "gain": -11
   },
   {
    "name": "punch",
    "at": 17.96,
-   "gain": -18
+   "gain": -13
   },
   {
-   "name": "punch",
-   "at": 21.75,
-   "gain": -18
-  },
-  {
-   "name": "punch",
-   "at": 23.58,
-   "gain": -18
-  },
-  {
-   "name": "swish",
-   "at": 24.4,
-   "gain": -19
-  },
-  {
-   "name": "pop",
-   "at": 25.25,
-   "gain": -16
-  },
-  {
-   "name": "pop",
-   "at": 26.05,
-   "gain": -16
-  },
-  {
-   "name": "pop",
-   "at": 27.0,
-   "gain": -16
-  },
-  {
-   "name": "tick",
-   "at": 28.45,
-   "gain": -14
-  },
-  {
-   "name": "tick",
-   "at": 28.87,
-   "gain": -14
-  },
-  {
-   "name": "tick",
-   "at": 29.29,
-   "gain": -14
-  },
-  {
-   "name": "tick",
-   "at": 29.71,
-   "gain": -14
-  },
-  {
-   "name": "tick",
-   "at": 30.13,
-   "gain": -14
-  },
-  {
-   "name": "tick",
-   "at": 30.55,
-   "gain": -14
-  },
-  {
-   "name": "pop",
-   "at": 31.5,
-   "gain": -16
-  },
-  {
-   "name": "pop",
-   "at": 32.08,
-   "gain": -16
-  },
-  {
-   "name": "whoosh_low",
-   "at": 32.62,
+   "name": "whoosh_fast",
+   "at": 21.16,
    "gain": -15
   },
   {
-   "name": "trailer_hit",
-   "at": 33.07,
+   "name": "impact",
+   "at": 21.38,
+   "gain": -11
+  },
+  {
+   "name": "punch",
+   "at": 21.7,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 22.76,
    "gain": -15
   },
   {
-   "name": "ding",
-   "at": 34.12,
-   "gain": -19
+   "name": "impact",
+   "at": 22.9,
+   "gain": -11
+  },
+  {
+   "name": "punch",
+   "at": 23.6,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 25.1,
+   "gain": -15
+  },
+  {
+   "name": "impact",
+   "at": 25.26,
+   "gain": -11
+  },
+  {
+   "name": "punch",
+   "at": 26.06,
+   "gain": -13
+  },
+  {
+   "name": "thump",
+   "at": 27.06,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 29.36,
+   "gain": -15
+  },
+  {
+   "name": "impact",
+   "at": 29.52,
+   "gain": -11
+  },
+  {
+   "name": "punch",
+   "at": 29.86,
+   "gain": -13
+  },
+  {
+   "name": "thump",
+   "at": 30.32,
+   "gain": -13
+  },
+  {
+   "name": "whoosh_fast",
+   "at": 32.6,
+   "gain": -15
+  },
+  {
+   "name": "impact",
+   "at": 33.12,
+   "gain": -11
+  },
+  {
+   "name": "punch",
+   "at": 33.95,
+   "gain": -13
+  },
+  {
+   "name": "sub_drop",
+   "at": 29.5,
+   "gain": -12
+  },
+  {
+   "name": "win",
+   "at": 34.3,
+   "gain": -22
   }
  ],
  "autoSounds": false,
- "captionBreaks": [
-  11,
-  13,
-  40,
-  55
+ "captionBreaks": [],
+ "captionTrack": [
+  {
+   "start": 0.74,
+   "end": 2.62,
+   "hide": true
+  },
+  {
+   "start": 3.08,
+   "end": 4.18,
+   "hide": true
+  },
+  {
+   "start": 5.1,
+   "end": 6.04,
+   "hide": true
+  },
+  {
+   "start": 32.7,
+   "end": 36.6,
+   "hide": true
+  }
  ]
 }

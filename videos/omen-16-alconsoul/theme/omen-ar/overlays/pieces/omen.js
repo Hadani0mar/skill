@@ -1,0 +1,3 @@
+import {type,aperture} from '../../type.js';
+export const meta={duration:2,live:true};export const defaults={lines:[]};
+export function mount(el,props){const p={...defaults,...props},a=aperture(el);a.box.style.background='linear-gradient(135deg,#ff7a1a,#ff1f45 38%,#8d0826)';const d=document.createElement('div');d.style.cssText='position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;background:rgba(8,7,11,.9)';a.box.append(d);const ty=type(a.box,p.lines);return{seek(t){a.seek(t);const k=1-Math.pow(1-Math.min(1,Math.max(0,(t-.08)/.3)),3);d.style.transform=`translate(-50%,-50%) rotate(${45+20*(1-k)+t*6}deg) scale(${k*(1+.05*t)})`;ty(t)}}}

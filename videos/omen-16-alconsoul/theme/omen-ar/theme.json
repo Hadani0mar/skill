@@ -4,6 +4,7 @@
  "summary": "Arabic RTL product-spec look: black glass, OMEN red, Cairo.",
  "categories": [
   "overlays",
+  "three",
   "scenes",
   "transitions",
   "fonts",
