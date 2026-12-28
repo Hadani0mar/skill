@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Cairo"; src: url("../assets/fonts/Cairo.ttf") format("truetype"); font-weight: 200 1000; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ededed; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Cairo", sans-serif; color: #111; direction: rtl; }
+  /* Apollo DNA: flat light grid background */
+  #grid { position: absolute; inset: -128px; background-color: #ededed;
+    background-image: linear-gradient(to right, rgba(0,0,0,0.05) 2px, transparent 2px), linear-gradient(to bottom, rgba(0,0,0,0.05) 2px, transparent 2px);
+    background-size: 128px 128px; }
+  /* one morphing card, the hero of the frame */
+  #shape { position: absolute; left: 230px; top: 800px; width: 620px; height: 300px; border-radius: 60px; background: #1a1a1e;
+    box-shadow: 0 40px 50px rgba(0,0,0,0.20); overflow: hidden; }
+  .state { position: absolute; inset: 0; opacity: 0; }
+  .cap { position: absolute; left: 140px; width: 800px; top: 470px; text-align: center; font-size: 58px; font-weight: 800; line-height: 1.25; opacity: 0; }
+  .cap b { color: #d97757; font-weight: 900; }
+  .lbl { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font-size: 44px; font-weight: 800; color: #fff; }
+  .row { position: absolute; left: 50px; right: 50px; height: 96px; border-radius: 28px; background: #26262b; color: #fff;
+    font-size: 36px; font-weight: 700; line-height: 96px; padding-right: 36px; }
+  .blk { position: absolute; width: 120px; height: 120px; border-radius: 22px; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-weight: 900; }
+  /* the reveal beat: card turns yellow, a single flicker */
+  #flash { position: absolute; inset: 0; background: #ffc94a; opacity: 0; }
+  .tag { position: absolute; left: 0; right: 0; top: 1500px; text-align: center; font-size: 30px; font-weight: 600; color: #6e6e73; opacity: 0; }
+</style>
+</head>
+<body>
+<!-- 30 s, 1080x1920. Visual structure: hook 0-3, proof 3-7, steps 7-13, rehook 13-15, CTA 15-26, end 26-30. -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+  <div id="grid"></div>
+
+  <!-- 0 · hook: caption and the card -->
+  <div id="cHook" class="cap" style="top:470px;">تبي تصمم <b>فيديو Roblox</b> في 10 دقايق؟</div>
+  <div id="cProof" class="cap" style="top:470px; opacity:0;">هذا الفيديو اتبنى بمهارة <b>واحدة</b></div>
+
+  <div id="shape">
+    <div id="sHook" class="state" style="opacity:1;">
+      <div class="big" style="top:95px; font-size:52px;">▶ ابنِ عالمك</div>
+    </div>
+
+    <!-- 1 · proof: character and street blocks -->
+    <div id="sProof" class="state">
+      <div class="blk" style="left:70px; top:90px; background:#d49a72;"></div>
+      <div class="blk" style="left:230px; top:90px; background:#5a5d4c;"></div>
+      <div class="blk" style="left:390px; top:90px; background:#e5392f;"></div>
+      <div class="big" style="top:225px; font-size:34px; color:#9a9aa0;">شخصية · شارع · صوت</div>
+    </div>
+
+    <!-- 2 · steps list -->
+    <div id="sSteps" class="state">
+      <div class="lbl">3 خطوات</div>
+      <div class="row" style="top:110px;">1 · الشخصية (وجه نصف واقعي)</div>
+      <div class="row" style="top:230px;">2 · المشهد (شارع واحد، إضاءة صفراء)</div>
+      <div class="row" style="top:350px;">3 · الصوت (نقرة لكل تغيير)</div>
+    </div>
+
+    <!-- 3 · rehook: yellow reveal -->
+    <div id="sRehook" class="state">
+      <div class="big" style="top:110px; font-size:48px; color:#111;">وفيه سر أغلب الناس ما يعرفونه…</div>
+      <div class="big" style="top:200px; font-size:34px; color:#333;">خلفية صفراء + صوت صاعد</div>
+    </div>
+
+    <!-- 4 · CTA: comment word -->
+    <div id="sCta" class="state">
+      <div class="lbl">علّق كلمة</div>
+      <div class="big" style="top:130px; font-size:110px; color:#ffc94a; font-weight:900;">روبلكس</div>
+      <div class="big" style="top:270px; font-size:32px; color:#9a9aa0;">وتوصلك المهارة في الرد الآلي</div>
+    </div>
+
+    <!-- 5 · end card, full screen -->
+    <div id="sEnd" class="state">
+      <div class="big" style="top:700px; font-size:150px; color:#ffc94a;">روبلكس</div>
+      <div class="big" style="top:900px; font-size:54px; color:#fff;">انسخ الرابط لـ Claude للكمبيوتر</div>
+      <div class="big" style="top:1010px; font-size:34px; color:rgba(255,255,255,0.7);">وقول له: ثبّت المهارة</div>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="tag" class="tag">Apollo · أسلوب مكونات واجهة</div>
+</div>
+
+<script>
+  const SPRING = "elastic.out(1,0.75)";
+  const tl = gsap.timeline({ paused: true });
+  const $ = (s) => document.querySelector(s);
+
+  // morph the one card to a new size and colour
+  function morph(t, x, y, w, h, bg, dur = 0.45) {
+    tl.to("#shape", { left: x, top: y, width: w, height: h, backgroundColor: bg, duration: dur, ease: SPRING }, t);
+  }
+  // show a state, hide the previous
+  function show(id, t) { tl.to(id, { opacity: 1, duration: 0.12 }, t); }
+  function hide(id, t) { tl.to(id, { opacity: 0, duration: 0.1 }, t); }
+
+  // 0-3 hook
+  tl.fromTo("#cHook", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 0);
+  tl.to("#sHook", { opacity: 1, duration: 0.1 }, 0);
+
+  // 3-7 proof
+  tl.to("#cHook", { opacity: 0, duration: 0.1 }, 2.95);
+  tl.to("#sHook", { opacity: 0, duration: 0.1 }, 2.95);
+  morph(3.0, 230, 800, 620, 300, "#1a1a1e");
+  tl.to("#cProof", { opacity: 1, duration: 0.2 }, 3.1);
+  tl.to("#sProof", { opacity: 1, duration: 0.15 }, 3.2);
+  tl.to("#cProof", { opacity: 0, duration: 0.1 }, 6.9);
+
+  // 7-13 steps
+  tl.to("#sProof", { opacity: 0, duration: 0.1 }, 7.0);
+  morph(7.0, 230, 740, 620, 600, "#1a1a1e");
+  tl.to("#sSteps", { opacity: 1, duration: 0.15 }, 7.3);
+  tl.to(".row", { x: -30, opacity: 0.4, stagger: 0.0, duration: 0.01 }, 7.3);
+  tl.to(".row", { x: 0, opacity: 1, duration: 0.3, stagger: 0.25, ease: SPRING }, 7.4);
+
+  // 13-15 rehook: yellow flash, card turns bright
+  tl.to("#sSteps", { opacity: 0, duration: 0.1 }, 13.0);
+  tl.to("#flash", { opacity: 0.9, duration: 0.08 }, 13.0);
+  tl.to("#flash", { opacity: 0, duration: 0.25 }, 13.08);
+  morph(13.05, 230, 740, 620, 600, "#ffc94a");
+  tl.to("#sRehook", { opacity: 1, duration: 0.15 }, 13.2);
+
+  // 15-26 CTA
+  tl.to("#sRehook", { opacity: 0, duration: 0.1 }, 15.0);
+  morph(15.0, 230, 740, 620, 520, "#1a1a1e");
+  tl.to("#sCta", { opacity: 1, duration: 0.15 }, 15.2);
+
+  // 26-30 end card, full screen
+  tl.to("#sCta", { opacity: 0, duration: 0.1 }, 26.0);
+  morph(26.0, 0, 0, 1080, 1920, "#121212", 0.5);
+  tl.to("#sEnd", { opacity: 1, duration: 0.2 }, 26.4);
+  tl.to("#tag", { opacity: 1, duration: 0.3 }, 27.0);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+</script>
+</body>
+</html>
