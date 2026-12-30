@@ -22,6 +22,7 @@
 | [ContentSkills — Blotato](docs/contentskills/README.md) | 16 مهارة كاملة: تطبيق فيديو ContentSkills وأساليبه (collage وnewsprint وphosphor)، كتابة المنشورات وتقييمها، 100 هوك، إعادة توظيف المحتوى، خطة الأسبوع والجدولة عبر Blotato، مع قواعد دمجها مع القناة. |
 | [السرد الحركي](skills/motion-storytelling/SKILL.md) | تسعة أساليب عربية وRemotion وReact Bits. |
 | [Motion Reel](skills/motion-reel/SKILL.md) و[الشخصية](skills/mascot-explainer-video/SKILL.md) و[Stageshow](skills/stageshow/SKILL.md) | أفلام المنتجات والشخصيات والهاتف والواجهات. |
+| [أفلام إسلامية متحركة](skills/islamic-motion-film/SKILL.md) | من الموضوع إلى فيديو 1080×1920 بـ60 إطارًا: صور Pinterest عبر MCP، وحركة وانتقالات في EffectCraft، وبطاقات آيات وأحاديث، وتلاوة حقيقية تُقطع عند وقف القارئ، ومكساج ورندر وفحص؛ [قوانين التصميم](skills/islamic-motion-film/references/design-rules.md) و[الإعداد](skills/islamic-motion-film/references/setup.md). |
 | [Shotcraft](skills/video-shotcraft/SKILL.md) | وصفات اللقطات وحركة الكاميرا ومصادر تنفيذها. |
 | [HyperFrames](skills/hyperframes/SKILL.md) | تسع مهارات للمحرك وCLI والمكونات والوسائط، وخمس تقنيات للانتقالات والمؤشر والكابشن. |
 | [GSAP](skills/gsap-core/SKILL.md) | ثماني مهارات رسمية: أساسيات، timeline، SVG/plugins، React، أداء، أدوات وأطر وScrollTrigger. |
@@ -29,7 +30,7 @@
 | [Motion Design](skills/motion-design/SKILL.md) و[مبادئ الحركة](skills/design-motion-principles/SKILL.md) | إخراج الحركة والتسارع والتتابع ومراجعة الواجهات. |
 | [HTML Explainer](skills/html-explainer-video/SKILL.md) و[Anatomy](skills/anatomy/SKILL.md) | شرح متزامن مع الصوت ورسومات تقنية SVG/WebGL. |
 
-**المجموع: 6 مهاراتنا الأساسية + 50 وحدة مستوردة، وأداة فحص صوت مستقلة.**
+**المجموع: 7 مهاراتنا الأساسية + 50 وحدة مستوردة، وأداة فحص صوت مستقلة.**
 توجد كذلك مسارات إلى مهارات Remotion الرسمية المثبتة أو مصدرها عند الحاجة.
 اقرأ [دليل الاختيار](skills/tuhfa/references/toolkit-routing.md) و[متطلبات التشغيل](skills/tuhfa/references/runtime-adapters.md).
 
@@ -48,7 +49,7 @@
 
 أو انسخ مجلدات `skills/` معاً إلى `.claude/skills/` داخل مشروعك أو `~/.claude/skills/`؛ احتفظ
 بالمجلدات الشقيقة لأن «تحفة» تربط بينها. ويمكن استخدام `npx skills add Hadani0mar/skill` وتحديد
-المهارات المطلوبة. اقرأ [AGENTS.md](AGENTS.md) لأي وكيل يستخدم المستودع مباشرة.
+المهارات المطلوبة، مثل `npx skills add Hadani0mar/skill --skill islamic-motion-film`. اقرأ [AGENTS.md](AGENTS.md) لأي وكيل يستخدم المستودع مباشرة.
 المستودع عام؛ لا تضع مفاتيح دخول في ملفات الفيديو أو المحادثة.
 
 المهارات ملفات إرشاد ومصدر؛ إضافتها لا تثبت جميع المحركات ولا تشغل نماذج أو خدمات مدفوعة.

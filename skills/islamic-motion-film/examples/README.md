@@ -1,0 +1,1 @@
+`kalima.film.json` is the short film (28 s) used to test the tools. The pictures are not included because they belong to others: choose your own, then change `image`, `cut`, `at` and `focus` to fit them.

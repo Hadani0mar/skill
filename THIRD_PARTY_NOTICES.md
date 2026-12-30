@@ -25,6 +25,7 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 | [cashy349-bit/instagram-reel-mcp](https://github.com/cashy349-bit/instagram-reel-mcp/tree/ea3816d4a16ae724eee58f94c32b40eca3fe3a32) | `ea3816d4a16a` | MIT | instagram-reel-mcp (all files) |
 | [disit-tech/viral-scout](https://github.com/disit-tech/viral-scout/tree/005598a007e81664fcb8b017fae74f5dc2cd2253) | `005598a007e8` | MIT | External reference only; no copied files |
 | [kgarbacinski/AutoViralAI](https://github.com/kgarbacinski/AutoViralAI/tree/96338f3f938686333e8e7034b822c03e2283baa2) | `96338f3f9386` | MIT | External reference only; no copied files |
+| [sunkimk/pinterest-mcp](https://github.com/sunkimk/pinterest-mcp/tree/31cbbb447c94aacf4aa0eb6237fb7c14c186b813) | `31cbbb447c94` | MIT | MCP server source and manifests in `skills/islamic-motion-film/mcp/pinterest/`; no tests, build script or media |
 
 ## Retained notices and adaptation boundaries
 
@@ -62,3 +63,5 @@ Revisions and file-level SHA-256 hashes are recorded in `toolkit-lock.json`.
 Review a new upstream revision, permissions and dependency changes before replacing files. Update the lock and
 notices together, then run scripts/validate_toolkit.py and the relevant smoke tests. Do not auto-upgrade a
 film project to match new skill documentation. No upstream code executes merely by importing these files.
+- Pinterest MCP: source license stored in `skills/islamic-motion-film/mcp/pinterest/LICENSE`; the server source and manifests are verbatim, `package-lock.json` is refreshed locally. It reads public Pinterest pages; the pictures it finds belong to their owners and are not included here.
+- Islamic Motion Film sounds: 14 files from SFX Kit by wyzowl, CC0 1.0, unchanged; license in `skills/islamic-motion-film/assets/sfx/LICENSE`. Quran text and recitation are downloaded from quran.com when a film is made and are not included.

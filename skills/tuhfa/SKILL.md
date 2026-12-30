@@ -27,6 +27,7 @@ video-making exists: use it only after resolving and reading its actual SKILL.md
 |---|---|---|
 | تقني tool explainer / phone demo | `../techno-ly/SKILL.md` and its approved Edge Functions reference | Stageshow, Shotcraft, real word clock, engine guide |
 | Arabic story, news, typography, launch or product world | `../motion-storytelling/SKILL.md` | Stageshow, React Bits, diagram or 3D techniques |
+| Islamic reminder, verse or hadith story film | `../islamic-motion-film/SKILL.md` | Nothing by default; it has its own engine, look and sound rules |
 | App ad / brand film | `../motion-reel/SKILL.md` | Shotcraft cards, motion principles |
 | Character presenter | `../mascot-explainer-video/SKILL.md` | Stageshow B-roll and word-timed captions |
 | Web UI motion / hero loop | `../stageshow/SKILL.md` | GSAP and design-motion-principles |
