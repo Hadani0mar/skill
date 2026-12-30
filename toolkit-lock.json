@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-17",
+  "date": "2026-12-30",
   "sources": {
     "gsap": {
       "repository": "greensock/gsap-skills",
@@ -8452,6 +8452,48 @@
       "mode": "external-reference-only",
       "modules": [],
       "files": []
+    },
+    "pinterest_mcp": {
+      "repository": "sunkimk/pinterest-mcp",
+      "revision": "31cbbb447c94aacf4aa0eb6237fb7c14c186b813",
+      "license": "MIT",
+      "modules": [],
+      "files": [
+        {
+          "upstream": "LICENSE",
+          "local": "skills/islamic-motion-film/mcp/pinterest/LICENSE",
+          "sha256": "8b2a4721c6acb91e04deb25eb9a7ae038ef3df414d8d24f729d14bb5532fcf9e"
+        },
+        {
+          "upstream": "src/manifest.json",
+          "local": "skills/islamic-motion-film/mcp/pinterest/manifest.json",
+          "sha256": "7ed02b29f1dcba54c1c2121ba59ce97b25bd66f573ffb0695fe1a800b0b3e5df"
+        },
+        {
+          "upstream": "src/package.json",
+          "local": "skills/islamic-motion-film/mcp/pinterest/package.json",
+          "sha256": "ec38ee75abec32fe92ec35e6d4585018c70eb0c15efb9d22a66ac2c551f57b56"
+        },
+        {
+          "upstream": "src/server.json",
+          "local": "skills/islamic-motion-film/mcp/pinterest/server.json",
+          "sha256": "38aaffb1e949f58e5bab51709e650dd9ae2e17b912e76152449f5e423cbfaf51"
+        },
+        {
+          "upstream": "src/src/pinterest.js",
+          "local": "skills/islamic-motion-film/mcp/pinterest/src/pinterest.js",
+          "sha256": "c82b25c5148a69151957a54a66336d19a612b5ea61ac3f72eeba13844450f5b4"
+        },
+        {
+          "upstream": "src/src/server.js",
+          "local": "skills/islamic-motion-film/mcp/pinterest/src/server.js",
+          "sha256": "8122a366a597c5ffaa50a14c2321298327663f6808fc602c7b2db66dc825b777"
+        }
+      ],
+      "omitted_assets": [
+        "tests, build script, banner and README",
+        "package-lock.json is included but refreshed locally with npm audit fix, so it is not verbatim"
+      ]
     }
   },
   "excluded": [
